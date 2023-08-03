@@ -1,6 +1,5 @@
 <section>
     @include('site.partials.breaking_news')
-
     <div class="main_banner_container">
         <div id="sync1" class="banner_carousel owl-carousel">
         @if(@count($featuredSliderPosts) > 0)
@@ -64,342 +63,570 @@
     </div>
     @endif
 
-    <div class="main_container">
-        <div class="news_container">
-            @if(@count($featuredCategories) > 0)
+   <!-- section one main starts here...... -->
 
-                @foreach($featuredCategories as $category_rows)
+   <div class="all_news">
 
-                {{--@php($categoryOtherPosts = $category_rows->postCategory->whereNotIn('post_id',$featuredScheduledPostsIds)->sortByDesc('post_id')->values()->all())--}}
 
-                {{--@php($post_id_array = [])--}}
+    <!-- column one starts overe here.... -->
 
-                {{--@foreach($categoryOtherPosts as $key => $postCategory)
-                    
-                    @if(!empty($postCategory->post))
-                        @if($postCategory->post->visibility == 1 && $postCategory->post->featured == 1)
-                            
-                        @php($post_id_array[$key] = $postCategory->post->id)
-                    
-                        @endif
-                    @endif
-                @endforeach--}}
 
-                {{--@php($categoryOtherPosts = $category_rows->postCategory->whereIn('post_id',['60817'])->sortByDesc('post_id')->values()->all())--}}
+    <div class="column_one">
+        <div class="general_news">
+            <h2 class="h_red">latest news</h2>
 
-                @php($categoryOtherPosts = \Modules\Post\Entities\Post::select("posts.*")->distinct()
-                ->join('post_category', function($join) use ($category_rows)
-                {
-                    $join->on("posts.id", "=","post_category.post_id")
-                    ->where('post_category.category_id','=',$category_rows->id)
-                    ->where('posts.visibility', 1)
-                    ->where('posts.featured', 1);
+            <img class="inline_main" src="{{asset('images/default-post-image.jpg')}}" alt="">
 
-                })->orderBy('id','DESC')->limit(12)->get())
-			
-                @php($featuredScheduledPosts = $featuredScheduledPostsAll->where('category_id',$category_rows->id)->sortBy('order')->values())
-                @php($indexCount = 0)
+            <h3 class="h_black">China's neihgbouring region:</h3>
 
-                @php($indexDurationCount = 0)
+            <h3 class="h_black">Global Times Editorial</h3>
 
-                    @if(!empty($featuredScheduledPosts[$indexDurationCount]) || !empty($categoryOtherPosts[$indexCount]))
+            <p class="p_grey"> As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left
+                'Cause I've been blastin' and laughin' so long, that
+                Even my momma thinks that my mind is gone</p>
 
-                    @if(isset($categoryOtherPosts[$indexCount]) || isset($featuredScheduledPosts[$indexDurationCount]->post))
-                                    
-                        <div id="{{strtolower($category_rows->category_name)}}-news" class="category_container">
-                            <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $category_rows->slug])}}" > 
-                            @if(!str_contains($category_rows->slug, 'pak-saudi-service') && !str_contains($category_rows->slug, 'پاک-سعودی-سروس') && !str_contains($category_rows->slug, 'xinhua-pakistan-service') && !str_contains($category_rows->slug, 'شِنہوا-پاکستان-سروس'))
-                                <span class="small_i">i</span> 
-                            @endif
-                            {{strtoupper($category_rows->category_name)}} </a></h2>
-                            <div class="view_all_btn">
-                                <a href="{{route('site.category', ['slug' => $category_rows->slug])}}" class="view_primary_cta">{{ __('view_page') }} </a>
-                            </div>
-                            <div class="news_inner">    
-                                <!--LEFT BLOCK STARTED -->
-                                <div class="left_col">
-                                    @if(!empty($featuredScheduledPosts[$indexDurationCount]) )
+        </div>
+        <hr class="hr_grey">
 
-                                    <div class="news_block">
-                                        <div class="image_block">
-                                            <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">
-                                                @if(isset($featuredScheduledPosts[$indexDurationCount]->post->image))
-                                                    <img src="{{asset($featuredScheduledPosts[$indexDurationCount]->post->image->original_image)}}" alt="">
-                                                @else
-                                                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                                                @endif
-                                            </a>
-                                        </div>
-                                        <div class="news_content">
-                                            <div class="view_secondary_btn">
-                                                <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                            </div>
-                                            <div class="news_content_inner">
-                                                <div class="news_dtl">
-                                                    <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">{{$featuredScheduledPosts[$indexDurationCount]->post->title}} </a></h2>
-                                                    {{--
-                                                    <span class="text">{!! trimContent($featuredScheduledPosts[$indexDurationCount]->post->content,200)  !!}</span> --}}
-                                                </div>
+        <div class="general_news">
+            <h3 class="h_black">US Rule of law crumbles as Chinese purchase of farmland is banned</h3>
+            <p class="p_grey">Global Times</p>
+        </div>
+        <hr class="hr_grey">
 
-                                                <div class="news_date">
-                                                    <span class="date">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    @php($indexDurationCount = $indexDurationCount + 1)
-
-                                    @else
-                                        @if(isset($categoryOtherPosts[$indexCount]) )
-                                            
-                                            @if(!empty($categoryOtherPosts[$indexCount]))
-                                                @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
-                                                    @php($indexCount = $indexCount + 1)
-                                                @endif
-
-                                                <div class="news_block">
-                                                    <div class="image_block">
-                                                        <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">
-                                                            @if(isset($categoryOtherPosts[$indexCount]->image))
-                                                                <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" alt="">
-                                                            @else
-                                                                <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                                                            @endif
-                                                        </a>
-                                                    </div>
-                                                    <div class="news_content">
-                                                        <div class="view_secondary_btn">
-                                                            <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                                        </div>
-                                                        <div class="news_content_inner">
-                                                            <div class="news_dtl">
-                                                                <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">{{$categoryOtherPosts[$indexCount]->title}} </a></h2>
-                                                                {{--
-                                                                <span class="text">{!! trimContent($categoryOtherPosts[$indexCount]->content,200)  !!}</span>
-                                                                --}}
-                                                            </div>
-
-                                                            <div class="news_date">
-                                                                <span class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                @php($indexCount = $indexCount + 1)
-                                            @endif
-                                        @endif
-                                    @endif
-
-                                </div>
-                                <!--LEFT BLOCK ENDED  -->
-
-                                <div class="right_col">
-                                    @if(!empty($featuredScheduledPosts[$indexDurationCount]))
-                                   
-                                    <div class="news_block">
-                                        <div class="image_block">
-                                            <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">
-                                                @if(isset($featuredScheduledPosts[$indexDurationCount]->post->image))
-                                                    <img src="{{asset($featuredScheduledPosts[$indexDurationCount]->post->image->original_image)}}" alt="">
-                                                @else
-                                                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                                                @endif
-                                            </a>
-                                        </div>
-                                        <div class="news_content">
-                                            <div class="view_secondary_btn">
-                                                <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                            </div>
-                                            <div class="news_content_inner">
-                                                <div class="news_dtl">
-                                                    <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">{{$featuredScheduledPosts[$indexDurationCount]->post->title}} </a></h2>
-                                                    
-                                                    {{--
-                                                    <span class="text">{!! trimContent($featuredScheduledPosts[$indexDurationCount]->post->content,200)  !!}</span>
-                                                    --}}
-                                                </div>
-
-                                                <div class="news_date">
-                                                    <span class="date">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    @php($indexDurationCount = $indexDurationCount + 1)
-
-                                    @else
-                                        @if(isset($categoryOtherPosts[$indexCount]) )
-
-                                            @if(!empty($categoryOtherPosts[$indexCount]))
-
-                                            @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
-                                                @php($indexCount = $indexCount + 1)
-                                            @endif
-                                            <div class="news_block">
-                                                <div class="image_block">
-                                                    <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">
-                                                    @if(isset($categoryOtherPosts[$indexCount]->image))
-                                                        <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" alt="">
-                                                    @else
-                                                        <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                                                    @endif
-													</a>
-                                                </div>
-                                                <div class="news_content">
-                                                    <div class="view_secondary_btn">
-                                                        <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                                    </div>
-                                                    <div class="news_content_inner">
-                                                        <div class="news_dtl">
-                                                            <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">{{$categoryOtherPosts[$indexCount]->title}} </a></h2>
-                                                            {{--  <span class="text">{!! trimContent($categoryOtherPosts[$indexCount]->content,100)  !!} </span> --}}
-                                                        </div>
-
-                                                        <div class="news_date">
-                                                            <span class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            @php($indexCount = $indexCount + 1)
-
-                                            @endif
-                                        @endif
-                                    @endif
-
-                                    @if(!empty($featuredScheduledPosts[$indexDurationCount]))
-
-                                    <div class="news_block">
-                                        <div class="image_block">
-                                            <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">
-                                                @if(isset($featuredScheduledPosts[$indexDurationCount]->post->image))
-                                                    <img src="{{asset($featuredScheduledPosts[$indexDurationCount]->post->image->original_image)}}" alt="">
-                                                @else
-                                                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                                                @endif
-                                            </a>
-                                        </div>
-                                        <div class="news_content">
-                                            <div class="view_secondary_btn">
-                                                <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                            </div>
-                                            <div class="news_content_inner">
-                                                <div class="news_dtl">
-                                                    <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">{{$featuredScheduledPosts[$indexDurationCount]->post->title}} </a></h2>
-                                                    {{--
-                                                    <span class="text">{!! trimContent($featuredScheduledPosts[$indexDurationCount]->post->content,200)  !!}</span>
-                                                    --}}
-
-                                                </div>
-
-                                                <div class="news_date">
-                                                    <span class="date">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    @php($indexDurationCount = $indexDurationCount + 1)
-
-                                    @else
-                                        @if(isset($categoryOtherPosts[$indexCount]) )
-
-                                            @if(!empty($categoryOtherPosts[$indexCount]) )
-                                            @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
-                                                @php($indexCount = $indexCount + 1)
-                                            @endif
-
-                                            @if(!empty($categoryOtherPosts[$indexCount]) )
-
-                                            <div class="news_block">
-                                                <div class="image_block">
-                                                    <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">
-                                                    @if(isset($categoryOtherPosts[$indexCount]->image))
-                                                            <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}">
-                                                    @else
-                                                        <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                                                    @endif
-                                                    </a>
-                                                </div>
-                                                <div class="news_content">
-                                                    <div class="view_secondary_btn">
-                                                        <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                                    </div>
-                                                    <div class="news_content_inner">
-                                                        <div class="news_dtl">
-                                                            <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">{{$categoryOtherPosts[$indexCount]->title}}</a></h2>
-                                                            {{--  <span class="text">{!! trimContent($categoryOtherPosts[$indexCount]->content,100)  !!}</span> --}}
-                                                        </div>
-
-                                                        <div class="news_date">
-                                                            <span class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            @php($indexCount = $indexCount + 1)
-
-                                            @endif
-                                            @endif
-                                        @endif
-                                    @endif
-                                </div>  
-                            </div>  
-                        </div>  
-                    @endif
-                    @endif
-                @endforeach
-            @endif
-
-            
-            @if(@count($galleryImages) > 0)
-
-                @if($language->text_direction == "LTR")
-                    @php($slug = "photos")
-                @else
-                    @php($slug = "تصاویر" )
-                @endif
-                <div class="video_container">
-                    <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $slug])}}" >  <span class="small_i">i</span> {{ __('news') }}  {{ __('photos') }} </a></h2>
-                    <div class="news_video_btn">
-                        <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
-                    </div>
-                    <div class="news_video_inner">
-                        <div class="news_video_carousel owl-carousel">
-                            @include('site.partials.components.gallery_images')
-                        </div>
-                    </div>
-                </div>
-            @endif
-
-            @if(@count($galleryVideos) > 0)
-
-            @php($curr_category = Modules\Post\Entities\Category::where('slug', 'like', '%' . "gallery" . '%')->first())
-
-                @if($language->text_direction == "LTR")
-                    @php($slug = "videos")
-                @else
-                    @php($slug = "ویڈیوز" )
-                @endif
-                <div class="video_container">
-                    <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $slug])}}"> <span class="small_i">i</span> {{ __('news') }}  {{ __('videos') }} </a></h2>
-                    <div class="news_video_btn">
-                        <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
-                    </div>
-                    <div class="news_video_inner">
-                        <div class="news_video_carousel owl-carousel">
-                            @include('site.partials.components.gallery_videos')
-                        </div>
-                    </div>
-                </div>
-            @endif
-
-                <div class="social_media_container">
-                    <h2 class="primary_title"> <a href="#"> <span class="small_i">i</span> {{ __('news') }}  {{ __('social') }} <a></h2>
-                    @include('site.partials.components.social_media')
-
-                </div>
+        <div class="general_news">
+            <h3 class="h_black">US Rule of law crumbles as Chinese purchase of farmland is banned</h3>
+            <p class="p_grey">Global Times</p>
         </div>
 
+
+        <div class="general_news">
+            <h2 class="h_red">xinhua news</h2>
+            <div>
+                <div class="news_flex">
+                    <div class="news_flex_inner">
+                        <h4 class="h_black">US will lose huge bets on chinas neighbouring region:
+                            <br>
+                            <span class="h_black">Global Times editorial</span>
+                        </h4>
+                    </div>
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="img_news_flex">
+                </div>
+                <p class="p_grey"> As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long, that
+                    Even my momma thinks that my mind is gone
+                </p>
+            </div>
+            <div>
+                <div class="news_flex">
+                    <div class="news_flex_inner">
+                        <h4 class="h_black">US will lose huge bets on chinas neighbouring region:
+                            <br>
+                            <span class="h_black">Global Times editorial</span>
+                        </h4>
+                    </div>
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="img_news_flex">
+                </div>
+                <p class="p_grey"> As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long, that
+                    Even my momma thinks that my mind is gone
+                </p>
+            </div>
+            <div>
+                <div class="news_flex">
+                    <div class="news_flex_inner">
+                        <h4 class="h_black">US will lose huge bets on chinas neighbouring region:
+                            <br>
+                            <span class="h_black">Global Times editorial</span>
+                        </h4>
+                    </div>
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="img_news_flex">
+                </div>
+                <p class="p_grey"> As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long, that
+                    Even my momma thinks that my mind is gone
+                </p>
+            </div>
+
+
+
+        </div>
+
+        <div class="general_news">
+            <h2 class="h_red">business
+            </h2>
+            <div>
+                <div class="news_flex">
+                    <div class="news_flex_inner">
+                        <h4 class="h_black">US will lose huge bets on chinas neighbouring region:
+                            <br>
+                            <span class="h_black">Global Times editorial</span>
+                        </h4>
+                    </div>
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="img_news_flex">
+                </div>
+                <p class="p_grey"> As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long, that
+                    Even my momma thinks that my mind is gone
+                </p>
+            </div>
+            <hr class="hr_grey">
+            <div class="general_news">
+                <h3 class="h_black">US Rule of law crumbles as Chinese purchase of farmland is banned</h3>
+                <p class="p_grey">Global Times</p>
+            </div>
+            <hr class="hr_grey">
+            <div class="general_news">
+                <h3 class="h_black">US Rule of law crumbles as Chinese purchase of farmland is banned</h3>
+                <p class="p_grey">Global Times</p>
+            </div>
+        </div>
     </div>
+    <!-- column one ends here...... -->
+
+
+
+    <!-- column two starts here.... -->
+
+    <div class="column_two">
+        <div class="general_news">
+            <div class="general_news">
+                <h2 class="h_red">pakistan</h2>
+
+                <h3 class="h_black">China's neihgbouring region:</h3>
+
+                <h3 class="h_black">Global Times Editorial</h3>
+
+                <p class="p_grey"> As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long, that
+                    Even my momma thinks that my mind is gone
+                </p>
+
+                <img class="inline_main" src="{{asset('images/default-post-image.jpg')}}" alt="">
+
+
+            </div>
+            <div class="general_news">
+                <h3 class="h_black">US Rule of law crumbles as Chinese purchase of farmland is banned</h3>
+                <p class="p_grey">As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long</p>
+            </div>
+            <div class="general_news">
+                <h3 class="h_black">US Rule of law crumbles as Chinese purchase of farmland is banned</h3>
+                <p class="p_grey">As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long</p>
+            </div>
+        </div>
+
+        <div class="general_news">
+            <div class="general_news">
+                <h2 class="h_red">world</h2>
+
+                <h3 class="h_black">China's neihgbouring region:</h3>
+
+                <h3 class="h_black">Global Times Editorial</h3>
+
+                <p class="p_grey"> As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long, that
+                    Even my momma thinks that my mind is gone
+                </p>
+
+                <img class="inline_main" src="{{asset('images/default-post-image.jpg')}}" alt="">
+
+
+            </div>
+        </div>
+
+        <br>
+
+        <div class="general_news">
+            <div class="news_flex">
+                <div class="news_flex_inner">
+                    <h4 class="h_black">US will lose huge bets on chinas neighbouring region:
+                        <br>
+                        <span class="h_black">Global Times editorial</span>
+                    </h4>
+                </div>
+                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="img_news_flex">
+            </div>
+            <p class="p_grey"> As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left
+                'Cause I've been blastin' and laughin' so long, that
+                Even my momma thinks that my mind is gone
+            </p>
+        </div>
+
+
+        <div class="general_news">
+            <h2 class="h_red">pakistan</h2>
+
+            <h3 class="h_black">China's neihgbouring region:</h3>
+
+            <h3 class="h_black">Global Times Editorial</h3>
+
+            <p class="p_grey"> As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left
+                'Cause I've been blastin' and laughin' so long, that
+                Even my momma thinks that my mind is gone
+            </p>
+
+            <img class="inline_main" src="{{asset('images/default-post-image.jpg')}}" alt="">
+
+
+        </div>
+    </div>
+
+    <!-- column two wnds here..... -->
+
+
+    <!-- column three starts here -->
+
+    <div class="column_three">
+        <div class="general_news">
+            <h2 class="h_red">inp-wealthpk</h2>
+
+            <div class="general_news">
+                <div class="news_flex">
+                    <div class="news_flex_inner">
+                        <h4 class="h_black">US will lose huge bets on chinas neighbouring region:
+                            <br>
+                            <span class="h_black">Global Times editorial</span>
+                        </h4>
+                    </div>
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="img_news_flex">
+                </div>
+                <p class="p_grey"> As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long, that
+                    Even my momma thinks that my mind is gone
+                </p>
+            </div>
+
+            <div class="general_news">
+                <h3 class="h_black">US Rule of law crumbles as Chinese purchase of farmland is banned</h3>
+                <p class="p_grey">Global Times</p>
+            </div>
+
+            <div class="general_news">
+                <h3 class="h_black">US Rule of law crumbles as Chinese purchase of farmland is banned</h3>
+                <p class="p_grey">Global Times</p>
+            </div>
+        </div>
+
+        <div class="general_news">
+            <h2 class="h_red">pak-china</h2>
+
+            <img class="inline_main" src="{{asset('images/default-post-image.jpg')}}" alt="">
+
+            <h3 class="h_black">China's neihgbouring region:</h3>
+
+            <h3 class="h_black">Global Times Editorial</h3>
+
+            <p class="p_grey"> As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left
+                'Cause I've been blastin' and laughin' so long, that
+                Even my momma thinks that my mind is gone</p>
+
+            <div class="general_news">
+                <div class="news_flex">
+                    <div class="news_flex_inner">
+                        <h4 class="h_black">US will lose huge bets on chinas neighbouring region:
+                            <br>
+                            <span class="h_black">Global Times editorial</span>
+                        </h4>
+                    </div>
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="img_news_flex">
+                </div>
+                <p class="p_grey"> As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long, that
+                    Even my momma thinks that my mind is gone
+                </p>
+            </div>
+
+            <div class="general_news">
+                <div class="news_flex">
+                    <div class="news_flex_inner">
+                        <h4 class="h_black">US will lose huge bets on chinas neighbouring region:
+                            <br>
+                            <span class="h_black">Global Times editorial</span>
+                        </h4>
+                    </div>
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="img_news_flex">
+                </div>
+                <p class="p_grey"> As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                    'Cause I've been blastin' and laughin' so long, that
+                    Even my momma thinks that my mind is gone
+                </p>
+            </div>
+        </div>
+
+        <div class="general_news">
+            <h2 class="h_red">related content:</h2>
+
+            <div class="related_content_row">
+                <div style="margin-right: 0.5vw;" class="related_content_item">
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="related_img">
+                    <h3 class="h_red">videos</h3>
+                    <h3 class="h_black">chinas neigbouring global times editorial</h3>
+                </div>
+                <div class="related_content_item">
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="related_img">
+                    <h3 class="h_red">photos</h3>
+                    <h3 class="h_black">chinas neigbouring global times editorial</h3>
+                </div>
+
+            </div>
+
+            <div class="related_content_row">
+                <div style="margin-right: 0.5vw;" class="related_content_item">
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="related_img">
+                    <h3 class="h_red">articles</h3>
+                    <h3 class="h_black">chinas neigbouring global times editorial</h3>
+                </div>
+                <div class="related_content_item">
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="related_img">
+                    <h3 class="h_red">podcast</h3>
+                    <h3 class="h_black">chinas neigbouring global times editorial</h3>
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+    </div>
+
+    <!-- column three ends here.... -->
+</div>
+
+<!-- section one main ends overe here.... -->
+
+<!-- section two vids start over here... -->
+<div class="videos_section">
+    <div class="top_area">
+        <h2 class="h_red">videos</h2>
+        <button class="top_btn">view page</button>
+    </div>
+    <div class="videos_row">
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+    </div>
+
+    <div class="videos_row">
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- section two vids ends over here.... -->
+
+<!-- section two photos start over here... -->
+<div class="videos_section">
+    <div class="top_area">
+        <h2 class="h_red">photos</h2>
+        <button class="top_btn">view page</button>
+    </div>
+    <div class="videos_row">
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+    </div>
+
+    <div class="videos_row">
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+        <div class="video_element">
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+            <h4 class="h_black">what is generative AI?</h4>
+            <p class="p_grey">As I walk through the valley of the shadow of death
+                I take a look at my life and realize there's nothin' left</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- section two photos ends over here.... -->
+
+<!-- section podcast starts over here... -->
+<div class="podcast_section">
+    <div class="top_area">
+        <h2 class="h_red">podcast</h2>
+        <button class="top_btn">view page</button>
+    </div>
+
+    <div class="videos_row">
+        <div class="podcast_element">
+            <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+            <div class="podcast_element_inner">
+                <h6 class="h_black">
+                    the create fund: international winners of the unique content brief content
+                </h6>
+                <p style="font-size: x-small;" class="p_grey">
+                    As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                </p>
+            </div>
+        </div>
+        <div class="podcast_element">
+            <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+            <div class="podcast_element_inner">
+                <h6 class="h_black">
+                    the create fund: international winners of the unique content brief content
+                </h6>
+                <p style="font-size: x-small;" class="p_grey">
+                    As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                </p>
+            </div>
+        </div>
+        <div class="podcast_element">
+            <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+            <div class="podcast_element_inner">
+                <h6 class="h_black">
+                    the create fund: international winners of the unique content brief content
+                </h6>
+                <p style="font-size: x-small;" class="p_grey">
+                    As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                </p>
+            </div>
+        </div>
+        <div class="podcast_element">
+            <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+            <div class="podcast_element_inner">
+                <h6 class="h_black">
+                    the create fund: international winners of the unique content brief content
+                </h6>
+                <p style="font-size: x-small;" class="p_grey">
+                    As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="videos_row">
+        <div class="podcast_element">
+            <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+            <div class="podcast_element_inner">
+                <h6 class="h_black">
+                    the create fund: international winners of the unique content brief content
+                </h6>
+                <p style="font-size: x-small;" class="p_grey">
+                    As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                </p>
+            </div>
+        </div>
+        <div class="podcast_element">
+            <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+            <div class="podcast_element_inner">
+                <h6 class="h_black">
+                    the create fund: international winners of the unique content brief content
+                </h6>
+                <p style="font-size: x-small;" class="p_grey">
+                    As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                </p>
+            </div>
+        </div>
+        <div class="podcast_element">
+            <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+            <div class="podcast_element_inner">
+                <h6 class="h_black">
+                    the create fund: international winners of the unique content brief content
+                </h6>
+                <p style="font-size: x-small;" class="p_grey">
+                    As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                </p>
+            </div>
+        </div>
+        <div class="podcast_element">
+            <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+            <div class="podcast_element_inner">
+                <h6 class="h_black">
+                    the create fund: international winners of the unique content brief content
+                </h6>
+                <p style="font-size: x-small;" class="p_grey">
+                    As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
 
 </section>

@@ -1149,7 +1149,8 @@ class ArticleController extends Controller
 						->where('category_id',$subCategory->category_id)
 						->groupBy('post_id')
 	
-						->paginate('10');
+						->paginate('50');
+						
 						return view('site.pages.wpk_articles', compact('galleryVideos','galleryImages','slug','category','subCategory','otherPosts'));
 					}
 					else if(str_contains(unicode_urldecode(currentUrl()), 'گلوبل-لنک') || str_contains(unicode_urldecode(currentUrl()), 'گلوبل') || str_contains(unicode_urldecode(currentUrl()), 'عالمی-لنک')) 
