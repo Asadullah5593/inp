@@ -47,7 +47,7 @@
         </div>
     </div>
 
-    <div class="videos_row">
+    {{-- <div class="videos_row">
         <div class="video_element">
             <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
             <h4 class="h_black">what is generative AI?</h4>
@@ -66,7 +66,7 @@
             <p class="p_grey">As I walk through the valley of the shadow of death
                 I take a look at my life and realize there's nothin' left</p>
         </div>
-    </div>
+    </div> --}}
 
 </div>
 @endsection
@@ -75,7 +75,6 @@
 
 
 @endsection
-
 
 
 

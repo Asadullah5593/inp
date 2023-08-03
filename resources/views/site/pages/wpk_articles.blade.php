@@ -3,7 +3,6 @@
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
 @endsection
-
 @section('content')
 <div class="general" style="margin-top: 1rem">
     <div class="top_area">
@@ -67,25 +66,13 @@
     </div>
     @endif
 </div> 
-<div class="main_container" style="margin-top: 20px">
-    <!-- Wealth news block -->
-    @if(@count($otherPosts) > 0)
 
-    <div id="wealth-news" class="news_container">
-        <div class="pagination">
-                {!! $otherPosts->links('vendor.pagination.default') !!}
-        </div>
-    </div>
-    
-    @endif
-</div>
 @endsection
 
 @section('script')
 
 
 @endsection
-
 
 
 
