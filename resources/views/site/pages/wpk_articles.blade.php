@@ -3,7 +3,6 @@
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
 @endsection
-
 @section('content')
 <div class="general" style="margin-top: 1rem">
     <div class="top_area">
@@ -74,7 +73,6 @@
 
 
 @endsection
-
 
 
 

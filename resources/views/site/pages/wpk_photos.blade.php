@@ -2,6 +2,7 @@
 
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
 @endsection
 
 @section('content')
@@ -27,34 +28,15 @@
             <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">photos</span></h2>
             <button class="top_btn">view page</button>
         </div>
-        <div class="videos_row">
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-        </div>
-
-        <div class="videos_row">
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
+        <div class="row">
+            @foreach ($galleryImages as $item)
+            <div class="col-md-6">
+                <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                </a>
+                <h4 class="h_black">{{ $item->title }}</h4>
+            </div>   
+            @endforeach
         </div>
 
     </div>
@@ -62,12 +44,6 @@
 @endsection
 
 @section('script')
-
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
 @endsection
-
-
-
-
-
-

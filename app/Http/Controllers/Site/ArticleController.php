@@ -1094,6 +1094,11 @@ class ArticleController extends Controller
 					}
 					if(str_contains(CurrentUrl(), 'photos_wpk') && $subCategory->slug == "photos_wpk")
 					{
+						$galleryImages = SubCategory::leftJoin("albums","albums.slug","sub_categories.slug")
+						->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+						->where('albums.slug','photos_wpk')
+						->select("gallery_images.*")
+						->get();
 						return view('site.pages.wpk_photos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
 					}
 					if(str_contains(CurrentUrl(), 'photos') || str_contains(CurrentUrl(), 'videos'))

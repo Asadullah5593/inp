@@ -1,7 +1,6 @@
 @extends('site.layouts.app')
 @push('style')
     <link rel="stylesheet" href="{{ asset('css/stylefinal.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/styleone.css') }}">
 @endpush
 @section('content')
 @include('site.partials.breaking_news')
