@@ -577,7 +577,6 @@ class AlbumController extends Controller
 
     public function saveVideoGallery(Request $request)
     {
-		
         try{
             
             Validator::make($request->all(), [
@@ -598,36 +597,38 @@ class AlbumController extends Controller
             }
 
             // dd("el");
+            
             $galleryVideo  = new GalleryVideo;
-
             if($request->video_url_type == null){
-				$video         = Video::where('id',$request->video_id)->first();
+                $video         = Video::where('id',$request->video_id)->first();
                 $video->thumbnail_id = $request->video_thumbnail_id;
                 $video->save();
 				$galleryVideo->video_id             = $request->video_id;
                 $galleryVideo->video_thumbnail_id   = $request->video_thumbnail_id;
-
+                
             }
             else{
                 $galleryVideo->video_url_type       = $request->video_url_type;
                 $galleryVideo->video_url            = $request->video_url;
                 $galleryVideo->video_thumbnail_id   = $request->video_thumbnail_id;
-
+                
             }
-            if(isset($request->slug))
-            {
-                $galleryVideo->slug =  $request->slug;
-            }
+            // if(isset($request->slug))
+            // {
+            //     $galleryVideo->slug =  $request->slug;
+            // }
             $galleryVideo->album_id = $request->album_id;
             $galleryVideo->language = $request->language;
             $galleryVideo->title    =  $request->title;
             $galleryVideo->disk     = settingHelper('default_storage');
-
+            
             $galleryVideo->save();
+
             return redirect()->back()->with('success', __('successfully_added'));
 
         }
         catch (\Exception $e) {
+            dd($e->getMessage());
             Log::error($e->getMessage());
             return null;
         }
