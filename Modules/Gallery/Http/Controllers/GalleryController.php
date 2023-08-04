@@ -360,6 +360,9 @@ class GalleryController extends Controller
             $video->save();
 
             $video = Video::latest()->first();
+            // $gallery_videos = new GalleryVideo();
+            // $gallery_videos->disk = settingHelper('default_storage');
+            // $gallery_videos->album_id = $request->album_id;
             //check path for local public/''
             if (strpos(php_sapi_name(), 'cli') !== false || defined('LARAVEL_START_FROM_PUBLIC')) {
                 $path = '';
