@@ -2,7 +2,7 @@
 @extends('site.layouts.app')
 
 @section('style')
-
+<link rel="stylesheet" href="{{ asset('css/stylefinal.css') }}">
 @endsection
 
 @section('content')
@@ -21,7 +21,6 @@
 
 
 @endsection
-
 
 
 

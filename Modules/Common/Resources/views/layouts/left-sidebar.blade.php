@@ -196,11 +196,6 @@
                                             </a>
                                         </li>
                                     @endif
-                                    <li class="nav-item">
-                                        <a class="nav-link @yield('all-images-active')" href="{{ route('podcast') }}">
-                                            Podcast
-                                        </a>
-                                    </li>
                                    
                             {{--   @if(Sentinel::getUser()->hasAccess(['album_read']) || Sentinel::getUser()->hasAccess(['album_write']) || Sentinel::getUser()->hasAccess(['album_delete']))--}}
                             {{--       <li class="nav-item">--}}
