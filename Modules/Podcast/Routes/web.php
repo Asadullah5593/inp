@@ -12,5 +12,5 @@
 */
 
 Route::prefix('podcast')->group(function() {
-    Route::get('/', 'PodcastController@index')->name('podcast');
+    Route::get('/', 'PodcastController@index');
 });

@@ -1,4 +1,5 @@
 <?php
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -50,7 +51,10 @@ Route::group(
 
                 Route::get('images', 'AlbumController@index')->name('images')->middleware('permissionCheck:album_read');
                 Route::get('videos', 'AlbumController@videos')->name('videos')->middleware('permissionCheck:album_read');
-               
+                Route::get('podcast', 'AlbumController@podcast')->name('podcast');
+
+                Route::get('add-podcast','AlbumController@addPodcast')->name('add-podcast');
+
                 Route::get('add-gallery-image', 'AlbumController@addImage')->name('add-gallery-image')->middleware('permissionCheck:album_write');
                 Route::post('add-album-image', 'AlbumController@saveImageGallery')->name('add-album-image')->middleware('permissionCheck:album_write');
                 Route::get('edit-gallery-image/{id}', 'AlbumController@editImage')->name('edit-gallery-image')->middleware('permissionCheck:album_write');

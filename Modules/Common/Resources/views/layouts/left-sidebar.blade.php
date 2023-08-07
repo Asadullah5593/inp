@@ -197,7 +197,7 @@
                                         </li>
                                     @endif
                                     <li class="nav-item">
-                                        <a class="nav-link @yield('all-images-active')" href="{{ route('podcast') }}">
+                                        <a class="nav-link @yield('all-podcast-active')" href="{{ route('podcast') }}">
                                             Podcast
                                         </a>
                                     </li>
