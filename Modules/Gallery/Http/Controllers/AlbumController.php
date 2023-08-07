@@ -81,6 +81,26 @@ class AlbumController extends Controller
         return view('gallery::video_gallery', compact('activeLang', 'galleryVideos', 'albums'));
     }
 
+    public function podcast()
+    {
+        return view('gallery::podcast');
+    }
+
+    public function addPodcast()
+    {
+        if(Sentinel::getUser()->roles->first()->slug=='xhinua-editor')
+        {
+            $activeLang = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
+            $albums = Album::
+            whereIn('slug',['xinhua-photo-bank','شنہوا-فوٹو-بینک','xinhua-video-service','شِنہواپاکستان-ویڈیوسروس'])
+            ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        }else{
+        $activeLang = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
+        $albums = Album::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        }
+        return view('gallery::add_podcast', compact('activeLang', 'albums'));
+    }
+
 //    public function categories()
 //    {
 //        $imageCategories = ImageCategory::with('album')->orderBy('id', 'ASC')->paginate(10);
