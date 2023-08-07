@@ -803,7 +803,7 @@ background: linear-gradient(0deg, rgba(255,27,0,1) 0%, rgba(251,75,2,1) 100%);
   }
   .col-md-6{
   position: relative;
-    width: 30%;
+    width: 40%;
     min-height: 1px;
     padding-right: 15px;
     padding-left: 15px

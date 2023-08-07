@@ -22,7 +22,9 @@
 <div class="general" style="margin-top: 3rem">
     <div class="top_area">
         <h2 class="h_black_caps" style="font-size: 1.5rem">{{ucwords($category->category_name)}} <span class="h_red">/articles</span></h2>
-        <button class="top_btn">view page</button>
+        {{-- <button class="top_btn" id="articlePageBtn">view page</button> --}}
+        <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="top_btn">view page</button> </a>
+
     </div>
     @if(@count($otherPosts) > 0)
     <div class="general_news">
@@ -74,49 +76,29 @@
     <div class="videos_section" style="margin-top: 3rem">
         <div class="top_area">
             <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">videos</span></h2>
-            <button class="top_btn">view page</button>
+            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}"> <button class="top_btn">view page</button> </a>
         </div>
-        <div class="videos_row">
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-                <p class="p_grey">As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there</p>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-                <p class="p_grey">As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there's nothin' left</p>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-                <p class="p_grey">As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there's nothin' left</p>
-            </div>
+        <div class="row_photos">
+                @foreach($galleryVideos as $item)
+                <div class="col-md-6_photos">
+
+                    @if(!empty($item->video))
+                    <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
+                    @else
+                    <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
+                    @endif 
+                    <p>{{$item->title}}</p>
+                        @if(isset($item->original_image))
+                        <img alt="" src="{{asset($item->original_image)}}" />
+                        <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
+                        @else
+                            <img src="{{asset('images/default-post-image.jpg')}}" alt="">
+                        @endif
+                    </a>
+                </div>
+                @endforeach                
         </div>
 
-        <div class="videos_row">
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-                <p class="p_grey">As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there's nothin' left</p>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-                <p class="p_grey">As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there's nothin' left</p>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-                <p class="p_grey">As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there's nothin' left</p>
-            </div>
-        </div>
 
     </div>
 
@@ -126,36 +108,17 @@
     <div class="videos_section" style="margin-top: 3rem">
         <div class="top_area">
             <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">photos</span></h2>
-            <button class="top_btn">view page</button>
+            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}"> <button class="top_btn">view page</button> </a>
         </div>
-        <div class="videos_row">
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-        </div>
-
-        <div class="videos_row">
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-            </div>
+        <div class="row_photos">
+            @foreach ($galleryImages as $item)
+            <div class="col-md-6_photos">
+                <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                </a>
+                <h4 class="h_black">{{ $item->title }}</h4>
+            </div>   
+            @endforeach
         </div>
 
     </div>
@@ -167,7 +130,7 @@
         <div class="podcast_section">
             <div class="top_area">
                 <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">podcast</span></h2>
-                <button class="top_btn">view page</button>
+                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}"> <button class="top_btn">view page</button> </a>
             </div>
 
             <div class="videos_row">
@@ -289,3 +252,18 @@
     @endif --}}
 </div>
 @endsection
+@push('custom-scripts')
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('#articlePageBtn').click(function() {
+    //   var category = 'your_category'; // Replace 'your_category' with the actual category value
+    //   var slug = 'your_slug'; // Replace 'your_slug' with the actual slug value
+    //   var url = "{{ route('site.sub-category', ['category' => ':category', 'slug' => ':slug']) }}";
+    //   url = url.replace(':category', category).replace(':slug', slug);
+    //   window.location.href = url;
+    });
+  });
+</script>
+@endpush
+

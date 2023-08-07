@@ -771,9 +771,20 @@ class ArticleController extends Controller
 	
 					// $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
 					
-					$galleryVideos = GalleryVideo::get();
+					$galleryVideos = GalleryVideo::orderBy('created_at','desc')
+					->take(4)
+					->get();
 
-					return view('site.partials.home.primary.style_4',compact('category','featuredSliderPosts','galleryVideos','otherPosts','breakingNewss'));
+
+					$galleryImages = imagesGallery::whereHas('album',function($query){
+						$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+					})
+					->orderBy('created_at','desc')
+					->take(4) // Limit the results to the last 4 images
+					->get();
+					
+
+					return view('site.partials.home.primary.style_4',compact('category','featuredSliderPosts','galleryVideos','otherPosts','breakingNewss','galleryImages'));
 	
 				}
 				else if($slug === "videos" || $slug === "ویڈیوز" )
