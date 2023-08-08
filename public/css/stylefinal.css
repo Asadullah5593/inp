@@ -370,7 +370,7 @@ background: linear-gradient(0deg, rgba(255,27,0,1) 0%, rgba(251,75,2,1) 100%);
 }
 
 .podacts_pg_element{
-  width: 19%;
+  /* width: 40%; */
   margin-bottom: 1vw !important;
 }
 
