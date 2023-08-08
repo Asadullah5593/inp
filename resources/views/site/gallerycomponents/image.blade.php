@@ -1,6 +1,6 @@
 <div class="general">
     <div class="top_area">
-        <h1 class="h_red">INP-WEALTHPK</h1>
+        <h1 class="h_red">INP-PHOTOS</h1>
     </div>
 </div>
 
@@ -108,9 +108,18 @@
 
 <!-- post section ends over here.... -->
 
-<div class="all_news photos_3_block">
+<div class="all_news photos_3_block" style="display: flex; flex-wrap:wrap">
 
-    <div class="column_one">
+    @foreach ($galleryImages as $item)
+    <div style="width: 29%; padding:1vw; height:100%">
+        <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+            <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
+        </a>
+        <h4 class="h_black">{{ $item->title }}</h4>
+    </div>   
+    @endforeach
+
+    {{-- <div class="column_one">
         <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
 
         <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
@@ -126,9 +135,9 @@
         <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
 
 
-    </div>
+    </div> --}}
 
-    <div class="column_two">
+    {{-- <div class="column_two">
         <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
 
         <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
@@ -164,7 +173,7 @@
 
         <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
 
-    </div>
+    </div> --}}
 </div>
 {{-- <div class="main_container">
     <div class="news_container">

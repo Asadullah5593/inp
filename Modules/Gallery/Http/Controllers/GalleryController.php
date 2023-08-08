@@ -2,6 +2,9 @@
 
 namespace Modules\Gallery\Http\Controllers;
 
+// use Intervention\Image\Facades\Image; // Add this line to import the Intervention Image facade
+use Illuminate\Support\Facades\Redirect; // Add this line for the Redirect facade
+
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -493,14 +496,16 @@ class GalleryController extends Controller
     }
 
     public function audioUpload(Request $request){
-
         $requestAudio           = $request->file('audio');
+        $requestImage = $request->file('files'); // Add this line to get the image file
+
         if ($requestAudio) :
             $validator = Validator::make($request->all(), [
                 'audio' => 'required|mimes:mp3,wav',
-            ])->validate();
+                'files' => 'required|image|mimes:jpeg,png,jpg,webp,gif|max:2048',
+                ])->validate();
             $audio                  = new Audio();
-
+                
             $filename               = $requestAudio->getClientOriginalName();
 
             \Log::info('success');
@@ -514,6 +519,12 @@ class GalleryController extends Controller
             endif;
 
             $originalAudioUrl       = $directory . $audioName_original. '.' . $fileType;
+
+            $imageFilename = $requestImage->getClientOriginalName();
+            $imageFileType = $requestImage->getClientOriginalExtension();
+            $imageNameOriginal = date('YmdHis') . "_original_image" . rand(1, 50);
+            $imageDirectory = 'public/images/';
+
             if(settingHelper('default_storage') =='s3') :
                 try {
 //                    Storage::disk('s3')->put($originalAudioUrl, $requestAudio);
@@ -527,6 +538,7 @@ class GalleryController extends Controller
             elseif(settingHelper('default_storage') =='local'):
                 try {
                     $saveOriginal = $requestAudio->move($directory, $originalAudioUrl);
+                    $saveOriginalImage = $requestImage->move($imageDirectory, $imageNameOriginal . '.' . $imageFileType);
                 }
                 catch(\Exception $e){
                     $data['status']     = 'error';
@@ -538,14 +550,14 @@ class GalleryController extends Controller
 
             $audio->audio_name      = $filename;
             $audio->original        = $audioName_original;
-
+            $audio->banner          = str_replace("public/", "", $imageDirectory . $imageNameOriginal . '.' . $imageFileType);
             $audio->audio_type      = $fileType;
             $audio->original        = str_replace("public/","", $originalAudioUrl);
             $audio->disk            = settingHelper('default_storage');
             $audio->save();
 
-            return Response()->json([$audio]);
-        else :
+            return redirect()->route('add-podcast')->with('success', 'Data saved successfully.');
+            else :
             $data['status']                 = 'error';
             $data['message']                = __('upload_failed');
 

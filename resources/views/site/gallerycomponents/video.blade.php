@@ -12,7 +12,29 @@
             <h2 class="h_black_caps"><span class="h_red">videos</span></h2>
             <button class="top_btn">view page</button>
         </div>
-        <div class="videos_row">
+
+        <div class="team">
+            <ul class="auto-grid" role="list">
+                @foreach($galleryVideos as $item)
+                <li>
+                    @if(!empty($item->video))
+                    <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
+                    @else
+                    <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
+                    @endif 
+                    <p>{{$item->title}}</p>
+                        @if(isset($item->original_image))
+                        <img alt="" src="{{asset($item->original_image)}}" />
+                        <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
+                        @else
+                            <img src="{{asset('images/default-post-image.jpg')}}" alt="">
+                        @endif
+                    </a>
+                </li>
+                @endforeach
+            </ul>
+        </div>
+        {{-- <div class="videos_row">
             <div class="video_element">
                 <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
                 <h4 class="h_black">what is generative AI?</h4>
@@ -31,8 +53,29 @@
                 <p class="p_grey">As I walk through the valley of the shadow of death
                     I take a look at my life and realize there's nothin' left</p>
             </div>
-        </div>
+        </div> --}}
 
+        {{-- <div class="videos_row">
+            <div class="video_element">
+                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+                <h4 class="h_black">what is generative AI?</h4>
+                <p class="p_grey">As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left</p>
+            </div>
+            <div class="video_element">
+                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+                <h4 class="h_black">what is generative AI?</h4>
+                <p class="p_grey">As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left</p>
+            </div>
+            <div class="video_element">
+                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
+                <h4 class="h_black">what is generative AI?</h4>
+                <p class="p_grey">As I walk through the valley of the shadow of death
+                    I take a look at my life and realize there's nothin' left</p>
+            </div>
+        </div> --}}
+{{-- 
         <div class="videos_row">
             <div class="video_element">
                 <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
@@ -52,9 +95,9 @@
                 <p class="p_grey">As I walk through the valley of the shadow of death
                     I take a look at my life and realize there's nothin' left</p>
             </div>
-        </div>
+        </div> --}}
 
-        <div class="videos_row">
+        {{-- <div class="videos_row">
             <div class="video_element">
                 <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
                 <h4 class="h_black">what is generative AI?</h4>
@@ -73,9 +116,9 @@
                 <p class="p_grey">As I walk through the valley of the shadow of death
                     I take a look at my life and realize there's nothin' left</p>
             </div>
-        </div>
+        </div> --}}
 
-        <div class="videos_row">
+        {{-- <div class="videos_row">
             <div class="video_element">
                 <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
                 <h4 class="h_black">what is generative AI?</h4>
@@ -94,9 +137,9 @@
                 <p class="p_grey">As I walk through the valley of the shadow of death
                     I take a look at my life and realize there's nothin' left</p>
             </div>
-        </div>
+        </div> --}}
 
-        <div class="videos_row">
+        {{-- <div class="videos_row">
             <div class="video_element">
                 <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
                 <h4 class="h_black">what is generative AI?</h4>
@@ -115,9 +158,9 @@
                 <p class="p_grey">As I walk through the valley of the shadow of death
                     I take a look at my life and realize there's nothin' left</p>
             </div>
-        </div>
+        </div> --}}
 
-        <div class="videos_row">
+        {{-- <div class="videos_row">
             <div class="video_element">
                 <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
                 <h4 class="h_black">what is generative AI?</h4>
@@ -136,28 +179,7 @@
                 <p class="p_grey">As I walk through the valley of the shadow of death
                     I take a look at my life and realize there's nothin' left</p>
             </div>
-        </div>
-
-        <div class="videos_row">
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-                <p class="p_grey">As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there's nothin' left</p>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-                <p class="p_grey">As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there's nothin' left</p>
-            </div>
-            <div class="video_element">
-                <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-                <h4 class="h_black">what is generative AI?</h4>
-                <p class="p_grey">As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there's nothin' left</p>
-            </div>
-        </div>
+        </div> --}}
 
     </div>
 

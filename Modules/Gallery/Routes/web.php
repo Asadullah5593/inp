@@ -48,6 +48,7 @@ Route::group(
 //                Route::post('add-album-category', 'AlbumController@addCategory')->name('add-album-category')->middleware('permissionCheck:album_write');
 //                Route::get('edit-album-category/{id}', 'AlbumController@editCategory')->name('edit-album-category')->middleware('permissionCheck:album_write');
 //                Route::post('update-album-category', 'AlbumController@updateCategory')->name('update-album-category')->middleware('permissionCheck:album_write');
+                Route::post('podcasts-save','GalleryController@audioUpload')->name('podcasts.save');
 
                 Route::get('images', 'AlbumController@index')->name('images')->middleware('permissionCheck:album_read');
                 Route::get('videos', 'AlbumController@videos')->name('videos')->middleware('permissionCheck:album_read');

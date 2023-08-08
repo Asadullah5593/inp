@@ -80,6 +80,7 @@
                                     </div>
                                 </div> --}}
                                 <!-- Table Filter -->
+                                {{-- {{ dd($audios) }} --}}
                                 <table class="table table-bordered table-striped" role="grid">
                                     <thead>
                                     <tr role="row">
@@ -94,6 +95,21 @@
                                         @endif
                                     </tr>
                                     </thead>
+                                    <tbody>
+                                        @foreach ($audios as $a)
+                                            
+                                        <tr role="row">
+                                            <th>{{ $a->id }}</th>
+                                            <th>{{ $a->audio_name }}</th>
+                                            <th>{{ "en" }}</th>
+                                            <th>{{ "INP-Wealthpk" }}</th>
+                                            <th></th>
+                                            <th>{{ $a->created_at }}</th>
+                                            <th></th>
+                                        </tr>
+                                        @endforeach
+
+                                        </tbody>
                                     <tbody>
 
                                     </tbody>
