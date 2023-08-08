@@ -1116,6 +1116,15 @@ class ArticleController extends Controller
 						->get();
 						return view('site.pages.wpk_photos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
 					}
+					if(str_contains(CurrentUrl(), 'podcast') && $subCategory->slug == "podcast")
+					{
+						// $galleryImages = SubCategory::leftJoin("albums","albums.slug","sub_categories.slug")
+						// ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+						// ->where('albums.slug','photos_wpk')
+						// ->select("gallery_images.*")
+						// ->get();
+						return view('site.pages.wpk_podcast',compact('galleryVideos','galleryImages','slug','category','subCategory'));
+					}
 					if(str_contains(CurrentUrl(), 'photos') || str_contains(CurrentUrl(), 'videos'))
 					{
 						return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','subCategory'));

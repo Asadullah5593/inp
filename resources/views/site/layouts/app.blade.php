@@ -358,6 +358,16 @@
             });
         }
     </script>
+    <script>
+          document.getElementById('openButton').addEventListener('click', function() {
+    document.getElementById('popup').style.display = 'block';
+});
+
+function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+}
+
+    </script>
 @yield('quiz')
 </body>
 </html>
