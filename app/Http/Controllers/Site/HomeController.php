@@ -256,9 +256,9 @@ class HomeController extends Controller
 	
         // $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
 
-        $galleryVideos = GalleryVideo::get();
+        $galleryVideos = GalleryVideo::limit(6)->get();
 
-        $galleryImages = GalleryImage::get();
+        $galleryImages = GalleryImage::limit(6)->get();
 
         // TWITTER POSTS
 
