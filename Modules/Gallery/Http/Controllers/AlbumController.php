@@ -2,6 +2,8 @@
 
 namespace Modules\Gallery\Http\Controllers;
 
+use Illuminate\Support\Facades\DB;
+
 use Aws\S3\Exception\S3Exception as S3;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -81,9 +83,10 @@ class AlbumController extends Controller
         return view('gallery::video_gallery', compact('activeLang', 'galleryVideos', 'albums'));
     }
 
-    public function podcast()
+    public function podcast(Request $request)
     {
-        return view('gallery::podcast');
+        $audios = DB::table('audio')->get();
+        return view('gallery::podcast', compact('audios'));
     }
 
     public function addPodcast()

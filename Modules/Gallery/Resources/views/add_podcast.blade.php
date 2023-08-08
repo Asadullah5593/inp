@@ -42,9 +42,9 @@
                         </div>
                         <!-- Main Content section start -->
                         <div class="col-12 col-lg-8">
-                            {{--                            {!!  Form::open(['route'=>'add-album-image','method' => 'post','enctype'='multipart/form-data']) !!}--}}
+                            {{-- {!!  Form::open(['route'=>'add-album-image','method' => 'post','enctype'='multipart/form-data']) !!} --}}
                             <form class="author-form" name="author-form" method="post"
-                                  action="{{ route('add-album-image') }}" enctype="multipart/form-data">
+                                  action="{{ route("podcasts.save") }}" enctype="multipart/form-data">
                                 @csrf
                                 <div class="add-new-page  bg-white p-20 m-b-20">
                                     <div class="add-new-header clearfix m-b-20">
@@ -120,12 +120,16 @@
                                     </div>
                                     <div class="col-sm-12 mt-2">
                                         <div class="form-group form-float form-group-sm text-right">
-                                            <input type="file" name="audio" id="audio" required>
+                                            <input type="file" name="audio" id="audio" accept="audio/mp3, audio/wav" required>
+                                        </div>
+                                        <div class="form-group form-float form-group-sm text-right">
+                                            <button type="submit" class="btn btn-primary">Add Podcast</button>
                                         </div>
                                     </div>
                                 </div>
+                               
                             </form>
-                            {{--{!! Form::close() !!}--}}
+                            {{-- {!! Form::close() !!} --}}
                         </div>
                         <!-- Main Content section end -->
 
