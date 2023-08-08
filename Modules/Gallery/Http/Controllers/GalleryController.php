@@ -496,6 +496,11 @@ class GalleryController extends Controller
     }
 
     public function audioUpload(Request $request){
+        // dd($request);
+        $language = $request->language;
+        $album_id = $request->album_id;
+        $title = $request->title;
+
         $requestAudio           = $request->file('audio');
         $requestImage = $request->file('files'); // Add this line to get the image file
 
@@ -523,7 +528,7 @@ class GalleryController extends Controller
             $imageFilename = $requestImage->getClientOriginalName();
             $imageFileType = $requestImage->getClientOriginalExtension();
             $imageNameOriginal = date('YmdHis') . "_original_image" . rand(1, 50);
-            $imageDirectory = 'public/images/';
+            $imageDirectory = 'images/';
 
             if(settingHelper('default_storage') =='s3') :
                 try {
@@ -554,6 +559,9 @@ class GalleryController extends Controller
             $audio->audio_type      = $fileType;
             $audio->original        = str_replace("public/","", $originalAudioUrl);
             $audio->disk            = settingHelper('default_storage');
+            $audio->album_id = $request->album_id;
+            $audio->title = $request->title;
+            $audio->language = $request->language;
             $audio->save();
 
             return redirect()->route('add-podcast')->with('success', 'Data saved successfully.');
