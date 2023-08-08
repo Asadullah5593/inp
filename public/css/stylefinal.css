@@ -366,11 +366,12 @@ background: linear-gradient(0deg, rgba(255,27,0,1) 0%, rgba(251,75,2,1) 100%);
   display: flex;
 }
 .podcast_pg_row{
-  display:flex ;
-  justify-content: space-between;
+  
 }
+
 .podacts_pg_element{
   width: 19%;
+  margin-bottom: 1vw !important;
 }
 
 .podcast_pg_img{
@@ -798,6 +799,9 @@ background: linear-gradient(0deg, rgba(255,27,0,1) 0%, rgba(251,75,2,1) 100%);
       flex-direction: column !important;
   }
 }
+
+
+
   
 
 
