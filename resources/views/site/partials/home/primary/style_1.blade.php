@@ -66,44 +66,119 @@
    <!-- section one main starts here...... -->
 
 <div style="display:flex;flex-wrap:wrap;width:" class="all_news">
+    @if (count($featuredCategories))
+    @foreach ($featuredCategories as $category_rows) 
+        @php($categoryOtherPosts = \Modules\Post\Entities\Post::select("posts.*")->distinct()
+        ->join('post_category', function($join) use ($category_rows)
+        {
+            $join->on("posts.id", "=","post_category.post_id")
+            ->where('post_category.category_id','=',$category_rows->id)
+            ->where('posts.visibility', 1)
+            ->where('posts.featured', 1);
 
-    <div style="width:30% ;padding:1vw;">
-        <h2 class="h_red">latest news</h2>
+        })->orderBy('id','DESC')->limit(3)->get())
+        {{-- {{ dd($categoryOtherPosts) }} --}}
+         @php($featuredScheduledPosts = $featuredScheduledPostsAll->where('category_id',$category_rows->id)->sortBy('order')->values())
+         @php($indexCount = 0)
 
-        <img class="inline_main" src="{{asset('images/default-post-image.jpg')}}" alt="">
+         @php($indexDurationCount = 0)
+        @if(!empty($featuredScheduledPosts[$indexDurationCount]) || !empty($categoryOtherPosts[$indexCount]))
+        @if(isset($categoryOtherPosts[$indexCount]) || isset($featuredScheduledPosts[$indexDurationCount]->post))
+        <div style="width:30% ;padding:1vw;">
+            <h2 class="h_red">{{strtoupper($category_rows->category_name)}}</h2>
 
-        <h3 class="h_black">China's neihgbouring region:</h3>
+            @if(!empty($featuredScheduledPosts[$indexDurationCount]) )
+            <img class="inline_main" src="{{asset($featuredScheduledPosts[$indexDurationCount]->post->image->original_image)}}" alt="">
 
-        <h3 class="h_black">Global Times Editorial</h3>
+            <h3 class="h_black">{{$featuredScheduledPosts[$indexDurationCount]->post->title}}</h3>
 
-        <p class="p_grey"> As I walk through the valley of the shadow of death
-            I take a look at my life and realize there's nothin' left
-            'Cause I've been blastin' and laughin' so long, that
-            Even my momma thinks that my mind is gone</p>
+            <h3 class="h_black">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</h3>
 
-        <hr class="hr_grey">
-    </div>    
+            <p class="p_grey"></p>
+            
+            @php($indexDurationCount = $indexDurationCount + 1)
+            @else
+            @if(isset($categoryOtherPosts[$indexCount]) )
+                @if(!empty($categoryOtherPosts[$indexCount]))
+                @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
+                @php($indexCount = $indexCount + 1)
+                @endif
+                @if(isset($categoryOtherPosts[$indexCount]->image))
+                    <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" class="inline_main" alt="">
+                @else
+                    <img src="{{asset('images/default-post-image.jpg')}}" class="inline_main" alt="">
+                @endif
+                <h3 class="h_black">{{$categoryOtherPosts[$indexCount]->title}}</h3>
 
-    
-      
+                <h3 class="h_black">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</h3>
 
+                <p class="p_grey"></p>
+                @php($indexCount = $indexCount + 1)
+                @endif
+                @endif
+            @endif
+            {{-- Second block --}}
+            @if(!empty($featuredScheduledPosts[$indexDurationCount]))
+            <h3 class="h_black">{{$featuredScheduledPosts[$indexDurationCount]->post->title}}</h3>
 
+            <h3 class="h_black">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</h3>
 
-       
+            <p class="p_grey"></p>
+            @php($indexDurationCount = $indexDurationCount + 1)
+            @else
+                @if(isset($categoryOtherPosts[$indexCount]) )
+                @if(!empty($categoryOtherPosts[$indexCount]))
+                @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
+                @php($indexCount = $indexCount + 1)
+                @endif
+                @if(isset($categoryOtherPosts[$indexCount]->image))
+                    <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" class="inline_main" alt="">
+                @else
+                    <img src="{{asset('images/default-post-image.jpg')}}" class="inline_main" alt="">
+                @endif
+                <h3 class="h_black">{{$categoryOtherPosts[$indexCount]->title}}</h3>
 
+                <h3 class="h_black">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</h3>
 
-                
+                <p class="p_grey"></p>
+                @php($indexCount = $indexCount + 1)
+                @endif
+                @endif
+            @endif
+            {{-- Third Block --}}
+            @if(!empty($featuredScheduledPosts[$indexDurationCount]))
+            <h3 class="h_black">{{$featuredScheduledPosts[$indexDurationCount]->post->title}}</h3>
 
-    
-   
+            <h3 class="h_black">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</h3>
 
-   
-    
+            <p class="p_grey"></p>
+            @php($indexDurationCount = $indexDurationCount + 1)
+            @else
+                @if(isset($categoryOtherPosts[$indexCount]) )
+                @if(!empty($categoryOtherPosts[$indexCount]))
+                @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
+                @php($indexCount = $indexCount + 1)
+                @endif
+                @if(isset($categoryOtherPosts[$indexCount]->image))
+                    <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" class="inline_main" alt="">
+                @else
+                    <img src="{{asset('images/default-post-image.jpg')}}" class="inline_main" alt="">
+                @endif
+                <h3 class="h_black">{{$categoryOtherPosts[$indexCount]->title}}</h3>
 
+                <h3 class="h_black">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</h3>
 
-
-
-
+                <p class="p_grey"></p>
+                @php($indexCount = $indexCount + 1)
+                @endif
+                @endif
+            @endif
+            <hr class="hr_grey">
+        </div>    
+        @endif
+        @endif
+    @endforeach
+    @endif
 </div>
 
 
@@ -111,25 +186,44 @@
 <!-- section one main ends overe here.... -->
 
 <!-- section two vids start over here... -->
+@if(@count($galleryVideos) > 0)
 <div class="videos_section">
     <div class="top_area">
         <h2 class="h_red">videos</h2>
         <button class="top_btn">view page</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;width:" >
-
+        @foreach ($galleryVideos  as $item)
         <div style="width:30% ;padding:1vw;" class="video_element">
-            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-            <h4 class="h_black">what is generative AI?</h4>
-            <p class="p_grey">As I walk through the valley of the shadow of death
-                I take a look at my life and realize there's nothin' left</p>
+
+            @if(!empty($item->video))
+            <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
+            @else
+            <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
+            @endif 
+            <p>{{$item->title}}</p>
+                @if(isset($item->original_image))
+                <img alt="" src="{{asset($item->original_image)}}" />
+                <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
+                @else
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
+                @endif
+            </a>
         </div>
+        {{-- <div style="width:30% ;padding:1vw;" class="video_element">
+            <a href="{{ route('video.detail',['id'=>Crypt::encrypt($video->id)]) }}" class="img_block">
+                @if(isset($video->videoThumbnail->original_image))
+                    <img src="{{asset($video->videoThumbnail->original_image)}}" alt="" lass="video_section_img">
+                @endif
+            </a>
+            <h4 class="h_black">{{$video->title}}</h4>
+            <p class="p_grey">@if(isset($video->ytapi->statistics->viewCount)){{ ($video->ytapi->statistics->viewCount) }} views @endif</p>
+        </div> --}}
+        @endforeach
        
     </div>
-
-
 </div>
-
+@endif
 <!-- section two vids ends over here.... -->
 
 <!-- section two photos start over here... -->

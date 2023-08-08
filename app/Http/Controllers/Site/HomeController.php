@@ -256,9 +256,9 @@ class HomeController extends Controller
 	
         // $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
 
-        $galleryVideos = GalleryVideo::get();
+        $galleryVideos = GalleryVideo::limit(6)->get();
 
-        $galleryImages = GalleryImage::get();
+        $galleryImages = GalleryImage::limit(6)->get();
 
         // TWITTER POSTS
 
@@ -395,6 +395,7 @@ class HomeController extends Controller
         // $color1 = Setting::where('title', 'color1')->first();
         // $color2 = Setting::where('title', 'color2')->first();
         // $color3 = Setting::where('title', 'color3')->first();
+
         return view('site.pages.home', compact('categories','primarySection','primarySectionPosts', 'sliderPosts', 'categorySections','video_posts','totalPostCount','latest_posts','featuredSliderPosts','featuredCategories','galleryVideos','featuredScheduledPostsAll','breakingNews','status','featuredScheduledPostsIds','allGalleryVideos','galleryImages'));
     }
 
