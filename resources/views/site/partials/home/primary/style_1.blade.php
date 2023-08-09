@@ -225,29 +225,31 @@
 </div>
 @endif
 <!-- section two vids ends over here.... -->
-
+@if(@count($galleryImages) > 0)
+@if($language->text_direction == "LTR")
+@php($slug = "photos")
+@else
+@php($slug = "تصاویر" )
+@endif
 <!-- section two photos start over here... -->
 <div class="videos_section">
     <div class="top_area">
         <h2 class="h_red">photos</h2>
-        <button class="top_btn">view page</button>
+        <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}">view page</a>
     </div>
    
     <div style="display:flex;flex-wrap:wrap;width:" >
-
+        @foreach($galleryImages  as $images)
         <div style="width:30% ;padding:1vw;" class="video_element">
-            <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="video_section_img">
-            <h4 class="h_black">what is generative AI?</h4>
-            <p class="p_grey">As I walk through the valley of the shadow of death
-                I take a look at my life and realize there's nothin' left</p>
+            <img src="{{asset($images->original_image)}}" alt="" class="video_section_img">
+            <h4 class="h_black">{{ $images->title }}</h4>
+            <p class="p_grey"></p>
         </div>
-
-        
-       
+        @endforeach
     </div>
 
 </div>
-
+@endif
 <!-- section two photos ends over here.... -->
 
 <!-- section podcast starts over here... -->
@@ -271,10 +273,6 @@
                 </p>
             </div>
         </div>
-
-        
-        
-       
     </div>
 
 </div>
