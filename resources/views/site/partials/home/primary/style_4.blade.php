@@ -23,7 +23,7 @@
     <div class="top_area">
         <h2 class="h_black_caps" style="font-size: 1.5rem">{{ucwords($category->category_name)}} <span class="h_red">/articles</span></h2>
         {{-- <button class="top_btn" id="articlePageBtn">view page</button> --}}
-        <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="top_btn">view page</button> </a>
+        <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button  style="font-size: 11px;" class="top_btn">view page</button> </a>
 
     </div>
     @if(@count($otherPosts) > 0)
@@ -76,7 +76,7 @@
     <div class="videos_section" style="margin-top: 3rem">
         <div class="top_area">
             <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">videos</span></h2>
-            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}"> <button class="top_btn">view page</button> </a>
+            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}"> <button  style="font-size: 11px;" class="top_btn">view page</button> </a>
         </div>
         <div class="row_photos">
                 @foreach($galleryVideos as $item)
@@ -108,7 +108,7 @@
     <div class="videos_section" style="margin-top: 3rem">
         <div class="top_area">
             <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">photos</span></h2>
-            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}"> <button class="top_btn">view page</button> </a>
+            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}"> <button  style="font-size: 11px;" class="top_btn">view page</button> </a>
         </div>
         <div class="row_photos">
             @foreach ($galleryImages as $item)
@@ -130,110 +130,65 @@
         <div class="podcast_section">
             <div class="top_area">
                 <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">podcast</span></h2>
-                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}"> <button class="top_btn">view page</button> </a>
+                <a  href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}"> <button  style="font-size: 11px;" class="top_btn">view page</button> </a>
             </div>
 
-            <div class="videos_row">
-                <div class="podcast_element">
-                    <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
-                    <div class="podcast_element_inner">
-                        <h6 class="h_black">
-                            the create fund: international winners of the unique content brief content
-                        </h6>
-                        <p style="font-size: x-small;" class="p_grey">
-                            As I walk through the valley of the shadow of death
-                            I take a look at my life and realize there's nothin' left
-                        </p>
-                    </div>
-                </div>
-                <div class="podcast_element">
-                    <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
-                    <div class="podcast_element_inner">
-                        <h6 class="h_black">
-                            the create fund: international winners of the unique content brief content
-                        </h6>
-                        <p style="font-size: x-small;" class="p_grey">
-                            As I walk through the valley of the shadow of death
-                            I take a look at my life and realize there's nothin' left
-                        </p>
-                    </div>
-                </div>
-                <div class="podcast_element">
-                    <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
-                    <div class="podcast_element_inner">
-                        <h6 class="h_black">
-                            the create fund: international winners of the unique content brief content
-                        </h6>
-                        <p style="font-size: x-small;" class="p_grey">
-                            As I walk through the valley of the shadow of death
-                            I take a look at my life and realize there's nothin' left
-                        </p>
-                    </div>
-                </div>
-                <div class="podcast_element">
-                    <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
-                    <div class="podcast_element_inner">
-                        <h6 class="h_black">
-                            the create fund: international winners of the unique content brief content
-                        </h6>
-                        <p style="font-size: x-small;" class="p_grey">
-                            As I walk through the valley of the shadow of death
-                            I take a look at my life and realize there's nothin' left
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="videos_row">
-                <div class="podcast_element">
-                    <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
-                    <div class="podcast_element_inner">
-                        <h6 class="h_black">
-                            the create fund: international winners of the unique content brief content
-                        </h6>
-                        <p style="font-size: x-small;" class="p_grey">
-                            As I walk through the valley of the shadow of death
-                            I take a look at my life and realize there's nothin' left
-                        </p>
-                    </div>
-                </div>
-                <div class="podcast_element">
-                    <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
-                    <div class="podcast_element_inner">
-                        <h6 class="h_black">
-                            the create fund: international winners of the unique content brief content
-                        </h6>
-                        <p style="font-size: x-small;" class="p_grey">
-                            As I walk through the valley of the shadow of death
-                            I take a look at my life and realize there's nothin' left
-                        </p>
-                    </div>
-                </div>
-                <div class="podcast_element">
-                    <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
-                    <div class="podcast_element_inner">
-                        <h6 class="h_black">
-                            the create fund: international winners of the unique content brief content
-                        </h6>
-                        <p style="font-size: x-small;" class="p_grey">
-                            As I walk through the valley of the shadow of death
-                            I take a look at my life and realize there's nothin' left
-                        </p>
-                    </div>
-                </div>
-                <div class="podcast_element">
-                    <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
-                    <div class="podcast_element_inner">
-                        <h6 class="h_black">
-                            the create fund: international winners of the unique content brief content
-                        </h6>
-                        <p style="font-size: x-small;" class="p_grey">
-                            As I walk through the valley of the shadow of death
-                            I take a look at my life and realize there's nothin' left
-                        </p>
-                    </div>
-                </div>
-            </div>
-
+            <div  style="display: flex; flex-wrap: wrap;">
+        
+        
+                {{-- <div class="podacts_pg_element"> --}}
+                    @foreach ($audios as $index => $item)
+           
+        
+                        <div style="width: 20% !important; padding:1vw; " class="podacts_pg_element">
+                            <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
+                            <h6 class="h_black">{{ $item->title }}</h6>
+                            {{-- <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6> --}}
+                           
+                              
+                        </div> 
+                
+                       
+            
+                        <div class="modal fade" id="myModal_{{ $item->id }}">
+                            <div class="modal-dialog">
+                              <div class="modal-content">
+                          
+                                <!-- Modal Header -->
+                                <div class="modal-header">
+                                  <h4 class="modal-title"> </h4>
+                                  <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                </div>
+                          
+                                <!-- Modal Body -->
+                                <div class="modal-body">
+                                    <img id="openButton" src="{{ asset($item->banner) }}" alt="" class="podcast_pg_img">
+                                    <h6 style="text-align: center" class="h_black">{{ $item->title }}</h6>
+                                    <audio controls style="width:100%">
+                                        <source src="{{ asset($item->original) }}" type="audio/mpeg">
+                                            <source src="{{ asset($item->original) }}" type="audio/wav">
+                                                <source src="{{ asset($item->original) }}" type="audio/mp3">
+                    
+                                            Your browser does not support the audio element.
+                    
+                                    </audio>
+                                </div>
+                          
+                                <!-- Modal Footer -->
+                              
+                          
+                              </div>
+                            </div>
+                          </div>
+                          
+                     
+        
+                    @endforeach
+        
+            
+        
+        </div> 
+        
         </div>
     </div>
 

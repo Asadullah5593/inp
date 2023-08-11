@@ -2,7 +2,6 @@
 
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous"> --}}
 
@@ -27,8 +26,7 @@
 </div>
 
 <div class="general">
-    <div  style="display: flex; flex-wrap: wrap;"
-    >
+    <div  style="display: flex; flex-wrap: wrap;">
         
         
             {{-- <div class="podacts_pg_element"> --}}
