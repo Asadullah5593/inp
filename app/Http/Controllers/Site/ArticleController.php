@@ -782,9 +782,11 @@ class ArticleController extends Controller
 					->orderBy('created_at','desc')
 					->take(4) // Limit the results to the last 4 images
 					->get();
-					
 
-					return view('site.partials.home.primary.style_4',compact('category','featuredSliderPosts','galleryVideos','otherPosts','breakingNewss','galleryImages'));
+					$audios = DB::table('audio')->limit(4)->get();
+
+
+					return view('site.partials.home.primary.style_4',compact('category','featuredSliderPosts','galleryVideos','otherPosts','breakingNewss','galleryImages','audios'));
 	
 				}
 				else if($slug === "videos" || $slug === "ویڈیوز" )

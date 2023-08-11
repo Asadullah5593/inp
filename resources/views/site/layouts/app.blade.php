@@ -8,6 +8,7 @@
   @include('site.partials.seo_og')
 
     <title>{{ settingHelper('application_name') }}</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 
     <!-- CSS File -->
         @if($language->text_direction == "RTL")
@@ -60,7 +61,6 @@
 
 <!-- Template Developed By  -->
     @stack('style')
-
     <style type="text/css">
         :root {
             --primary-color: {{data_get(activeTheme(), 'options.primary_color')}};

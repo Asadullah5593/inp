@@ -187,10 +187,15 @@
 
 <!-- section two vids start over here... -->
 @if(@count($galleryVideos) > 0)
+@if($language->text_direction == "LTR")
+@php($slug = "videos")
+@else
+@php($slug = "ویڈیوز" )
+@endif
 <div class="videos_section">
     <div class="top_area">
         <h2 class="h_red">videos</h2>
-        <button class="top_btn">view page</button>
+        <button class="top_btn" style="font-size: 11px;">view page</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;width:" >
         @foreach ($galleryVideos  as $item)
@@ -235,7 +240,7 @@
 <div class="videos_section">
     <div class="top_area">
         <h2 class="h_red">photos</h2>
-        <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}">view page</a>
+        <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
     </div>
    
     <div style="display:flex;flex-wrap:wrap;width:" >
@@ -256,24 +261,64 @@
 <div class="videos_section">
     <div class="top_area">
         <h2 class="h_red">podcast</h2>
-        <button class="top_btn">view page</button>
+        <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
     </div>
 
-    <div style="display:flex;flex-wrap:wrap;width:">
+    <div  style="display: flex; flex-wrap: wrap;">
         
-        <div style="width:22% ;padding:1vw;"  class="podcast_element">
-            <img class="podcast_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
-            <div class="podcast_element_inner">
-                <h6 class="h_black">
-                    the create fund: international winners of the unique content brief content
-                </h6>
-                <p style="font-size: x-small;" class="p_grey">
-                    As I walk through the valley of the shadow of death
-                    I take a look at my life and realize there's nothin' left
-                </p>
-            </div>
-        </div>
-    </div>
+        
+        {{-- <div class="podacts_pg_element"> --}}
+            @foreach ($audios as $index => $item)
+   
+
+                <div style="width: 20% !important; padding:1vw; " class="podacts_pg_element">
+                    <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
+                    <h6 class="h_black">{{ $item->title }}</h6>
+                    {{-- <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6> --}}
+                   
+                      
+                </div> 
+        
+               
+    
+                <div class="modal fade" id="myModal_{{ $item->id }}">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                  
+                        <!-- Modal Header -->
+                        <div class="modal-header">
+                          <h4 class="modal-title"> </h4>
+                          <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                  
+                        <!-- Modal Body -->
+                        <div class="modal-body">
+                            <img id="openButton" src="{{ asset($item->banner) }}" alt="" class="podcast_pg_img">
+                            <h6 style="text-align: center" class="h_black">{{ $item->title }}</h6>
+                            <audio controls style="width:100%">
+                                <source src="{{ asset($item->original) }}" type="audio/mpeg">
+                                    <source src="{{ asset($item->original) }}" type="audio/wav">
+                                        <source src="{{ asset($item->original) }}" type="audio/mp3">
+            
+                                    Your browser does not support the audio element.
+            
+                            </audio>
+                        </div>
+                  
+                        <!-- Modal Footer -->
+                      
+                  
+                      </div>
+                    </div>
+                  </div>
+                  
+             
+
+            @endforeach
+
+    
+
+</div> 
 
 </div>
 

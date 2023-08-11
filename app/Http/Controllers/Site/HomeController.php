@@ -395,8 +395,9 @@ class HomeController extends Controller
         // $color1 = Setting::where('title', 'color1')->first();
         // $color2 = Setting::where('title', 'color2')->first();
         // $color3 = Setting::where('title', 'color3')->first();
+        $audios = DB::table('audio')->limit(6)->get();
 
-        return view('site.pages.home', compact('categories','primarySection','primarySectionPosts', 'sliderPosts', 'categorySections','video_posts','totalPostCount','latest_posts','featuredSliderPosts','featuredCategories','galleryVideos','featuredScheduledPostsAll','breakingNews','status','featuredScheduledPostsIds','allGalleryVideos','galleryImages'));
+        return view('site.pages.home', compact('categories','primarySection','primarySectionPosts', 'sliderPosts', 'categorySections','video_posts','totalPostCount','latest_posts','featuredSliderPosts','featuredCategories','galleryVideos','featuredScheduledPostsAll','breakingNews','status','featuredScheduledPostsIds','allGalleryVideos','galleryImages','audios'));
     }
 
     public function categorySections($language)
