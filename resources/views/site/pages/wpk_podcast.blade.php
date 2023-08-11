@@ -4,7 +4,30 @@
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
 {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous"> --}}
-
+<style>
+    .custom_all{
+     display: flex;
+     flex-wrap: wrap
+    }
+ 
+    .custom_content{
+     width:30%;
+     padding:1vw;
+ 
+    }
+ 
+    @media (max-width: 768px) {
+   .custom_all{
+     flex-direction: column
+   }
+   .custom_content{
+     width: 90%;
+     margin: auto;
+     
+ }
+ }
+ 
+ </style>
 
 @endsection
 
@@ -26,14 +49,14 @@
 </div>
 
 <div class="general">
-    <div  style="display: flex; flex-wrap: wrap;">
+    <div class="custom_all">
         
         
             {{-- <div class="podacts_pg_element"> --}}
                 @foreach ($audios as $index => $item)
        
     
-                    <div style="width: 20% !important; padding:1vw; " class="podacts_pg_element">
+                    <div  style="width: 20% !important; padding:1vw; " class="podacts_pg_element custom_content">
                         <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
                         <h6 class="h_black">{{ $item->title }}</h6>
                         {{-- <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6> --}}

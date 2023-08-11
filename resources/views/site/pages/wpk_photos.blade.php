@@ -3,6 +3,30 @@
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
+<style>
+    .custom_all{
+     display: flex;
+     flex-wrap: wrap
+    }
+ 
+    .custom_content{
+     width:30%;
+     padding:1vw;
+ 
+    }
+ 
+    @media (max-width: 768px) {
+   .custom_all{
+     flex-direction: column
+   }
+   .custom_content{
+     width: 90%;
+     margin: auto;
+     
+ }
+ }
+ 
+ </style>
 @endsection
 
 @section('content')
@@ -28,9 +52,9 @@
             <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">photos</span></h2>
             <button class="top_btn">view page</button>
         </div>
-        <div class="row">
+        <div class="custom_all">
             @foreach ($galleryImages as $item)
-            <div class="col-md-6">
+            <div class="custom_content">
                 <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
                 </a>

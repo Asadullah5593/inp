@@ -1,3 +1,28 @@
+<style>
+   .custom_all{
+    display: flex;
+    flex-wrap: wrap
+   }
+
+   .custom_content{
+    width:30%;
+    padding:1vw;
+
+   }
+
+   @media (max-width: 768px) {
+  .custom_all{
+    flex-direction: column
+  }
+  .custom_content{
+    width: 90%;
+    margin: auto;
+    
+}
+}
+
+</style>
+
 <section>
     @include('site.partials.breaking_news')
     <div class="main_banner_container">
@@ -65,7 +90,7 @@
 
    <!-- section one main starts here...... -->
 
-<div style="display:flex;flex-wrap:wrap;width:" class="all_news">
+<div  class="all_news custom_all"> 
     @if (count($featuredCategories))
     @foreach ($featuredCategories as $category_rows) 
         @php($categoryOtherPosts = \Modules\Post\Entities\Post::select("posts.*")->distinct()
@@ -84,7 +109,7 @@
          @php($indexDurationCount = 0)
         @if(!empty($featuredScheduledPosts[$indexDurationCount]) || !empty($categoryOtherPosts[$indexCount]))
         @if(isset($categoryOtherPosts[$indexCount]) || isset($featuredScheduledPosts[$indexDurationCount]->post))
-        <div style="width:30% ;padding:1vw;">
+        <div class="custom_content" >
             <h2 class="h_red">{{strtoupper($category_rows->category_name)}}</h2>
 
             @if(!empty($featuredScheduledPosts[$indexDurationCount]) )
@@ -197,9 +222,9 @@
         <h2 class="h_red">videos</h2>
         <button class="top_btn" style="font-size: 11px;">view page</button>
     </div>
-    <div style="display:flex;flex-wrap:wrap;width:" >
+    <div class="custom_all" >
         @foreach ($galleryVideos  as $item)
-        <div style="width:30% ;padding:1vw;" class="video_element">
+        <div class="custom_content" class="video_element">
 
             @if(!empty($item->video))
             <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
@@ -243,9 +268,9 @@
         <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
     </div>
    
-    <div style="display:flex;flex-wrap:wrap;width:" >
+    <div class="custom_all" >
         @foreach($galleryImages  as $images)
-        <div style="width:30% ;padding:1vw;" class="video_element">
+        <div class="custom_content" class="video_element">
             <img src="{{asset($images->original_image)}}" alt="" class="video_section_img">
             <h4 class="h_black">{{ $images->title }}</h4>
             <p class="p_grey"></p>
@@ -264,14 +289,14 @@
         <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
     </div>
 
-    <div  style="display: flex; flex-wrap: wrap;">
+    <div  class="custom_all">
         
         
         {{-- <div class="podacts_pg_element"> --}}
             @foreach ($audios as $index => $item)
    
 
-                <div style="width: 20% !important; padding:1vw; " class="podacts_pg_element">
+                <div class="custom_content" style="width: 20% !important; padding:1vw; " class="podacts_pg_element">
                     <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
                     <h6 class="h_black">{{ $item->title }}</h6>
                     {{-- <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6> --}}

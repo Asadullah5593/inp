@@ -1,3 +1,33 @@
+
+<style>
+    .custom_all{
+     display: flex;
+     flex-wrap: wrap
+    }
+ 
+    .custom_content{
+     width:29%;
+     padding:1vw;
+ 
+    }
+ 
+    @media (max-width: 768px) {
+   .custom_all{
+     flex-direction: column !important;
+   }
+   .custom_content{
+     width: 90%;
+     margin: auto;
+     
+ }
+ .custom_card{
+    width: 80%;
+ }
+ }
+ 
+ </style>
+
+
 <div class="general">
     <div class="top_area">
         <h1 class="h_red">INP-PHOTOS</h1>
@@ -10,7 +40,7 @@
 
     <!-- post starts over........ -->
 
-    <div class="example-2 card">
+    <div class="example-2 card custom_card">
         <div class="wrapper">
             <div class="header">
 
@@ -108,10 +138,10 @@
 
 <!-- post section ends over here.... -->
 
-<div class="all_news photos_3_block" style="display: flex; flex-wrap:wrap">
+<div class="all_news photos_3_block custom_all" >
 
     @foreach ($galleryImages as $item)
-    <div style="width: 29%; padding:1vw; height:100%">
+    <div class="custom_content" >
         <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
             <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
         </a>
@@ -119,61 +149,7 @@
     </div>   
     @endforeach
 
-    {{-- <div class="column_one">
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-
-    </div> --}}
-
-    {{-- <div class="column_two">
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-    </div>
-
-    <div class="column_three">
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-        <img src="{{asset('images/default-post-image.jpg')}}" alt="" class="photos_2_img">
-
-    </div> --}}
+   
 </div>
 {{-- <div class="main_container">
     <div class="news_container">

@@ -2,6 +2,30 @@
 
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
+<style>
+    .custom_all{
+     display: flex;
+     flex-wrap: wrap
+    }
+ 
+    .custom_content{
+     width:30%;
+     padding:1vw;
+ 
+    }
+ 
+    @media (max-width: 768px) {
+   .custom_all{
+     flex-direction: column
+   }
+   .custom_content{
+     width: 90%;
+     margin: auto;
+     
+ }
+ }
+ 
+ </style>
 @endsection
 
 @section('content')
@@ -25,10 +49,10 @@
     <div class="top_area">
         <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">videos</span></h2>
     </div>
-    <div class="team">
+    <div class="team custom_all">
         <ul class="auto-grid" role="list">
             @foreach($galleryVideos as $item)
-            <li>
+            <li class="custom_content">
                 @if(!empty($item->video))
                 <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
                 @else
