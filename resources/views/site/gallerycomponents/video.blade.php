@@ -10,7 +10,7 @@
     <div class="videos_section">
         <div class="top_area">
             <h2 class="h_black_caps"><span class="h_red">videos</span></h2>
-            <button class="top_btn">view page</button>
+            <button style="font-size: 11px !important;" class="top_btn">view page</button>
         </div>
 
         <div class="team">

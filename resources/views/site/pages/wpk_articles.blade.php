@@ -2,6 +2,30 @@
 
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
+<style>
+    .custom_article{
+     display: flex;
+     flex-wrap: wrap
+    }
+ 
+    .custom_article_element{
+     width:50%;
+     padding:1vw;
+ 
+    }
+ 
+    @media (max-width: 768px) {
+   .custom_article{
+     flex-direction: column
+   }
+   .custom_article_element{
+     width: 90%;
+     margin: auto;
+     
+ }
+ }
+ 
+ </style>
 @endsection
 @section('content')
 <div class="general" style="margin-top: 1rem">
@@ -21,14 +45,14 @@
 <div class="general" style="margin-top: 3rem">
     <div class="top_area">
         <h2 class="h_black_caps" style="font-size: 1.5rem">{{ucwords($category->category_name)}} <span class="h_red">/articles</span></h2>
-        <button class="top_btn">view page</button>
+        <button style="font-size: 11px !important;" class="top_btn">view page</button>
     </div>
     @if(@count($otherPosts) > 0)
     <div class="general_news">
-        <div class="articles_row">
+        <div class="custom_article">
             @foreach($otherPosts as $rows)
             @if($rows->post->visibility == 1)
-            <div class="articles_row_element">
+            <div class="custom_article_element">
                 <div class="articles_inner_top">
                     @if(isset($rows->post->image))
                         <img class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
