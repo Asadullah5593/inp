@@ -528,7 +528,7 @@ class GalleryController extends Controller
             $imageFilename = $requestImage->getClientOriginalName();
             $imageFileType = $requestImage->getClientOriginalExtension();
             $imageNameOriginal = date('YmdHis') . "_original_image" . rand(1, 50);
-            $imageDirectory = 'images/';
+            $imageDirectory = 'public/images/';
 
             if(settingHelper('default_storage') =='s3') :
                 try {

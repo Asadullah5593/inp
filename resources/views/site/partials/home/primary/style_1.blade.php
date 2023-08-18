@@ -1,7 +1,8 @@
 <style>
    .custom_all{
     display: flex;
-    flex-wrap: wrap
+    flex-wrap: wrap;
+    justify-content: space-around;
    }
 
    .custom_content{
@@ -227,13 +228,13 @@
         <div class="custom_content" class="video_element">
 
             @if(!empty($item->video))
-            <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
+            <a data-fancybox="video-gallery" href="{{asset($item->videoThumbnail->original)}}"  id="openPopUp" class="profile pop">
             @else
             <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
             @endif 
             <p>{{$item->title}}</p>
-                @if(isset($item->original_image))
-                <img alt="" src="{{asset($item->original_image)}}" />
+             @if(isset($item->videoThumbnail->original_image))
+                <img src="{{asset($item->videoThumbnail->original_image)}}" alt="">
                 <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
                 @else
                     <img src="{{asset('images/default-post-image.jpg')}}" alt="">
