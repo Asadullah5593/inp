@@ -256,7 +256,7 @@ class HomeController extends Controller
 	
         // $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
 
-        $galleryVideos = GalleryVideo::limit(6)->get();
+        $galleryVideos = GalleryVideo::with('videoThumbnail')->limit(6)->get();
 
         $galleryImages = GalleryImage::limit(6)->get();
 
