@@ -3,9 +3,20 @@
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
 <style>
+
+@font-face {
+  font-family: 'avenir-custom-font'; 
+  src: url('../fonts/AVENIRLTSTD-BLACK.otf') format('opentype');
+}
+
+body {
+  font-family: 'avenir-custom-font', 'AVENIRLTSTD-BLACK' ;
+}
     .custom_all{
-     display: flex;
-     flex-wrap: wrap
+        display: grid;
+     grid-template-columns: 1fr 1fr 1fr; 
+     row-gap: 1vw;
+     column-gap: 1vw;
     }
  
     .custom_content{
@@ -16,10 +27,11 @@
  
     @media (max-width: 768px) {
    .custom_all{
-     flex-direction: column
+    display: flex;
+     flex-direction: column;
    }
    .custom_content{
-     width: 90%;
+     width: 100%;
      margin: auto;
      
  }
@@ -29,9 +41,9 @@
 @endsection
 
 @section('content')
-<div class="general" style="margin-top: 1rem">
+<div class="general">
     <div class="top_area">
-        <h1 class="h_red" style="font-size: 1.5rem">{{ucwords($category->category_name)}}</h1>
+        <h1 style="font-weight:800%;font-size:xx-large;" class="h_red">{{ucwords($category->category_name)}}</h1>
     </div>
     @if(isset($category->video) || isset($category->original_image))
         @if(isset($category->video) && $category->is_video==1)
@@ -45,9 +57,9 @@
 </div>
 
 {{-- vids.... --}}
-<div class="videos_section" style="margin-top: 3rem">
+<div class="videos_section" >
     <div class="top_area">
-        <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">videos</span></h2>
+        <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
     </div>
     <div class="team custom_all">
         <ul class="auto-grid" role="list">

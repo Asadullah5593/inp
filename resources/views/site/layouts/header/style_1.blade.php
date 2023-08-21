@@ -9,7 +9,7 @@
                     <div class="top_bar_inner">
                         <div class="top_bar_block left_col">
                             <div class="menu_icon">
-                                <a href="#" data-pushbar-target="right"> <img src="{{asset('images/menu_icon.png')}}" alt=""></a>
+                                <a href="#" data-pushbar-target="right"> <img src="" alt=""></a>
                             </div>
                             <div class="top_content">
                                 <ul class="current_status">
@@ -31,7 +31,7 @@
                         <div class="logo_col">
                             <a href="{{ route('home') }}" class="main_logo">
                                 @if($logo)
-                                <img class="desk_logo" src="{{asset($logo->value)}}" alt="">
+                                <img class="desk_logo" src="{{asset('images/inp-logo.png')}}" alt="inp_logo">
                                 @else
                                 <img class="desk_logo" src="{{asset('images/INP-Logo-SVG.svg')}}" alt="">
                                 @endif
@@ -122,10 +122,9 @@
                     @if($language->text_direction == "LTR")
                     <aside data-pushbar-id="right" data-pushbar-direction="left">
                         <div class="navigation">
-                           <!--<a href="{{ route('home') }}" class="nav_logo"><img src="{{asset('images/INP_nav_icon.svg')}}" alt=""></a>-->
+                           <a href="{{ route('home') }}" class="nav_logo"><img src="" alt=""></a>
                            
                             <ul class="nav_bar">
-                                
                                 @foreach($primaryMenu as $mainMenu)
                              
                                         <li class="nav_list simple_dropdown" data-tab="nav-1"> <a href="{{menuUrl($mainMenu)}}" class="nav_item">{{$mainMenu->label}}
@@ -171,7 +170,6 @@
                            <!-- <a href="{{ route('home') }}" class="nav_logo"><img src="{{asset('images/INP_nav_icon.svg')}}" alt=""></a>-->
                            
                             <ul class="nav_bar">
-                                
                                 @foreach($primaryMenu as $mainMenu)
                              
                                         <li class="nav_list simple_dropdown" data-tab="nav-1"> <a href="{{menuUrl($mainMenu)}}" class="nav_item">{{$mainMenu->label}}
