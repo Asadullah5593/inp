@@ -1,13 +1,66 @@
 @extends('site.layouts.app')
 @push('style')
-    <link rel="stylesheet" href="{{ asset('css/stylefinal.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
+    <style>
+
+@font-face {
+  font-family: 'avenir-custom-font'; 
+  src: url('../fonts/AVENIRLTSTD-BLACK.otf') format('opentype');
+}
+
+body {
+  font-family: 'avenir-custom-font', 'AVENIRLTSTD-BLACK';
+}
+
+        .articles_grid{
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            row-gap: 1vw;
+            column-gap: 1vw;
+        }
+
+        .grid_all{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; 
+            row-gap: 1vw;
+            column-gap: 1vw;
+
+        }
+
+        .podcast_grid{
+           display: grid;
+           grid-template-columns: 1fr 1fr 1fr 1fr; 
+           row-gap: 1vw;
+           column-gap: 1vw;
+     
+    }
+
+    .h_left{
+        width: 50%
+    }
+    .h_right{
+        width: 50%
+    }
+
+    @media (max-width: 768px) {
+   .all_mobile{
+     display: flex;
+     flex-direction: column;
+   } 
+   .mobile_element{
+     width: 100%;
+     margin: auto;
+ }
+    }
+        
+    </style>
 @endpush
 @section('content')
 @include('site.partials.breaking_news')
 
-<div class="general" style="margin-top: 1rem">
+<div class="general" >
     <div class="top_area">
-        <h1 class="h_red" style="font-size: 1.5rem">{{ucwords($category->category_name)}}</h1>
+        <h1 style="font-weight:800%;font-size:xx-large;" class="h_red" >{{ucwords($category->category_name)}}</h1>
     </div>
     @if(isset($category->video) || isset($category->original_image))
         @if(isset($category->video) && $category->is_video==1)
@@ -19,34 +72,48 @@
         @endif
     @endif
 </div>
-<div class="general" style="margin-top: 3rem">
+<div class="general" >
     <div class="top_area">
-        <h2 class="h_black_caps" style="font-size: 1.5rem">{{ucwords($category->category_name)}} <span class="h_red">/articles</span></h2>
+       
         {{-- <button class="top_btn" id="articlePageBtn">view page</button> --}}
-        <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button  style="font-size: 11px;" class="top_btn">view page</button> </a>
+       
+        <div class="h_left">
+
+            <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps" >{{ucwords($category->category_name)}} <span  style="font-weight:bolder;" class="h_red">/articles</span></h2>
+        </div>
+
+        <div class="h_right">
+            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button   class="top_btn">view page</button> </a>
+
+
+        </div>
 
     </div>
+
+
+    {{-- articles starts here.... --}}
+
     @if(@count($otherPosts) > 0)
-    <div class="general_news">
-        <div class="articles_row">
+    <div >
+        <div class="articles_grid all_mobile">
             @foreach($otherPosts as $rows)
             @if($rows->post->visibility == 1)
-            <div class="articles_row_element">
+            <div style="border: 1px solid #dedede;" class="mobile_element">
                 <div class="articles_inner_top">
                     @if(isset($rows->post->image))
-                        <img class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
+                        <img style="max-width: 100%" class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
                     @else
-                        <img class="articles_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+                        <img style="max-width: 100%" class="articles_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
                 </div>
-                <div class="article_inner_bottom">
+                <div style="padding: 1vw;"  class="article_inner_bottom">
 
                     <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
-                            <h3 class="h_black">{{$rows->post->title}}</h3>
+                            <h1 style="font-size: large" class="h_black">{{$rows->post->title}}</h1>
                         </div>
                         <div class="article_lower_right">
-                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="custom-btn btn-5"><span>{{ __('view_more') }}</span></a>
+                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>
                         </div>
                     </div>
 
@@ -73,15 +140,21 @@
 <!-- News Blocks -->
 
     <!-- section two vids start over here... -->
-    <div class="videos_section" style="margin-top: 3rem">
-        <div class="top_area">
-            <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">videos</span></h2>
-            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}"> <button  style="font-size: 11px;" class="top_btn">view page</button> </a>
-        </div>
-        <div class="row_photos">
-                @foreach($galleryVideos as $item)
-                <div class="col-md-6_photos">
+    <div class="general" >
+        <div style="margin-top:2vw;" class="top_area">
+            <div class="h_left">
+                <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
 
+            </div>
+            <div class="h_right">
+                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}"> <button class="top_btn">view page</button> </a>
+            </div>
+        
+        </div>
+        <div class="grid_all all_mobile">
+                @foreach($galleryVideos as $item)
+                
+                <div class="mobile_element">
                     @if(!empty($item->video))
                     <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
                     @else
@@ -96,6 +169,9 @@
                         @endif
                     </a>
                 </div>
+
+                    
+                
                 @endforeach                
         </div>
 
@@ -105,18 +181,24 @@
     <!-- section two vids ends over here.... -->
 
     <!-- section two photos start over here... -->
-    <div class="videos_section" style="margin-top: 3rem">
-        <div class="top_area">
-            <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">photos</span></h2>
-            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}"> <button  style="font-size: 11px;" class="top_btn">view page</button> </a>
+    <div class="general" >
+        <div style="margin-top:2vw;" class="top_area">
+            <div class="h_left">
+                <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
+
+            </div>
+            <div class="h_right">
+                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}"> <button class="top_btn">view page</button> </a>
+            </div>
+            
         </div>
-        <div class="row_photos">
+        <div class="grid_all all_mobile">
             @foreach ($galleryImages as $item)
-            <div class="col-md-6_photos">
+            <div class="mobile_element">
                 <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
                 </a>
-                <h4 class="h_black">{{ $item->title }}</h4>
+                <h2 class="h_black">{{ $item->title }}</h2>
             </div>   
             @endforeach
         </div>
@@ -125,28 +207,53 @@
 
     <!-- section two photos ends over here.... -->
 
+
+
+
+
     <!-- section podcast starts over here... -->
-    <div class="general" style="margin-top: 3rem">
+    <div class="general" >
         <div class="podcast_section">
-            <div class="top_area">
-                <h2 class="h_black_caps" style="font-size: 1.5rem">inp-wealthpk/ <span class="h_red">podcast</span></h2>
-                <a  href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}"> <button  style="font-size: 11px;" class="top_btn">view page</button> </a>
+            <div style="margin-top:2vw;" class="top_area">
+                <div class="h_left">
+                    <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
+
+                </div>
+                <div class="h_right">
+                    <a  href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}"> <button  class="top_btn">view page</button> </a>
+                </div>
+           
             </div>
 
-            <div  style="display: flex; flex-wrap: wrap;">
+            <div  class="podcast_grid all_mobile" >
         
         
                 {{-- <div class="podacts_pg_element"> --}}
                     @foreach ($audios as $index => $item)
            
         
-                        <div style="width: 20% !important; padding:1vw; " class="podacts_pg_element">
+                        {{-- <div class="mobile_element">
                             <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
-                            <h6 class="h_black">{{ $item->title }}</h6>
-                            {{-- <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6> --}}
+                            <h6 style="font-weight: bolder; font-size:x-small;" class="h_black">{{ $item->title }}</h6>
+                            
+                            <p style="font-size: xx-small; margin-top: 0%;" class="p_grey">
+                                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Facere, maxime veniam. Reprehenderit labore illum recusandae!
+                            </p>
                            
                               
-                        </div> 
+                        </div>  --}}
+
+                        <div class="podcast_element mobile_element">
+                            <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_img">
+                            <div class="podcast_element_inner">
+                                <h6 
+                                style="font-weight: bolder; font-size:x-small;" class="h_black">{{ $item->title }}
+                                </h6>
+                                <p style="font-size: xx-small; margin-top: 0%;" class="p_grey">
+                                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Facere, maxime veniam. Reprehenderit labore illum recusandae!
+                                </p>
+                            </div>
+                        </div>
                 
                        
             

@@ -2,30 +2,38 @@
 
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
-{{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous"> --}}
+
 <style>
+
+@font-face {
+  font-family: 'avenir-custom-font'; 
+  src: url('../fonts/AVENIRLTSTD-BLACK.otf') format('opentype');
+}
+
+body {
+  font-family: 'avenir-custom-font', 'AVENIRLTSTD-BLACK' !important;
+}
     .custom_all{
-     display: flex;
-     flex-wrap: wrap
+     display: grid;
+     grid-template-columns: 1fr 1fr 1fr 1fr; 
+     row-gap: 1vw;
+     column-gap: 1vw;
+     
     }
  
-    .custom_content{
-     width:30%;
-     padding:1vw;
- 
-    }
+    
  
     @media (max-width: 768px) {
    .custom_all{
-     flex-direction: column
-   }
-   .custom_content{
-     width: 90%;
+     display: flex;
+     flex-direction: column;
+   } 
+   .custom_podcast{
+     width: 100%;
      margin: auto;
-     
  }
- }
+}
+ 
  
  </style>
 
@@ -35,15 +43,15 @@
 <!-- inp-wealthpk articles section starts here.... -->
 <div class="general">
     <div class="top_area">
-        <h2 class="h_red">INP-WEALTHPK</h2>
+        <h2 style="font-weight:800%;font-size:xx-large;" class="h_red">INP-WEALTHPK</h2>
     </div>
     {{-- <img class="top_img" src="testimg.jpg" alt=""> --}}
     <img class="top_img" src="{{ asset('images/20221110170155_galleryImage_big10.jpg') }}" alt=""> 
 </div>
 
 <div class="general">
-    <div class="top_area">
-        <h2 class="h_black_caps">inp-wealthpk <span class="h_red">/podcast</span></h2>
+    <div style="margin-bottom: 2vw; margin-top:2vw;" class="top_area">
+        <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
         {{-- <button class="top_btn">view page</button> --}}
     </div>
 </div>
@@ -51,18 +59,29 @@
 <div class="general">
     <div class="custom_all">
         
-        
-            {{-- <div class="podacts_pg_element"> --}}
                 @foreach ($audios as $index => $item)
        
     
-                    <div  style="width: 20% !important; padding:1vw; " class="podacts_pg_element custom_content">
+                    {{-- <div class="podacts_pg_element">
                         <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
                         <h6 class="h_black">{{ $item->title }}</h6>
-                        {{-- <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6> --}}
+                        <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6>
                        
                           
-                    </div> 
+                    </div>  --}}
+
+
+                    <div class="podcast_element custom_podcast">
+                        <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_img">
+                        <div class="podcast_element_inner">
+                            <h6 
+                            style="font-weight: bolder; font-size:x-small;" class="h_black">{{ $item->title }}
+                            </h6>
+                            <p style="font-size: xx-small; margin-top: 0%;" class="p_grey">
+                                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Facere, maxime veniam. Reprehenderit labore illum recusandae!
+                            </p>
+                        </div>
+                    </div>
             
                    
         
@@ -103,7 +122,7 @@
     
         
 
-    </div> 
+    </di> 
 </div>
 
 

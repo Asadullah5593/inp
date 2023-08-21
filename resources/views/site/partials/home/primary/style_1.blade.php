@@ -1,25 +1,35 @@
 <style>
+    <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
    .custom_all{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr; 
+        row-gap: 1vw;
+        column-gap: 1vw;
    }
 
-   .custom_content{
-    width:30%;
-    padding:1vw;
-
+   .podcast_grid{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr; 
+        row-gap: 1vw;
+        column-gap: 1vw;
    }
+
+   
 
    @media (max-width: 768px) {
   .custom_all{
-    flex-direction: column
+    display: flex;
+    flex-direction: column;
   }
   .custom_content{
-    width: 90%;
+    width: 100%;
     margin: auto;
     
 }
+.podcast_grid{
+        display: flex;
+        flex-direction: column;
+   }
 }
 
 </style>
@@ -91,7 +101,7 @@
 
    <!-- section one main starts here...... -->
 
-<div  class="all_news custom_all"> 
+<div  class="general custom_all"> 
     @if (count($featuredCategories))
     @foreach ($featuredCategories as $category_rows) 
         @php($categoryOtherPosts = \Modules\Post\Entities\Post::select("posts.*")->distinct()
@@ -220,7 +230,7 @@
 @endif
 <div class="videos_section">
     <div class="top_area">
-        <h2 class="h_red">videos</h2>
+        <h2 style="font-weight:800%;font-size:xx-large;" class="h_red">videos</h2>
         <button class="top_btn" style="font-size: 11px;">view page</button>
     </div>
     <div class="custom_all" >
@@ -265,7 +275,7 @@
 <!-- section two photos start over here... -->
 <div class="videos_section">
     <div class="top_area">
-        <h2 class="h_red">photos</h2>
+        <h2 style="font-weight:800%;font-size:xx-large;" class="h_red">photos</h2>
         <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
     </div>
    
@@ -284,20 +294,20 @@
 <!-- section two photos ends over here.... -->
 
 <!-- section podcast starts over here... -->
-<div class="videos_section">
+<div class="general">
     <div class="top_area">
-        <h2 class="h_red">podcast</h2>
+        <h2 style="font-weight:800%;font-size:xx-large;" class="h_red">podcast</h2>
         <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
     </div>
 
-    <div  class="custom_all">
+    <div  class="podcatst_grid">
         
         
         {{-- <div class="podacts_pg_element"> --}}
             @foreach ($audios as $index => $item)
    
 
-                <div class="custom_content" style="width: 20% !important; padding:1vw; " class="podacts_pg_element">
+                <div class="custom_content"  class="podacts_pg_element">
                     <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
                     <h6 class="h_black">{{ $item->title }}</h6>
                     {{-- <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6> --}}

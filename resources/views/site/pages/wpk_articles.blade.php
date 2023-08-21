@@ -3,23 +3,32 @@
 @section('style')
 <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
 <style>
+
+@font-face {
+  font-family: 'avenir-custom-font'; 
+  src: url('../fonts/AVENIRLTSTD-BLACK.otf') format('opentype');
+}
+
+body {
+  font-family: 'avenir-custom-font', 'AVENIRLTSTD-BLACK';
+}
     .custom_article{
-     display: flex;
-     flex-wrap: wrap
+     display: grid;
+     grid-template-columns: 1fr 1fr; 
+     row-gap: 1vw;
+     column-gap: 1vw;
+     
     }
  
-    .custom_article_element{
-     width:50%;
-     padding:1vw;
- 
-    }
+    
  
     @media (max-width: 768px) {
    .custom_article{
-     flex-direction: column
+     display: flex;
+     flex-direction: column;
    }
    .custom_article_element{
-     width: 90%;
+     width: 100%;
      margin: auto;
      
  }
@@ -28,9 +37,9 @@
  </style>
 @endsection
 @section('content')
-<div class="general" style="margin-top: 1rem">
+<div class="general" >
     <div class="top_area">
-        <h1 class="h_red" style="font-size: 1.5rem">{{ucwords($category->category_name)}}</h1>
+        <h1 style="font-weight:800%;font-size:xx-large;"  class="h_red">{{ucwords($category->category_name)}}</h1>
     </div>
     @if(isset($category->video) || isset($category->original_image))
         @if(isset($category->video) && $category->is_video==1)
@@ -42,32 +51,32 @@
         @endif
     @endif
 </div>
-<div class="general" style="margin-top: 3rem">
+<div class="general" >
     <div class="top_area">
-        <h2 class="h_black_caps" style="font-size: 1.5rem">{{ucwords($category->category_name)}} <span class="h_red">/articles</span></h2>
-        <button style="font-size: 11px !important;" class="top_btn">view page</button>
+        <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps" >{{ucwords($category->category_name)}} <span  style="font-weight:bolder;" class="h_red">/articles</span></h2>
+        {{-- <button class="top_btn">view page</button> --}}
     </div>
     @if(@count($otherPosts) > 0)
     <div class="general_news">
         <div class="custom_article">
             @foreach($otherPosts as $rows)
             @if($rows->post->visibility == 1)
-            <div class="custom_article_element">
+            <div style="border: 1px solid #dedede;" class="custom_article_element">
                 <div class="articles_inner_top">
                     @if(isset($rows->post->image))
-                        <img class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
+                        <img style="max-width: 100%;" class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
                     @else
-                        <img class="articles_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+                        <img style="max-width: 100%;" class="articles_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
                 </div>
-                <div class="article_inner_bottom">
+                <div style="padding: 1vw;" class="article_inner_bottom">
 
                     <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
-                            <h3 class="h_black">{{$rows->post->title}}</h3>
+                            <h1 style="font-size: large" class="h_black">{{$rows->post->title}}</h1>
                         </div>
                         <div class="article_lower_right">
-                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="custom-btn btn-5"><span>{{ __('view_more') }}</span></a>
+                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>
                         </div>
                     </div>
 

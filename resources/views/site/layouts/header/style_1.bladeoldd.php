@@ -8,6 +8,7 @@
                         <div class="top_bar_block left_col">
                             <div class="menu_icon">
                                 <a href="#" data-pushbar-target="right"> <img src="{{asset('images/menu_icon.png')}}" alt=""></a>
+                                
                             </div>
                             <div class="top_content">
                                 <ul class="current_status">
