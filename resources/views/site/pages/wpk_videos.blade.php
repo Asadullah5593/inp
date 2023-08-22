@@ -19,11 +19,7 @@ body {
      column-gap: 1vw;
     }
  
-    .custom_content{
-     width:30%;
-     padding:1vw;
- 
-    }
+    
  
     @media (max-width: 768px) {
    .custom_all{
@@ -57,14 +53,23 @@ body {
 </div>
 
 {{-- vids.... --}}
-<div class="videos_section" >
+<div class="general" >
     <div class="top_area">
         <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
     </div>
     <div class="team custom_all">
-        <ul class="auto-grid" role="list">
+        
             @foreach($galleryVideos as $item)
-            <li class="custom_content">
+            <div class="custom_content">
+                <a href="{{ asset($item->original) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+                    <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                </a>
+                <h4 class="h_black">{{ $item->title }}</h4>
+                <p style="
+                padding-top: 10px;
+            ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam odit hic delectus.</p>
+            </div>   
+            {{-- <div class="custom_content">
                 @if(!empty($item->video))
                 <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
                 @else
@@ -78,9 +83,10 @@ body {
                         <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
                 </a>
-            </li>
+            </div>     --}}
+            
             @endforeach
-        </ul>
+       
     </div>
 
 </div>

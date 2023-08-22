@@ -160,14 +160,15 @@ body {
                     @else
                     <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
                     @endif 
-                    <p>{{$item->title}}</p>
-                        @if(isset($item->original_image))
-                        <img alt="" src="{{asset($item->original_image)}}" />
-                        <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
-                        @else
-                            <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                        @endif
-                    </a>
+                    @if(isset($item->og_image))
+                    <img alt="" src="{{asset($item->og_image)}}"  class="video_section_img" />
+                    <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
+                    @else
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
+                    @endif
+                </a>
+                <h2 class="h_black">{{ $item->title }}</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum, distinctio.</p>
                 </div>
 
                     
