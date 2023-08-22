@@ -771,8 +771,11 @@ class ArticleController extends Controller
 	
 					// $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
 					
-					$galleryVideos = GalleryVideo::orderBy('created_at','desc')
-					->take(4)
+					$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+					->leftJoin('videos','videos.id','gallery_videos.video_id')
+					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+					->where('albums.slug','videos_wpk')
+					->take(6)
 					->get();
 
 
@@ -780,10 +783,10 @@ class ArticleController extends Controller
 						$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
 					})
 					->orderBy('created_at','desc')
-					->take(4) // Limit the results to the last 4 images
+					->take(6) // Limit the results to the last 4 images
 					->get();
 
-					$audios = DB::table('audio')->limit(4)->get();
+					$audios = DB::table('audio')->limit(6)->get();
 
 
 					return view('site.partials.home.primary.style_4',compact('category','featuredSliderPosts','galleryVideos','otherPosts','breakingNewss','galleryImages','audios'));
@@ -1105,6 +1108,7 @@ class ArticleController extends Controller
 					{
 						$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
 						->leftJoin('videos','videos.id','gallery_videos.video_id')
+						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
 						->where('albums.slug','videos_wpk')
 						->get();
 						return view('site.pages.wpk_videos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
