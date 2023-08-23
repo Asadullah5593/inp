@@ -257,21 +257,21 @@
     </div>
     <div class="custom_all" >
         @foreach ($galleryVideos  as $item)
-        <div class="custom_content" class="video_element">
-
+        <div class="mobile_element">
             @if(!empty($item->video))
-            <a data-fancybox="video-gallery" href="{{asset($item->videoThumbnail->original)}}"  id="openPopUp" class="profile pop">
+            <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
             @else
             <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
             @endif 
-            <p>{{$item->title}}</p>
-             @if(isset($item->videoThumbnail->original_image))
-                <img src="{{asset($item->videoThumbnail->original_image)}}" alt="">
-                <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
-                @else
-                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                @endif
-            </a>
+            @if(isset($item->og_image))
+            <img alt="" src="{{asset($item->og_image)}}"  class="video_section_img" />
+            <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
+            @else
+            <img src="{{asset('images/default-post-image.jpg')}}" alt="">
+            @endif
+        </a>
+        <h2 class="h_black">{{ $item->title }}</h2>
+        {{-- <p>Lorem ipsum dolor s it amet consectetur adipisicing elit. Nostrum, distinctio.</p> --}}
         </div>
         {{-- <div style="width:30% ;padding:1vw;" class="video_element">
             <a href="{{ route('video.detail',['id'=>Crypt::encrypt($video->id)]) }}" class="img_block">
