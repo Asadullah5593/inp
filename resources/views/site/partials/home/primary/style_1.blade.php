@@ -1,5 +1,5 @@
 <style>
-    <link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
+    
    .custom_all{
         display: grid;
         grid-template-columns: 1fr 1fr 1fr; 
@@ -13,6 +13,17 @@
         row-gap: 1vw;
         column-gap: 1vw;
    }
+
+   .h_left{
+        width: 50%
+    }
+    .h_right{
+        width: 50%;
+    }
+
+    .inline_main{
+        width: 100%;
+    }
 
    
 
@@ -101,120 +112,125 @@
 
    <!-- section one main starts here...... -->
 
-<div  class="general custom_all"> 
-    @if (count($featuredCategories))
-    @foreach ($featuredCategories as $category_rows) 
-        @php($categoryOtherPosts = \Modules\Post\Entities\Post::select("posts.*")->distinct()
-        ->join('post_category', function($join) use ($category_rows)
-        {
-            $join->on("posts.id", "=","post_category.post_id")
-            ->where('post_category.category_id','=',$category_rows->id)
-            ->where('posts.visibility', 1)
-            ->where('posts.featured', 1);
+<div  class="general"> 
+    <div class="custom_all">
 
-        })->orderBy('id','DESC')->limit(3)->get())
-        {{-- {{ dd($categoryOtherPosts) }} --}}
-         @php($featuredScheduledPosts = $featuredScheduledPostsAll->where('category_id',$category_rows->id)->sortBy('order')->values())
-         @php($indexCount = 0)
-
-         @php($indexDurationCount = 0)
-        @if(!empty($featuredScheduledPosts[$indexDurationCount]) || !empty($categoryOtherPosts[$indexCount]))
-        @if(isset($categoryOtherPosts[$indexCount]) || isset($featuredScheduledPosts[$indexDurationCount]->post))
-        <div class="custom_content" >
-            <h2 class="h_red">{{strtoupper($category_rows->category_name)}}</h2>
-
-            @if(!empty($featuredScheduledPosts[$indexDurationCount]) )
-            <img class="inline_main" src="{{asset($featuredScheduledPosts[$indexDurationCount]->post->image->original_image)}}" alt="">
-
-            <h3 class="h_black">{{$featuredScheduledPosts[$indexDurationCount]->post->title}}</h3>
-
-            <h3 class="h_black">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</h3>
-
-            <p class="p_grey"></p>
-            
-            @php($indexDurationCount = $indexDurationCount + 1)
-            @else
-            @if(isset($categoryOtherPosts[$indexCount]) )
-                @if(!empty($categoryOtherPosts[$indexCount]))
-                @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
-                @php($indexCount = $indexCount + 1)
-                @endif
-                @if(isset($categoryOtherPosts[$indexCount]->image))
-                    <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" class="inline_main" alt="">
-                @else
-                    <img src="{{asset('images/default-post-image.jpg')}}" class="inline_main" alt="">
-                @endif
-                <h3 class="h_black">{{$categoryOtherPosts[$indexCount]->title}}</h3>
-
-                <h3 class="h_black">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</h3>
-
+        @if (count($featuredCategories))
+        @foreach ($featuredCategories as $category_rows) 
+            @php($categoryOtherPosts = \Modules\Post\Entities\Post::select("posts.*")->distinct()
+            ->join('post_category', function($join) use ($category_rows)
+            {
+                $join->on("posts.id", "=","post_category.post_id")
+                ->where('post_category.category_id','=',$category_rows->id)
+                ->where('posts.visibility', 1)
+                ->where('posts.featured', 1);
+    
+            })->orderBy('id','DESC')->limit(3)->get())
+            {{-- {{ dd($categoryOtherPosts) }} --}}
+             @php($featuredScheduledPosts = $featuredScheduledPostsAll->where('category_id',$category_rows->id)->sortBy('order')->values())
+             @php($indexCount = 0)
+    
+             @php($indexDurationCount = 0)
+            @if(!empty($featuredScheduledPosts[$indexDurationCount]) || !empty($categoryOtherPosts[$indexCount]))
+            @if(isset($categoryOtherPosts[$indexCount]) || isset($featuredScheduledPosts[$indexDurationCount]->post))
+            <div class="custom_content" >
+                <h2 style="font-weight:bolder;font-size:large;" class="h_red">{{strtoupper($category_rows->category_name)}}</h2>
+    
+                @if(!empty($featuredScheduledPosts[$indexDurationCount]) )
+                <img class="inline_main" src="{{asset($featuredScheduledPosts[$indexDurationCount]->post->image->original_image)}}" alt="">
+    
+                <h3 class="h_black">{{$featuredScheduledPosts[$indexDurationCount]->post->title}}</h3>
+    
+                <h3 class="h_black">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</h3>
+    
                 <p class="p_grey"></p>
-                @php($indexCount = $indexCount + 1)
-                @endif
-                @endif
-            @endif
-            {{-- Second block --}}
-            @if(!empty($featuredScheduledPosts[$indexDurationCount]))
-            <h3 class="h_black">{{$featuredScheduledPosts[$indexDurationCount]->post->title}}</h3>
-
-            <h3 class="h_black">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</h3>
-
-            <p class="p_grey"></p>
-            @php($indexDurationCount = $indexDurationCount + 1)
-            @else
+                
+                @php($indexDurationCount = $indexDurationCount + 1)
+                @else
                 @if(isset($categoryOtherPosts[$indexCount]) )
-                @if(!empty($categoryOtherPosts[$indexCount]))
-                @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
-                @php($indexCount = $indexCount + 1)
+                    @if(!empty($categoryOtherPosts[$indexCount]))
+                    @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
+                    @php($indexCount = $indexCount + 1)
+                    @endif
+                    @if(isset($categoryOtherPosts[$indexCount]->image))
+                        <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" class="inline_main" alt="">
+                    @else
+                        <img src="{{asset('images/default-post-image.jpg')}}" class="inline_main" alt="">
+                    @endif
+                    <h3 class="h_black">{{$categoryOtherPosts[$indexCount]->title}}</h3>
+    
+                    <h3 class="h_black">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</h3>
+    
+                    <p class="p_grey"></p>
+                    @php($indexCount = $indexCount + 1)
+                    @endif
+                    @endif
                 @endif
-                @if(isset($categoryOtherPosts[$indexCount]->image))
-                    <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" class="inline_main" alt="">
-                @else
-                    <img src="{{asset('images/default-post-image.jpg')}}" class="inline_main" alt="">
-                @endif
-                <h3 class="h_black">{{$categoryOtherPosts[$indexCount]->title}}</h3>
-
-                <h3 class="h_black">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</h3>
-
+                {{-- Second block --}}
+                @if(!empty($featuredScheduledPosts[$indexDurationCount]))
+                <h3 class="h_black">{{$featuredScheduledPosts[$indexDurationCount]->post->title}}</h3>
+    
+                <h3 class="h_black">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</h3>
+    
                 <p class="p_grey"></p>
-                @php($indexCount = $indexCount + 1)
-                @endif
-                @endif
-            @endif
-            {{-- Third Block --}}
-            @if(!empty($featuredScheduledPosts[$indexDurationCount]))
-            <h3 class="h_black">{{$featuredScheduledPosts[$indexDurationCount]->post->title}}</h3>
-
-            <h3 class="h_black">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</h3>
-
-            <p class="p_grey"></p>
-            @php($indexDurationCount = $indexDurationCount + 1)
-            @else
-                @if(isset($categoryOtherPosts[$indexCount]) )
-                @if(!empty($categoryOtherPosts[$indexCount]))
-                @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
-                @php($indexCount = $indexCount + 1)
-                @endif
-                @if(isset($categoryOtherPosts[$indexCount]->image))
-                    <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" class="inline_main" alt="">
+                @php($indexDurationCount = $indexDurationCount + 1)
                 @else
-                    <img src="{{asset('images/default-post-image.jpg')}}" class="inline_main" alt="">
+                    @if(isset($categoryOtherPosts[$indexCount]) )
+                    @if(!empty($categoryOtherPosts[$indexCount]))
+                    @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
+                    @php($indexCount = $indexCount + 1)
+                    @endif
+                    @if(isset($categoryOtherPosts[$indexCount]->image))
+                        <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" class="inline_main" alt="">
+                    @else
+                        <img src="{{asset('images/default-post-image.jpg')}}" class="inline_main" alt="">
+                    @endif
+                    <h3 class="h_black">{{$categoryOtherPosts[$indexCount]->title}}</h3>
+    
+                    <h3 class="h_black">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</h3>
+    
+                    <p class="p_grey"></p>
+                    @php($indexCount = $indexCount + 1)
+                    @endif
+                    @endif
                 @endif
-                <h3 class="h_black">{{$categoryOtherPosts[$indexCount]->title}}</h3>
-
-                <h3 class="h_black">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</h3>
-
+                {{-- Third Block --}}
+                @if(!empty($featuredScheduledPosts[$indexDurationCount]))
+                <h3 class="h_black">{{$featuredScheduledPosts[$indexDurationCount]->post->title}}</h3>
+    
+                <h3 class="h_black">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</h3>
+    
                 <p class="p_grey"></p>
-                @php($indexCount = $indexCount + 1)
+                @php($indexDurationCount = $indexDurationCount + 1)
+                @else
+                    @if(isset($categoryOtherPosts[$indexCount]) )
+                    @if(!empty($categoryOtherPosts[$indexCount]))
+                    @if($categoryOtherPosts[$indexCount]->visibility != 1 || $categoryOtherPosts[$indexCount]->featured != 1)
+                    @php($indexCount = $indexCount + 1)
+                    @endif
+                    @if(isset($categoryOtherPosts[$indexCount]->image))
+                        <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" class="inline_main" alt="">
+                    @else
+                        <img src="{{asset('images/default-post-image.jpg')}}" class="inline_main" alt="">
+                    @endif
+                    <h3 class="h_black">{{$categoryOtherPosts[$indexCount]->title}}</h3>
+    
+                    <h3 class="h_black">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</h3>
+    
+                    <p class="p_grey"></p>
+                    @php($indexCount = $indexCount + 1)
+                    @endif
+                    @endif
                 @endif
-                @endif
+                <hr class="hr_grey">
+            </div>    
             @endif
-            <hr class="hr_grey">
-        </div>    
+            @endif
+        @endforeach
         @endif
-        @endif
-    @endforeach
-    @endif
+
+    </div>
+   
 </div>
 
 
@@ -230,8 +246,14 @@
 @endif
 <div class="videos_section">
     <div class="top_area">
-        <h2 style="font-weight:800%;font-size:xx-large;" class="h_red">videos</h2>
-        <button class="top_btn" style="font-size: 11px;">view page</button>
+        <div class="h_left">
+            <h2 style="font-weight:bolder;font-size:large;" class="h_red">videos</h2>
+
+        </div>
+        <div class="h_right">
+            <button class="top_btn" style="font-size: 11px;">view page</button>
+
+        </div>
     </div>
     <div class="custom_all" >
         @foreach ($galleryVideos  as $item)
@@ -275,8 +297,14 @@
 <!-- section two photos start over here... -->
 <div class="videos_section">
     <div class="top_area">
-        <h2 style="font-weight:800%;font-size:xx-large;" class="h_red">photos</h2>
-        <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
+        <div class="h_left">
+            <h2 style="font-weight:bolder;font-size:large;" class="h_red">photos</h2>
+
+        </div>
+        <div class="h_right">
+            <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
+
+        </div>
     </div>
    
     <div class="custom_all" >
@@ -296,25 +324,41 @@
 <!-- section podcast starts over here... -->
 <div class="general">
     <div class="top_area">
-        <h2 style="font-weight:800%;font-size:xx-large;" class="h_red">podcast</h2>
-        <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
+        <div class="h_left">
+            <h2 style="font-weight:bolder;font-size:large;" class="h_red">podcast</h2>
+
+
+        </div>
+        <div class="h_right">
+            <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
+
+        </div>
     </div>
 
-    <div  class="podcatst_grid">
+    <div  class="podcast_grid">
         
         
         {{-- <div class="podacts_pg_element"> --}}
             @foreach ($audios as $index => $item)
    
 
-                <div class="custom_content"  class="podacts_pg_element">
+                {{-- <div class="custom_content"  class="podacts_pg_element">
                     <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
-                    <h6 class="h_black">{{ $item->title }}</h6>
-                    {{-- <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6> --}}
-                   
+                    <h6 class="h_black">{{ $item->title }}</h6>                
                       
-                </div> 
-        
+                </div>  --}}
+
+                <div class="podcast_element custom_podcast">
+                    <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_img">
+                    <div class="podcast_element_inner">
+                        <h6 
+                        style="font-weight: bolder; font-size:x-small;" class="h_black">{{ $item->title }}
+                        </h6>
+                        <p style="font-size: xx-small; margin-top: 0%;" class="p_grey">
+                            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Facere, maxime veniam. Reprehenderit labore illum recusandae!
+                        </p>
+                    </div>
+                </div>
                
     
                 <div class="modal fade" id="myModal_{{ $item->id }}">

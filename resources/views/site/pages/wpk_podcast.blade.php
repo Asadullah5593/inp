@@ -62,16 +62,16 @@ body {
                 @foreach ($audios as $index => $item)
        
     
-                    {{-- <div class="podacts_pg_element">
+                    <div class="podacts_pg_element">
                         <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
                         <h6 class="h_black">{{ $item->title }}</h6>
-                        <h6 style="margin-bottom: 2vw" class="p_grey">lemonada media</h6>
+                        <h6 style="margin-bottom: 2vw" class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, sed.</h6>
                        
                           
-                    </div>  --}}
+                    </div> 
 
 
-                    <div class="podcast_element custom_podcast">
+                    {{-- <div class="podcast_element custom_podcast">
                         <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_img">
                         <div class="podcast_element_inner">
                             <h6 
@@ -81,7 +81,7 @@ body {
                                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Facere, maxime veniam. Reprehenderit labore illum recusandae!
                             </p>
                         </div>
-                    </div>
+                    </div> --}}
             
                    
         

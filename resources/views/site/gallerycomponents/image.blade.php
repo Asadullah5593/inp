@@ -1,195 +1,68 @@
 
 <style>
     .custom_all{
-     display: flex;
-     flex-wrap: wrap
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr; 
+        row-gap: 1vw;
+        column-gap: 1vw;
     }
  
-    .custom_content{
-     width:29%;
-     padding:1vw;
- 
-    }
+    
  
     @media (max-width: 768px) {
    .custom_all{
+     display: flex;
      flex-direction: column !important;
    }
    .custom_content{
-     width: 90%;
+     width: 100%;
      margin: auto;
      
  }
- .custom_card{
-    width: 80%;
- }
+ 
  }
  
  </style>
 
 
-<div class="general">
+<div style="margin-top: 2vw" class="general" >
+    {{-- <div class="top_area">
+        <h1 style="font-weight:800%;font-size:xx-large;" class="h_red">{{ucwords($category->category_name)}}</h1>
+    </div> --}}
+    @if(isset($category->video) || isset($category->original_image))
+        @if(isset($category->video) && $category->is_video==1)
+        <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
+            <source src="{{asset($category->video->original)}}"/>
+        </video>
+        @else
+        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt=""> 
+        @endif
+    @endif
+</div>
+
+
+<div style="margin-top: 1vw;" class="general">
     <div class="top_area">
-        <h1 class="h_red">INP-PHOTOS</h1>
+        <h1  class="top_area">
+            <h1 style="font-weight:bolder;font-size: x-large;" class="h_red">PHOTOS</h1>
     </div>
 </div>
 
-<!-- post section starts over here... -->
 
-<div class="post_border">
 
-    <!-- post starts over........ -->
+<div class="general" >
+    <div class="custom_all" >
 
-    <div class="example-2 card custom_card">
-        <div class="wrapper">
-            <div class="header">
-
-                <div class="date">
-                    <span class="h_red">published:</span>
-                    <span class="day">6</span>
-                    <span class="month">hours</span>
-                    <span class="year">ago</span>
-                </div>
-                <br>
-                <div class="date">
-                    <i class='fa-solid fa-location-dot' style='color: red'></i>
-                    <span class="h_red">singapore</span>
-                </div>
-
-                <div class="buttons_onpost">
-                    <button class="share_btn">
-                        <i class='fas fa-share' style='color:#fafafa'></i>
-                        share
-                    </button>
-
-                    <button class="download_btn">
-                        <i class='fas fa-download' style='color:green'></i>
-                        download free
-                    </button>
-
-                </div>
-
-            </div>
-            <div class="data">
-                <div class="content">
-
-                    <span style="font-size: larger;" class="author">Read Deatils</span>
-
-                    <!-- <h1 class="title"><a href="#">Stranger Things: The sound of the Upside Down</a></h1> -->
-                    <p class="text">The antsy bingers of Netflix will eagerly anticipate the digital release of the
-                        Survive soundtrack, out today.</p>
-                    <a href="#" class="button">Read more</a>
-                </div>
-            </div>
-        </div>
+        @foreach ($galleryImages as $item)
+        <div class="custom_content" >
+            <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+                <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
+            </a>
+            <h4 class="h_black">{{ $item->title }}</h4>
+        </div>   
+        @endforeach
+    
+       
     </div>
-    <!-- post ends over here...... -->
-
-    <!-- post starts over........ -->
-
-    <div class="example-2 card">
-        <div class="wrapper">
-            <div class="header">
-
-                <div class="date">
-                    <span class="h_red">published:</span>
-                    <span class="day">6</span>
-                    <span class="month">hours</span>
-                    <span class="year">ago</span>
-                </div>
-                <br>
-                <div class="date">
-                    <i class='fa-solid fa-location-dot' style='color: red'></i>
-                    <span class="h_red">singapore</span>
-                </div>
-
-                <div class="buttons_onpost">
-                    <button class="share_btn">
-                        <i class='fas fa-share' style='color:#fafafa'></i>
-                        share
-                    </button>
-
-                    <button class="download_btn">
-                        <i class='fas fa-download' style='color:green'></i>
-                        download free
-                    </button>
-
-                </div>
-
-            </div>
-            <div class="data">
-                <div class="content">
-
-                    <span style="font-size: larger;" class="author">Read Deatils</span>
-
-                    <!-- <h1 class="title"><a href="#">Stranger Things: The sound of the Upside Down</a></h1> -->
-                    <p class="text">The antsy bingers of Netflix will eagerly anticipate the digital release of the
-                        Survive soundtrack, out today.</p>
-                    <a href="#" class="button">Read more</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- post ends over here...... -->
-
-
+    
 </div>
-</div>
-
-<!-- post section ends over here.... -->
-
-<div class="all_news photos_3_block custom_all" >
-
-    @foreach ($galleryImages as $item)
-    <div class="custom_content" >
-        <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
-            <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
-        </a>
-        <h4 class="h_black">{{ $item->title }}</h4>
-    </div>   
-    @endforeach
-
-   
-</div>
-{{-- <div class="main_container">
-    <div class="news_container">
-        <div class="category_container">
-            <h2 class="primary_title"><span>{{$slug}}</span></h2>
-            @if(isset($category->video))
-                <div class="page_banner">
-                    <div class="banner_inner">
-                        <div class="image_block">
-                            <!-- <iframe width="100%" height="80%" class="embed-responsive-item embedded-video" src="{{asset($category->video->original)}}" allowfullscreen ng-show="showvideo"></iframe> -->
-                            <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
-                                <source src="{{asset($category->video->original)}}"/>
-                            </video>
-                        </div>
-                    </div>
-                </div>
-            @elseif(isset($subCategory->original_image))
-                <div class="page_banner">
-                    <div class="banner_inner">
-                        <div class="image_block">
-                            <img src="{{asset($subCategory->original_image)}}" alt=""> 
-                        </div>
-                    </div>
-                </div>
-			@else
-			<div class="page_banner">
-                    <div class="banner_inner">
-                        <div class="image_block">
-                            <img src="{{asset($category->original_image)}}" alt=""> 
-                        </div>
-                    </div>
-                </div>
-            @endif
-            <p class="imglist">
-                @foreach($galleryImages as $item)
-                <a href="{{asset($item->original_image)}}" data-fancybox="group" data-caption="{{$item->title}}">
-                    <img src="{{asset($item->original_image)}}" />
-                </a>
-                @endforeach
-            </p>
-        </div>
-    </div>
-</div> --}}
