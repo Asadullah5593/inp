@@ -30,8 +30,10 @@ body {
    .custom_article_element{
      width: 100%;
      margin: auto;
-     
- }
+     margin-bottom: 2vw;
+     }
+
+    .vm_btn{display: none;}
  }
  
  </style>
@@ -83,7 +85,7 @@ body {
 
                     <div style="justify-content: space-between;" class="flex">
                         <div class="article_lower_left">
-                            <h6 class="h_black">{{$rows->post->title}}</h6>
+                            <h6 class="p_grey">{{$rows->post->title}}</h6>
                         </div>
                         <div class="article_lower_right">
                             <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>

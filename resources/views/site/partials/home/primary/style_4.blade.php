@@ -50,7 +50,14 @@ body {
    .mobile_element{
      width: 100%;
      margin: auto;
- }
+   }
+   .article_mobile{
+    margin-bottom: 2vw;
+   }
+
+    .vm_btn{
+        display: none;
+    }
     }
         
     </style>
@@ -98,7 +105,7 @@ body {
         <div class="articles_grid all_mobile">
             @foreach($otherPosts as $rows)
             @if($rows->post->visibility == 1)
-            <div style="border: 1px solid #dedede;" class="mobile_element">
+            <div style="border: 1px solid #dedede;" class="mobile_element article_mobile">
                 <div class="articles_inner_top">
                     @if(isset($rows->post->image))
                         <img style="max-width: 100%" class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
@@ -120,7 +127,7 @@ body {
 
                     <div style="justify-content: space-between;" class="flex">
                         <div class="article_lower_left">
-                            <h6 class="h_black">{{$rows->post->title}}</h6>
+                            <h6 class="p_grey">{{$rows->post->title}}</h6>
                         </div>
                         <div class="article_lower_right">
                             <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>

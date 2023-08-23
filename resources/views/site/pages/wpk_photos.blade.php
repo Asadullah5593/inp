@@ -47,7 +47,7 @@
 
     <div class="videos_section">
         <div class="top_area">
-            <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:800%" class="h_red">photos</span></h2>
+            <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2>
             {{-- <button class="top_btn">view page</button> --}}
         </div>
         <div class="custom_all">
@@ -56,7 +56,7 @@
                 <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
                 </a>
-                <h4 class="h_black">{{ $item->title }}</h4>
+                <h2 style="font-size: larger" class="h_black">{{ $item->title }}</h2>
             </div>   
             @endforeach
         </div>
