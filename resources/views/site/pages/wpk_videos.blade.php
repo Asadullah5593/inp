@@ -69,22 +69,7 @@ body {
                 padding-top: 10px;
             ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam odit hic delectus.</p>
             </div>   
-            {{-- <div class="custom_content">
-                @if(!empty($item->video))
-                <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
-                @else
-                <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
-                @endif 
-                <p>{{$item->title}}</p>
-                    @if(isset($item->original_image))
-                    <img alt="" src="{{asset($item->original_image)}}" />
-                    <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
-                    @else
-                        <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                    @endif
-                </a>
-            </div>     --}}
-            
+           
             @endforeach
        
     </div>

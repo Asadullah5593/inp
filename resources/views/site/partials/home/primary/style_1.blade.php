@@ -68,11 +68,7 @@
                         <div class="banner_contect">
                             <div class="banner_content_inner">
                                 <h1 class="title"> <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}"> {{$rows->post->title}} </a><span class="sub_ttl">{{ __('breaking') }}</span></h1>
-                                {{--
-                                <div class="view_secondary_btn">
-                                    <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                </div>
-                                --}}
+                                
                             </div>
                         </div>
                     </div>
@@ -99,8 +95,7 @@
                             @endif
                         </div>
                         <div class="latest_news_content">
-                          {{--  <h3 class="title"> <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}"> {{ Str::limit($rows->title, 24) }} </a></h3>
-                            --}}
+                          
                         </div>
                     </div>
                     @endforeach
@@ -109,6 +104,8 @@
         </div>
     </div>
     @endif
+
+    <div style="height: 2vw;"></div>
 
    <!-- section one main starts here...... -->
 
@@ -251,38 +248,23 @@
 
         </div>
         <div class="h_right">
-            <button class="top_btn" style="font-size: 11px;">view page</button>
 
+        <a class="top_btn" href="">view page</a>
         </div>
     </div>
     <div class="custom_all" >
-        @foreach ($galleryVideos  as $item)
-        <div class="custom_content" class="video_element">
-
-            @if(!empty($item->video))
-            <a data-fancybox="video-gallery" href="{{asset($item->videoThumbnail->original)}}"  id="openPopUp" class="profile pop">
-            @else
-            <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
-            @endif 
-            <p>{{$item->title}}</p>
-             @if(isset($item->videoThumbnail->original_image))
-                <img src="{{asset($item->videoThumbnail->original_image)}}" alt="">
-                <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
-                @else
-                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-                @endif
-            </a>
-        </div>
-        {{-- <div style="width:30% ;padding:1vw;" class="video_element">
-            <a href="{{ route('video.detail',['id'=>Crypt::encrypt($video->id)]) }}" class="img_block">
-                @if(isset($video->videoThumbnail->original_image))
-                    <img src="{{asset($video->videoThumbnail->original_image)}}" alt="" lass="video_section_img">
-                @endif
-            </a>
-            <h4 class="h_black">{{$video->title}}</h4>
-            <p class="p_grey">@if(isset($video->ytapi->statistics->viewCount)){{ ($video->ytapi->statistics->viewCount) }} views @endif</p>
-        </div> --}}
-        @endforeach
+         @foreach($galleryVideos as $item)
+            <div class="custom_content ">
+                <a href="{{ asset($item->original) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+                    <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                </a>
+                <h4 class="h_black">{{ $item->title }}</h4>
+                <p style="
+                padding-top: 10px;
+            ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam odit hic delectus.</p>
+            </div>   
+           
+            @endforeach
        
     </div>
 </div>
