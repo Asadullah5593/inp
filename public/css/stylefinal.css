@@ -94,8 +94,14 @@ body {
     border: 1px solid red;
     float: right;
     text-transform: uppercase !important;
-    height: 1.2vw;
-    font-size: 15px !important;
+    padding:0.5vw;
+    font-size: medium !important;
+ }
+
+ .top_btn:hover{
+  color: white;
+  background-color: red;
+
  }
 
 
