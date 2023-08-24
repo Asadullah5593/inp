@@ -96,6 +96,14 @@ body {
     text-transform: uppercase !important;
     height: 2vw;
     font-size: large !important;
+    padding:0.5vw;
+    font-size: medium !important;
+ }
+
+ .top_btn:hover{
+  color: white;
+  background-color: red;
+
  }
 
 

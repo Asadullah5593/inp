@@ -68,11 +68,7 @@
                         <div class="banner_contect">
                             <div class="banner_content_inner">
                                 <h1 class="title"> <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}"> {{$rows->post->title}} </a><span class="sub_ttl">{{ __('breaking') }}</span></h1>
-                                {{--
-                                <div class="view_secondary_btn">
-                                    <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                </div>
-                                --}}
+                                
                             </div>
                         </div>
                     </div>
@@ -99,8 +95,7 @@
                             @endif
                         </div>
                         <div class="latest_news_content">
-                          {{--  <h3 class="title"> <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}"> {{ Str::limit($rows->title, 24) }} </a></h3>
-                            --}}
+                          
                         </div>
                     </div>
                     @endforeach
@@ -109,6 +104,8 @@
         </div>
     </div>
     @endif
+
+    <div style="height: 2vw;"></div>
 
    <!-- section one main starts here...... -->
 
@@ -253,6 +250,7 @@
         <div class="h_right">
             <a class="top_btn" style="font-size: 11px;" href="{{route('site.category', ['slug' => $slug])}}">view page</a>
 
+        <a class="top_btn" href="">view page</a>
         </div>
     </div>
     <div class="custom_all" >

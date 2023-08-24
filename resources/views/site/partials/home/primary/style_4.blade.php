@@ -35,12 +35,12 @@ body {
      
     }
 
-    .h_left{
-        width: 50%
-    }
-    .h_right{
-        width: 50%
-    }
+.h_left{
+    width: 50%
+}
+.h_right{
+    width: 50%
+}
 
     @media (max-width: 768px) {
    .all_mobile{
@@ -220,7 +220,7 @@ body {
 
 
     <!-- section podcast starts over here... -->
-    <div class="general" >
+    <div  class="general" >
         <div class="podcast_section">
             <div style="margin-top:2vw;" class="top_area">
                 <div class="h_left">
@@ -233,7 +233,7 @@ body {
            
             </div>
 
-            <div  class="podcast_grid all_mobile" >
+            <div class="podcast_grid all_mobile" >
         
         
                 {{-- <div class="podacts_pg_element"> --}}

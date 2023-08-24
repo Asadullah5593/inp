@@ -26,6 +26,13 @@ body {
             row-gap: 1vw;
             column-gap: 1vw;
         }
+
+    .h_left{
+        width: 50%
+    }
+    .h_right{
+        width: 50%
+    }
  
     
  
@@ -145,6 +152,7 @@ body {
     </div> 
 </div>
 
+<<<<<<< HEAD
 <div class="general">
   <div style="margin-bottom: 2vw; margin-top:2vw;" class="top_area">
       <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps">Related <span style="font-weight:bolder;" class="h_red">Articles</span></h2>
@@ -190,6 +198,80 @@ body {
       @endif
       @endforeach
   </div>
+=======
+<div class="general" >
+  <div class="top_area">
+     
+      {{-- <button class="top_btn" id="articlePageBtn">view page</button> --}}
+     
+      <div class="h_left">
+
+          <h2 style="font-weight:bolder;font-size:xx-large;" class="h_red" >RELATED ARTICLES</h2>
+      </div>
+
+      <div class="h_right">
+          <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button   class="top_btn">view page</button> </a>
+
+
+      </div>
+
+  </div>
+
+  <div class="general">
+
+    @if(@count($otherPosts) > 0)
+    <div class="general_news">
+        <div class="custom_article">
+            @foreach($otherPosts as $rows)
+            @if($rows->post->visibility == 1)
+            <div style="border: 1px solid #dedede;" class="custom_article_element">
+                <div class="articles_inner_top">
+                    @if(isset($rows->post->image))
+                        <img style="max-width: 100%;" class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
+                    @else
+                        <img style="max-width: 100%;" class="articles_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+                    @endif
+                </div>
+                <div style="padding: 1vw;" class="article_inner_bottom">
+
+                    <div style="justify-content: space-evenly;" class="flex">
+                        <div class="article_lower_left">
+                            <h1 style="font-size: large" class="h_black">{{$rows->post->title}}</h1>
+                        </div>
+                        <div class="article_lower_right">
+                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>
+                        </div>
+                    </div>
+
+
+                    <div style="justify-content: space-between;" class="flex">
+                        <div class="article_lower_left">
+                            <h6 class="p_grey">{{$rows->post->title}}</h6>
+                        </div>
+                        <div class="article_lower_right">
+                            <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @endif
+            @endforeach
+        </div>
+
+    </div>
+    @endif
+
+  </div>
+
+  
+
+
+
+  </div>
+
+
+>>>>>>> c198395aaec5a0828fc31a409ad3fad8a12174bd
 
   </div>
 
