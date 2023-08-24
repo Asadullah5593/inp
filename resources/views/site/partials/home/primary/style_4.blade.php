@@ -101,7 +101,7 @@ body {
     {{-- articles starts here.... --}}
 
     @if(@count($otherPosts) > 0)
-    <div >
+    <div>
         <div class="articles_grid all_mobile">
             @foreach($otherPosts as $rows)
             @if($rows->post->visibility == 1)
@@ -175,7 +175,7 @@ body {
                     @endif
                 </a>
                 <h2 class="h_black">{{ $item->title }}</h2>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum, distinctio.</p>
+                <p>{{ $item->description }}</p>
                 </div>
 
                     

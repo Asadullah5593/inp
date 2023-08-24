@@ -65,9 +65,7 @@ body {
                     <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
                 </a>
                 <h4 class="h_black">{{ $item->title }}</h4>
-                <p style="
-                padding-top: 10px;
-            ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam odit hic delectus.</p>
+                <p style="padding-top: 10px;">{{ $item->description }}</p>
             </div>   
             {{-- <div class="custom_content">
                 @if(!empty($item->video))

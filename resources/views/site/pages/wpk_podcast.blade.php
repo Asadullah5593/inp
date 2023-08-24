@@ -20,6 +20,12 @@ body {
      column-gap: 1vw;
      
     }
+    .articles_grid{
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            row-gap: 1vw;
+            column-gap: 1vw;
+        }
  
     
  
@@ -32,6 +38,20 @@ body {
      width: 100%;
      margin: auto;
  }
+ .all_mobile{
+     display: flex;
+     flex-direction: column;
+   } 
+   .mobile_element{
+     width: 100%;
+     margin: auto;
+   }
+   .article_mobile{
+    margin-bottom: 2vw;
+   }
+   .vm_btn{
+    display: none;
+   }
 }
  
  
@@ -122,8 +142,56 @@ body {
     
         
 
-    </di> 
+    </div> 
 </div>
 
+<div class="general">
+  <div style="margin-bottom: 2vw; margin-top:2vw;" class="top_area">
+      <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps">Related <span style="font-weight:bolder;" class="h_red">Articles</span></h2>
+      {{-- <button class="top_btn">view page</button> --}}
+  </div>
+</div>
+<div class="general">
+  <div>
+    <div class="articles_grid all_mobile">
+      @foreach($otherPosts as $rows)
+      @if($rows->post->visibility == 1)
+      <div style="border: 1px solid #dedede;" class="mobile_element article_mobile">
+          <div class="articles_inner_top">
+              @if(isset($rows->post->image))
+                  <img style="max-width: 100%" class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
+              @else
+                  <img style="max-width: 100%" class="articles_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+              @endif
+          </div>
+          <div style="padding: 1vw;"  class="article_inner_bottom">
+  
+              <div style="justify-content: space-evenly;" class="flex">
+                  <div class="article_lower_left">
+                      <h1 style="font-size: large" class="h_black">{{$rows->post->title}}</h1>
+                  </div>
+                  <div class="article_lower_right">
+                      <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>
+                  </div>
+              </div>
+  
+  
+              <div style="justify-content: space-between;" class="flex">
+                  <div class="article_lower_left">
+                      <h6 class="p_grey">{{$rows->post->title}}</h6>
+                  </div>
+                  <div class="article_lower_right">
+                      <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  
+      @endif
+      @endforeach
+  </div>
 
+  </div>
+
+</div>
 @endsection

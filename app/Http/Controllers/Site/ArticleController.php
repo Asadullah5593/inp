@@ -796,7 +796,12 @@ class ArticleController extends Controller
 				{
 					$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
 
-					$galleryVideos = GalleryVideo::orderby('created_at','desc')->get();
+					$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+					->leftJoin('videos','videos.id','gallery_videos.video_id')
+					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+					->orderBy('videos.id','desc')
+					->take(10)
+					->get();
 					
 					$galleryImages = [];
 
@@ -1125,8 +1130,15 @@ class ArticleController extends Controller
 					if(str_contains(CurrentUrl(), 'podcast') && $subCategory->slug == "podcast")
 					{
 						$audios = DB::table('audio')->get();
-
-						return view('site.pages.wpk_podcast',compact('galleryVideos','galleryImages','slug','category','subCategory','audios'));
+						$otherPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+							$query->where(['status' => 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+						})
+						->orderby('post_id','desc')
+						->where('category_id',$category->id)
+						->groupBy('post_id')
+	
+						->paginate('4');
+						return view('site.pages.wpk_podcast',compact('otherPosts','galleryVideos','galleryImages','slug','category','subCategory','audios'));
 					}
 					if(str_contains(CurrentUrl(), 'photos') || str_contains(CurrentUrl(), 'videos'))
 					{

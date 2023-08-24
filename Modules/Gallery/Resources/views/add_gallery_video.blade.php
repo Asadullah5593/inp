@@ -66,6 +66,13 @@
                                     </div>
                                     <div class="col-sm-12">
                                         <div class="form-group">
+                                            <label for="description" class="col-form-label">{{ __('description') }}*</label>
+                                            <input id="description"  name="description"
+                                                value="{{ old('descritpion') }}" type="text" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
                                             <label for="post-slug" class="col-form-label"><b>{{ __('slug') }}</b>
                                                 ({{ __('slug_message') }})</label>
                                             <input id="post-slug" name="slug" value="{{ old('slug') }}" type="text"

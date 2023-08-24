@@ -251,7 +251,7 @@
 
         </div>
         <div class="h_right">
-            <button class="top_btn" style="font-size: 11px;">view page</button>
+            <a class="top_btn" style="font-size: 11px;" href="{{route('site.category', ['slug' => $slug])}}">view page</a>
 
         </div>
     </div>
@@ -270,8 +270,8 @@
             <img src="{{asset('images/default-post-image.jpg')}}" alt="">
             @endif
         </a>
-        <h2 class="h_black">{{ $item->title }}</h2>
-        {{-- <p>Lorem ipsum dolor s it amet consectetur adipisicing elit. Nostrum, distinctio.</p> --}}
+        <h4 class="h_black">{{ $item->title }}</h4>
+        <p style="padding-top: 10px;">{{ $item->description }}</p>
         </div>
         {{-- <div style="width:30% ;padding:1vw;" class="video_element">
             <a href="{{ route('video.detail',['id'=>Crypt::encrypt($video->id)]) }}" class="img_block">

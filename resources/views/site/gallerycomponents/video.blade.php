@@ -40,13 +40,14 @@
         <h1 style="font-weight:800%;font-size:xx-large;" class="h_red">{{ucwords($category->category_name)}}</h1>
     </div> --}}
     @if(isset($category->video) || isset($category->original_image))
-        @if(isset($category->video) && $category->is_video==1)
+        {{-- @if(isset($category->video) && $category->is_video==1)
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
             <source src="{{asset($category->video->original)}}"/>
         </video>
         @else
         <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt=""> 
-        @endif
+        @endif --}}
+        <img src="{{asset($category->original_image)}}" alt="" class="top_img">
     @endif
 </div>
 
@@ -68,18 +69,15 @@
                     @else
                     <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
                     @endif 
-                    <p>{{$item->title}}</p>
-                    @if(isset($item->original_image))
-                    <img alt="" src="{{asset($item->original_image)}}" />
+                    @if(isset($item->og_image))
+                    <img alt="" src="{{asset($item->og_image)}}"  class="video_section_img" />
                     <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
                     @else
-                        <img src="{{asset('images/default-post-image.jpg')}}" alt="">
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
                 </a>
                 <h4 class="h_black">{{ $item->title }}</h4>
-                <p style="
-                padding-top: 10px;
-            ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam odit hic delectus.</p>
+                <p style="padding-top: 10px;">{{ $item->description }}</p>
             
                 </div>
                 @endforeach

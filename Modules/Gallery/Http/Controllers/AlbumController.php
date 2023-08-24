@@ -643,6 +643,7 @@ class AlbumController extends Controller
             $galleryVideo->album_id = $request->album_id;
             $galleryVideo->language = $request->language;
             $galleryVideo->title    =  $request->title;
+            $galleryVideo->description = $request->description;
             $galleryVideo->disk     = settingHelper('default_storage');
             
             $galleryVideo->save();
@@ -709,6 +710,7 @@ class AlbumController extends Controller
             }
             $galleryVideo->album_id = $request->album_id;
             $galleryVideo->title    =  $request->title;
+            $galleryVideo->description    =  $request->description;
             $galleryVideo->disk     = settingHelper('default_storage');
 
             $galleryVideo->update();
