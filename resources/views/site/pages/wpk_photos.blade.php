@@ -30,7 +30,7 @@
 @section('content')
 <div class="general" >
     <div class="top_area">
-        <h1 style="font-weight:800%;font-size:xx-large;" class="h_red">{{ucwords($category->category_name)}}</h1>
+        <h1 style="font-weight:800%;font-size:x-large;" class="h_red">{{ucwords($category->category_name)}}</h1>
     </div>
     @if(isset($category->video) || isset($category->original_image))
         @if(isset($category->video) && $category->is_video==1)
@@ -47,7 +47,7 @@
 
     <div class="videos_section">
         <div class="top_area">
-            <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2>
+            <h2 style="font-weight:800%;font-size:x-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2>
             {{-- <button class="top_btn">view page</button> --}}
         </div>
         <div class="custom_all">

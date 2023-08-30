@@ -46,7 +46,7 @@
 
     <br>
 
-    <img src="{{asset('images/Logo1.png')}}"  alt="" style="width: 25%;">
+    <img src="{{asset('images/Logo1.png')}}"  alt="" style="width: 15%;">
 
     <br>
 
@@ -60,9 +60,9 @@
 
     <br>
 
-    <img src="{{asset('images/Logo-2.png')}}"  alt="" style="width: 25%;">
+    <img src="{{asset('images/Logo-2.png')}}"  alt="" style="width: 15%;">
 
-    <h3 class="h_red">xinhua news service</h3>
+    {{-- <h3 class="h_red">xinhua news service</h3> --}}
     <p class="h_black">As a major Agency in the private sector of Pakistan, Independant News Pakistan (INP) has the privilege of having exclusive rights to promote Urdu and English news, pictures and videos of China State-run News Agency XINHUA, through Pakistani mediaNetwork. There are only four-five countries in the region which have such kind of pertnership between INP and XINHUA.</p>
 
     <br>
@@ -71,7 +71,7 @@
 
     <br>
 
-    <img src="{{asset('images/Logo-3.png')}}"  alt="" style="width: 25%;">
+    <img src="{{asset('images/Logo-3.png')}}"  alt="" style="width: 15%;">
 
     <br>
 
@@ -85,7 +85,7 @@
 
     <br>
 
-    <img src="{{asset('images/Logo-4.png')}}"  alt="" style="width: 25%;">
+    <img src="{{asset('images/Logo-4.png')}}"  alt="" style="width: 55%;">
 
 
     <h3 class="h_red">adgroup advertising and public relations</h3>

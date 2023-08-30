@@ -87,14 +87,13 @@ body {
 
 .top_btn{
   
-    width: vw;
     background-color: red;
     color: white;
     text-align: center;
     border: 1px solid red;
     float: right;
     text-transform: uppercase !important;
-    padding: 0.5vw;
+    /* padding: 0.5vw; */
     font-size: large !important;
  }
 
@@ -161,7 +160,7 @@ div.video_element{
 
 .article_lower_right{
   width: 30%;
-  text-align: center;
+  text-align: right;
 }
 
 
@@ -371,7 +370,7 @@ div.video_element{
   position: absolute;
   width: 7vw; 
   margin-top: -3vw;
-  margin-left: -2vw;
+  margin-left: -6.5vw;
   font-size: 80%;
   font-weight: 400;
   color: #000;
@@ -382,6 +381,7 @@ div.video_element{
   box-sizing: border-box;
   align-items: center;
   padding: 0.3vw;
+  text-align: center !important;
    
 }
 

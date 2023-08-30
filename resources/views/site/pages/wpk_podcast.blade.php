@@ -50,7 +50,7 @@ body {
 <!-- inp-wealthpk articles section starts here.... -->
 <div class="general">
     <div class="top_area">
-        <h2 style="font-weight:800%;font-size:xx-large;" class="h_red">INP-WEALTHPK</h2>
+        <h2 style="font-weight:800%;font-size:x-large;" class="h_red">INP-WEALTHPK</h2>
     </div>
     {{-- <img class="top_img" src="testimg.jpg" alt=""> --}}
     <img class="top_img" src="{{ asset('images/20221110170155_galleryImage_big10.jpg') }}" alt=""> 
@@ -58,7 +58,7 @@ body {
 
 <div class="general">
     <div style="margin-bottom: 2vw; margin-top:2vw;" class="top_area">
-        <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
+        <h2 style="font-weight:800%;font-size:x-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
         {{-- <button class="top_btn">view page</button> --}}
     </div>
 </div>
@@ -76,20 +76,6 @@ body {
                        
                           
                     </div> 
-
-
-                    {{-- <div class="podcast_element custom_podcast">
-                        <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_img">
-                        <div class="podcast_element_inner">
-                            <h6 
-                            style="font-weight: bolder; font-size:x-small;" class="h_black">{{ $item->title }}
-                            </h6>
-                            <p style="font-size: xx-small; margin-top: 0%;" class="p_grey">
-                                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Facere, maxime veniam. Reprehenderit labore illum recusandae!
-                            </p>
-                        </div>
-                    </div> --}}
-            
                    
         
                     <div class="modal fade" id="myModal_{{ $item->id }}">
@@ -106,7 +92,8 @@ body {
                             <div class="modal-body">
                                 <img id="openButton" src="{{ asset($item->banner) }}" alt="" class="podcast_pg_img">
                                 <h6 style="text-align: center" class="h_black">{{ $item->title }}</h6>
-                                <audio controls style="width:100%">
+                                <h6 style="margin-bottom: 1vw" class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, sed.</h6>
+                                <audio controls class="audio-player" style="width:100%">
                                     <source src="{{ asset($item->original) }}" type="audio/mpeg">
                                         <source src="{{ asset($item->original) }}" type="audio/wav">
                                             <source src="{{ asset($item->original) }}" type="audio/mp3">
@@ -139,7 +126,7 @@ body {
      
       <div class="h_left">
 
-          <h2 style="font-weight:bolder;font-size:xx-large;" class="h_red" >RELATED ARTICLES</h2>
+          <h2 style="font-weight:bolder;font-size:x-large;" class="h_red" >RELATED ARTICLES</h2>
       </div>
 
       <div class="h_right">
