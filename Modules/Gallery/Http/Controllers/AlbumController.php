@@ -467,6 +467,7 @@ class AlbumController extends Controller
                     $galleryImage->album_id = $request->album_id;
                     $galleryImage->tab = $request->tab;
                     $galleryImage->title = $request->title;
+                    $galleryImage->description = $request->description;
                     $galleryImage->language = $request->language;
                     $galleryImage->disk = settingHelper('default_storage');
                     $galleryImage->save();
@@ -575,6 +576,7 @@ class AlbumController extends Controller
         endif;
 
         $galleryImage->album_id             = $request->album_id;
+        $galleryImage->description          = $request->description;
 
         $galleryImage->save();
 
@@ -749,7 +751,7 @@ class AlbumController extends Controller
         $search_query       = $request;
 
         $albums         = Album::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
-    //    dd($request->language);
+             //    dd($request->language);
         // dd($request->album_id);
         $galleryImages = GalleryImage::when($request->input('album_id'), function ($q) use ($request){
                                        $q->where('album_id',$request->album_id);

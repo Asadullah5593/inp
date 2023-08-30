@@ -117,6 +117,16 @@
                                     </div>
                                     <div class="col-sm-12">
                                         <div class="form-group">
+                                            <label for="image-slug"
+                                                   class="col-form-label">{{ __('description') }}
+                                            </label>
+                                            <input id="image-slug" name="description" value="{{ $galleryImage->description }}" type="text"
+                                                   class="form-control">
+                                            <input name="galleryImage_id" value="{{ $galleryImage->id }}" type="hidden">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
                                             <div class="author">
                                                 @if(isFileExist(@$galleryImage, $result = @$galleryImage->thumbnail))
                                                     <img

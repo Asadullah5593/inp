@@ -60,11 +60,12 @@ body {
     <div class="team custom_all">
         
             @foreach($galleryVideos as $item)
+            {{-- {{ dd($item) }} --}}
             <div class="custom_content">
                 <a href="{{ asset($item->original) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
                     <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
                 </a>
-                <h4 class="h_black">{{ $item->title }}</h4>
+                <a href="{{ route('video.detail',$item->video_id) }}"><h4 class="h_black">{{ $item->title }}</h4></a>
                 <p style="padding-top: 10px;">{{ $item->description }}</p>
             </div>   
            

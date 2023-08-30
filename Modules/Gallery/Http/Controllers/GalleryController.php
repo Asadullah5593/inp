@@ -561,6 +561,7 @@ class GalleryController extends Controller
             $audio->disk            = settingHelper('default_storage');
             $audio->album_id = $request->album_id;
             $audio->title = $request->title;
+            $audio->description = $request->description;
             $audio->language = $request->language;
             $audio->save();
 

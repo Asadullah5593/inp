@@ -721,9 +721,22 @@ class HomeController extends Controller
     public function getVideoDetail($id)
     {
         try{
-            $video = GalleryVideo::find(decrypt($id));
+            $video = GalleryVideo::where('video_id',$id)->first();
             $other_videos = GalleryVideo::limit(6)->orderBy('id', 'desc')->where('id','!=', $video->id)->get();
             return view('gallery::video_detail',compact('video','other_videos'));
+        }
+        catch (\Exception $e) {
+            \Log::error($e->getMessage());
+            return null;
+        }
+    }
+
+    public function getImageDetail($id)
+    {
+        try{
+            $galleryImages = GalleryImage::where('id', $id)->first();
+            $other_images = GalleryImage::limit(6)->orderBy('id', 'desc')->where('id','!=', $galleryImages->id)->get();
+            return view('gallery::video_detail',compact('video','other_images'));
         }
         catch (\Exception $e) {
             \Log::error($e->getMessage());

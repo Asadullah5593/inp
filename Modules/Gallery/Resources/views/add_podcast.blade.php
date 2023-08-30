@@ -109,6 +109,16 @@
                                                    class="form-control">
                                         </div>
                                     </div>
+
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label for="image-slug"
+                                                   class="col-form-label">{{ __('description') }}
+                                             </label>
+                                            <input name="description" value="" type="text"
+                                                   class="form-control">
+                                        </div>
+                                    </div>
                                     <div class="col-sm-12">
                                         <div class="field" align="left">
                                             <label for="images" class="upload-file-btn btn btn-primary"><i
