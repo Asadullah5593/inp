@@ -67,7 +67,7 @@ body {
 
 <div class="general" >
     <div class="top_area">
-        <h1 style="font-weight:800%;font-size:xx-large;" class="h_red" >{{ucwords($category->category_name)}}</h1>
+        <h1 style="font-weight:800%;font-size:x-large;" class="h_red" >{{ucwords($category->category_name)}}</h1>
     </div>
     @if(isset($category->video) || isset($category->original_image))
         @if(isset($category->video) && $category->is_video==1)
@@ -86,7 +86,7 @@ body {
        
         <div class="h_left">
 
-            <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps" >{{ucwords($category->category_name)}} <span  style="font-weight:bolder;" class="h_red">/articles</span></h2>
+            <h2 style="font-weight:800%;font-size:x-large;" class="h_black_caps" >{{ucwords($category->category_name)}} <span  style="font-weight:bolder;" class="h_red">/articles</span></h2>
         </div>
 
         <div class="h_right">
@@ -150,7 +150,7 @@ body {
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
             <div class="h_left">
-                <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
+                <h2 style="font-weight:800%;font-size:x-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
 
             </div>
             <div class="h_right">
@@ -192,7 +192,7 @@ body {
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
             <div class="h_left">
-                <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
+                <h2 style="font-weight:800%;font-size:x-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
 
             </div>
             <div class="h_right">
@@ -224,7 +224,7 @@ body {
         <div class="podcast_section">
             <div style="margin-top:2vw;" class="top_area">
                 <div class="h_left">
-                    <h2 style="font-weight:800%;font-size:xx-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
+                    <h2 style="font-weight:800%;font-size:x-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
 
                 </div>
                 <div class="h_right">
@@ -279,7 +279,8 @@ body {
                                 <div class="modal-body">
                                     <img id="openButton" src="{{ asset($item->banner) }}" alt="" class="podcast_pg_img">
                                     <h6 style="text-align: center" class="h_black">{{ $item->title }}</h6>
-                                    <audio controls style="width:100%">
+                                    <h6 style="margin-bottom: 1vw" class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, sed.</h6>
+                                    <audio controls class="audio-player" style="width:100%">
                                         <source src="{{ asset($item->original) }}" type="audio/mpeg">
                                             <source src="{{ asset($item->original) }}" type="audio/wav">
                                                 <source src="{{ asset($item->original) }}" type="audio/mp3">

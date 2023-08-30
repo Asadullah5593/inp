@@ -16,6 +16,10 @@
         width: 50%
     }
 
+    .vidimg{
+        max-width: 100%;
+    }
+
 
    
 
@@ -63,23 +67,26 @@
             <div class="vid_grid">
                 @foreach($galleryVideos as $item)
             
+                <a href="">
                 <div class="vid_element_responsive">
-                    @if(!empty($item->video))
+                    {{-- @if(!empty($item->video))
                     <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
                     @else
-                    <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
-                    @endif 
-                    @if(isset($item->og_image))
-                    <img alt="" src="{{asset($item->og_image)}}"  class="video_section_img" />
-                    <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
+                    < href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
+                    @endif  --}}
+                    {{-- <p>{{$item->title}}</p> --}}
+                    @if(isset($item->original_image))
+                    <img class="vidimg" alt="" src="{{asset($item->original_image)}}" />
+                    <img class="vidimg" alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
                     @else
-                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
+                        <img class="vidimg" src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
-                </a>
+                
                 <h4 class="h_black">{{ $item->title }}</h4>
-                <p style="padding-top: 10px;">{{ $item->description }}</p>
+                <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>
             
                 </div>
+            </a>
                 @endforeach
 
             </div>

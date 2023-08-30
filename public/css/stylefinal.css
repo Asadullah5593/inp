@@ -10,6 +10,8 @@ body {
 
 
 
+
+
 .all_news{
   width: 80%;
   margin: auto;
@@ -86,18 +88,14 @@ body {
 }
 
 .top_btn{
-    padding-top: 0.2vw;
-    width: 8vw;
     background-color: red;
     color: white;
     text-align: center;
     border: 1px solid red;
     float: right;
     text-transform: uppercase !important;
-    height: 2vw;
+    /* padding: 0.5vw; */
     font-size: large !important;
-    padding:0.5vw;
-    font-size: medium !important;
  }
 
  .top_btn:hover{
