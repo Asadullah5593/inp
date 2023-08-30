@@ -129,6 +129,7 @@ Route::group(
 		Route::get('/social-media-share', 'SocialShareButtonsController@ShareWidget')->name('social-media-share');
 		
 		Route::get('video-detail/{id}', 'HomeController@getVideoDetail')->name('video.detail');
+		Route::get('image-detail/{id}', 'HomeController@getImageDetail')->name('image.detail');
 
 		Route::post('subscribe-rss', 'RssSubscriptionController@subscribeRss')->name('subscribe-rss');
 
