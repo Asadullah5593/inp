@@ -736,7 +736,7 @@ class HomeController extends Controller
         try{
             $galleryImages = GalleryImage::where('id', $id)->first();
             $other_images = GalleryImage::limit(6)->orderBy('id', 'desc')->where('id','!=', $galleryImages->id)->get();
-            return view('gallery::video_detail',compact('video','other_images'));
+            return view('gallery::images_detail',compact('galleryImages','other_images'));
         }
         catch (\Exception $e) {
             \Log::error($e->getMessage());
