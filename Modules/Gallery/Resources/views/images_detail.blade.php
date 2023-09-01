@@ -1,84 +1,128 @@
 @extends('site.layouts.app')
 
+@push('style')
+<link rel="stylesheet" href="{{ asset('css/article_styles_final.css') }}">
+<style>
+    .h_left{
+    width: 50%
+}
+.h_right{
+    width: 50%
+}
+   
+
+.custom_all{
+        display: grid;
+     grid-template-columns: 1fr 1fr 1fr; 
+     row-gap: 1vw;
+     column-gap: 1vw;
+    }
+ 
+   
+    @media (max-width: 768px) {
+   .custom_all{
+    display: flex; 
+    flex-direction: column;
+   }
+   .custom_content{
+     width: 100%;
+     margin: auto;
+     
+ }
+ }
+
+    
+</style>
+@endpush
+
 @section('content')
 
-<div class="main_container">
-    <div class="view_new_detail">
-        <h2 class="primary_title"><span class="small_i">i</span>IMAGES</h2>
-        <div class="view_news_detail_banner">
-            <div class="news_block">
-                <div class="image_block">
-                    @if(isset($video->video_id))
-					<video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
-                    	<source src="{{asset($video->video->original)}}"/>
-                    </video>
-                    @else
-                    <div class="embed-responsive embed-responsive-16by9">
-                        @php($video_id = explode('/',$video->video_url))
-                        @if(!empty($video_id[4]))
-                            <iframe class="embed-responsive-item embedded-video embedded-video-style" width="100%" height="100%" src="https://www.youtube.com/embed/{{end($video_id)}}" allowfullscreen ng-show="showvideo"></iframe>
-                        @else
-                            @php($video_id = explode('=',$video->video_url))
-                            <iframe class="embed-responsive-item embedded-video embedded-video-style" width="100%" height="100%" src="https://www.youtube.com/embed/{{end($video_id)}}" allowfullscreen ng-show="showvideo"></iframe>
+<div class="">
+      
+    <div class="general">
+        <div class="top_area">
+            <h2 style="font-weight: bolder" class="h_red">INP-WEALTHPK</h2>
+        </div>
+    </div>
 
-                        @endif
-                    </div>
-                    @endif
-                </div>
-                <div class="news_content">
-                    
-                    <div class="news_content_inner">
-                        <div class="news_dtl">
-                            <h2 class="secondary_title">{{$video->title}}</h2>
-                            <span class="text">{!!$video->content!!} </span>
-                        </div>
+    <div class="general post_shadow">
+        <div class="buttons_onpost">
+            <button class="share_btn">
+                share
+            </button>
 
-                        <div class="news_date">
-                            <span class="date">{{date('F d, Y', strtotime($video->created_at))}}</span>
-                        </div>
-                    </div>
+            <button class="download_btn">
+                download free
+            </button>
+
+        </div>
+
+        <br>
+        <br>
+        <br>
+
+        <div class="post">
+            <div class="post_upper">
+                <img class="post_img" src="testimg.jpg" alt="">
+
+            </div>
+            <div class="post_lower">
+                <div class="post_left">
+                    <p style="font-weight: bolder" class="h_black">As I walk through the valley of the shadow of death I take a look at my life and realize there's nothin' left</p>
                 </div>
+
+                <div class="post_right">
+                    <p style="font-weight: bolder" class="p_grey">
+                        singapore
+                    </p>
+                    <p style="font-weight: bolder" class="p_grey">
+                        published 6 hours ago
+                    </p>
+                </div>
+
             </div>
         </div>
 
-        <div class="view_news_inner">
-            <div class="news_description">
-                <p class="text">
-                
-                </p>
-                @include('site.partials.components.share_links')
-               
+        <div class="post">
+            <div class="post_upper">
+                <img class="post_img" src="testimg.jpg" alt="">
+
             </div>
-            <div class="related_container">
-                <h2 class="secondary_title">{{ __('related_videos') }}</h2>
-
-                <div class="related_news_inner">
-
-                    @foreach($other_videos as $related_videos)
-                    <div class="related_news_block">
-                        <div class="relared_image">
-                            <a href="{{route('video.detail',['id'=>Crypt::encrypt($related_videos->id)]) }}">@if(isset($related_videos->videoThumbnail) && isset($related_videos->videoThumbnail->original_image))<img src="{{asset($related_videos->videoThumbnail->original_image)}}" alt="">@endif</a>
-                        </div>
-
-                        <div class="related_news_content">
-                            <a href="{{route('video.detail',['id'=>Crypt::encrypt($related_videos->id)]) }}" class="title">{{$related_videos->title}}</a>
-                            <div class="badge">
-                                <a href="{{route('video.detail',['id'=>Crypt::encrypt($related_videos->id)]) }}"></a>
-                            </div>
-                            <div class="related_news_date">
-                                <span class="text">{{date('F d, Y', strtotime($related_videos->created_at))}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    @endforeach
+            <div class="post_lower">
+                <div class="post_left">
+                    <p style="font-weight: bolder" class="h_black">skyscaper, organic, hexagon, hive</p>
                 </div>
+
             </div>
         </div>
+
 
         
     </div>
 
-</div>
+    <div class="general">
+        <div class="top_area">
+            <h2 style="font-weight: bolder;margin-top:2vw;" class="h_red">RELATED PHOTOS:</h2>
+        </div>
+    </div>
+
+    <div class="general">
+        
+            <div class="custom_all">
+                @foreach ($galleryImages as $item)
+                <div class="custom_content">
+                    <a href="#">
+                        <img src="{{ asset('images/20221110170155_galleryImage_big10.jpg') }}" class="video_section_img">
+                    </a>
+                   
+                </div>   
+                @endforeach
+            </div>
+    </div>
+
+
+   
+   
 
         
 @endsection

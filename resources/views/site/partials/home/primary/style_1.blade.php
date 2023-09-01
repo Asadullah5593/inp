@@ -373,7 +373,8 @@
                         <div class="modal-body">
                             <img id="openButton" src="{{ asset($item->banner) }}" alt="" class="podcast_pg_img">
                             <h6 style="text-align: center" class="h_black">{{ $item->title }}</h6>
-                            <h6 style="margin-bottom: 1vw" class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, sed.</h6>
+                            <h6 class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, sed.</h6>
+                            <h4 style="margin-bottom: 1vw"  class="h_black">22/12/2023</h4>
                             <audio controls class="audio-player" style="width:100%">
                                 <source src="{{ asset($item->original) }}" type="audio/mpeg">
                                     <source src="{{ asset($item->original) }}" type="audio/wav">
