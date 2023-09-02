@@ -721,11 +721,13 @@ class HomeController extends Controller
     public function getVideoDetail($id)
     {
         try{
-            $video = GalleryVideo::where('video_id',$id)->first();
-            $other_videos = GalleryVideo::limit(6)->orderBy('id', 'desc')->where('id','!=', $video->id)->get();
-            return view('gallery::video_detail',compact('video','other_videos'));
+            $video = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('video_id',$id)->first();
+            $other_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->limit(6)->orderBy('gallery_videos.id', 'desc')->get();
+            $galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->limit(10)->orderBy('gallery_videos.id', 'desc')->get();
+            return view('gallery::video_detail',compact('video','other_videos','galleryVideos'));
         }
         catch (\Exception $e) {
+            dd($e->getMessage());
             \Log::error($e->getMessage());
             return null;
         }

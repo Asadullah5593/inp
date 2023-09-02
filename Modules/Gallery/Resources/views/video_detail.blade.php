@@ -115,7 +115,7 @@
        
         <div style="margin-bottom: 1vw;" class="h_left">
 
-            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >INP-WEALTHPK/<span  style="font-weight:bolder;" class="h_red">VIDEO/</span>TITLE</h2>
+            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >INP-WEALTHPK/<span  style="font-weight:bolder;" class="h_red">VIDEO/</span>{{ $video->title }}</h2>
         </div>
 
         <div class="h_right">
@@ -126,17 +126,14 @@
 
     </div>
         
-        
     <div class="grid_vids_one">
         <div class="vid_box_left">
             <div class="vid_element_left">
-                <video style="width: 100%;" controls>
-                    <source src="your-video.mp4" type="video/mp4">
+                <video style="width: 100%;height:25vw;" controls>
+                    <source src="{{ asset($video->original) }}" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
                 <br>
-
-
             </div>
 
 
@@ -146,77 +143,26 @@
 
         <div class="vid_box_right">
 
-            <div class="vid_highlight">
+            @foreach ($other_videos as $item)
+            <div  class="vid_highlight">
                 <h6 style="font-size:15px;font-weight:bolder;" class="h_black_caps">
                     watch highlights <span>00:28</span>
                 </h6>
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
+                <video style="height: 7vw;"  controls>
+                    <source src="{{ asset($item->original) }}" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
             </div>
-
-            <div class="vid_highlight">
-                <h6 style="font-size:15px;font-weight:bolder;" class="h_black_caps">
-                    watch highlights <span>00:28</span>
-                </h6>
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-            </div>
-
-            <div class="vid_highlight">
-                <h6 style="font-size:15px;font-weight:bolder;" class="h_black_caps">
-                    watch highlights <span>00:28</span>
-                </h6>
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-            </div>
-
-            <div class="vid_highlight">
-                <h6 style="font-size:15px;font-weight:bolder;" class="h_black_caps">
-                    watch highlights <span>00:28</span>
-                </h6>
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-            </div>
-
-            <div class="vid_highlight">
-                <h6 style="font-size:15px;font-weight:bolder;" class="h_black_caps">
-                    watch highlights <span>00:28</span>
-                </h6>
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-            </div>
-
-            <div class="vid_highlight">
-                <h6 style="font-size:15px;font-weight:bolder;" class="h_black_caps">
-                    watch highlights <span>00:28</span>
-                </h6>
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-            </div>
-
+                
             
-        
-
-
-        </div>
+            @endforeach
+        </div>    
     </div>
 
     <div style="width: 64%;">
-        <h1 style="font-weight:bolder;font-size:x-large;" class="h_black">What is generative AI?</h1>
+        <h1 style="font-weight:bolder;font-size:x-large;" class="h_black">{{ $video->title }}</h1>
         <br>
-        <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, perspiciatis.</p>
+        <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">{{ $video->description }}</p>
     </div>
 
 
