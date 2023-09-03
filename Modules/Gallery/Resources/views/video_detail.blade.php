@@ -13,6 +13,10 @@
     margin-top: 0.5vw;
     font-weight: bolder;
 }
+
+.related_content_img{
+    height: 6vw;
+}
    
 
     
@@ -148,7 +152,7 @@
                 <h6 style="font-size:15px;font-weight:bolder;" class="h_black_caps">
                     watch highlights <span>00:28</span>
                 </h6>
-                <video style="height: 7vw;"  controls>
+                <video style="height: 6.5vw;"  controls>
                     <source src="{{ asset($item->original) }}" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
@@ -184,49 +188,91 @@
        
         <div class="inner_grid">
             <div class="vid_highlight">
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
+                <img class="related_content_img" src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="">
                 <h6 class="h_red boldrc">videos</h6>
                 <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p>
             </div>
 
             <div class="vid_highlight">
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-                <h6 class="h_red boldrc">videos</h6>
+                <img class="related_content_img" src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="">
+                <h6 class="h_red boldrc">Photos</h6>
                 <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p>
             </div>
 
             <div class="vid_highlight">
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-                <h6 class="h_red boldrc">videos</h6>
+                <img class="related_content_img" src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="">
+                <h6 class="h_red boldrc">articles</h6>
                 <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p>
             </div>
 
-            <div class="vid_highlight">
-                <video controls>
-                    <source src="your-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-                <h6 class="h_red boldrc">videos</h6>
+            <div data-toggle="modal" data-target="#myModal" class="vid_highlight">
+                <img class="related_content_img" src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="">
+                <h6 class="h_red boldrc">podcast</h6>
                 <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p>
             </div>
+
+            <div class="modal fade" id="myModal">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+              
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                      <h4 class="modal-title"> </h4>
+                      <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+              
+                    <!-- Modal Body -->
+                    <div class="modal-body">
+                        <img id="openButton" src="" alt="" class="podcast_pg_img">
+                        <h6 style="text-align: center" class="h_black"></h6>
+                        <h6 class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, sed.</h6>
+                        <h4 style="margin-bottom: 1vw"  class="h_black">22/12/2023</h4>
+                        <audio controls class="audio-player" style="width:100%">
+                            <source src="" type="audio/mpeg">
+                                <source src="" type="audio/wav">
+                                    <source src="" type="audio/mp3">
+        
+                                Your browser does not support the audio element.
+        
+                        </audio>
+                    </div>
+              
+                    <!-- Modal Footer -->
+                  
+              
+                  </div>
+                </div>
+              </div>
            
 
 
         </div>
 
+       
+
+
+
+
+        {{-- this one to be used in foreach... --}}
+
 
         <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
+            <a href="#" data-fancybox="gallery-images" data-caption="{{ $item->title }}"> 
+                <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
+            </a>            
         </div>
+
+        {{-- this one to be used in foreach... --}}
+
+
+
+
+
+
+
+
+
+
 
         <div class="image_vids_two">
             <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
