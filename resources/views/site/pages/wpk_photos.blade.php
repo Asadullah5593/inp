@@ -52,12 +52,12 @@
         </div>
         <div class="custom_all">
             @foreach ($galleryImages as $item)
-            <div class="custom_content">
-                <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+            <a href="{{ route('image.detail', $item->id) }}">
+                <div class="custom_content">
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
-                </a>
-                <a href="{{ route('image.detail', $item->id) }}"><h2 style="font-size: larger" class="h_black">{{ $item->title }}</h2></a> 
-            </div>   
+                    <h2 style="font-size: larger" class="h_black">{{ $item->title }}</h2>
+                </div>   
+            </a>
             @endforeach
         </div>
 
