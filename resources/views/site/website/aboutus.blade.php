@@ -16,11 +16,11 @@
 
     <br>
 
-    <h3 class="h_red">establised in 1996 <span style="text-transform: lowercase;" class="h_black">i</span>ndependant news pakistan - <span class="h_black">Inp is doing it everyday, nonstop.</span> </h3>
+    <h3 class="h_red">establised in 1996 <span style="text-transform: lowercase;" class="h_black">i</span>ndependant news pakistan - <span  style="font-weight: bolder" class="h_black">Inp is doing it everyday, nonstop.</span> </h3>
 
     <br>
 
-    <p class="h_black">In order to achieve news' milestones INP has set up an exclusive <span class="h_red">pak-china desk</span> at its headquarters to focus on China in particular. Always wishing to serve the Chinese Embassy as their Media Partners and on the other hand INP works tirelessly to make sure of a comprehensive coverage on <span class="h_red">one belt, one road (obor) initiative</span> and <span class="h_red">china-pak economic corridor (cpec)</span> project</p>
+    <p class="h_black">In order to achieve news' milestones INP has set up an exclusive <span style="font-weight: bolder" class="h_red">pak-china desk</span> at its headquarters to focus on China in particular. Always wishing to serve the Chinese Embassy as their Media Partners and on the other hand INP works tirelessly to make sure of a comprehensive coverage on <span style="font-weight: bolder" class="h_red">one belt, one road (obor) initiative</span> and <span style="font-weight: bolder" class="h_red">china-pak economic corridor (cpec)</span> project</p>
 
     <br>
 
@@ -32,7 +32,7 @@
 
     <br>
 
-    <h4 class="h_black">INDEPENDANT NEWS PAKISTAN (INP) IS A MAJOR PRIVATE SECTOR TREND-SETTING NEWS AGENCY IN THE COUNTRY</h4>
+    <h4 class="h_black">INDEPENDENT NEWS PAKISTAN (INP) IS A MAJOR PRIVATE SECTOR TREND-SETTING NEWS AGENCY IN THE COUNTRY</h4>
 
     <br>
 
@@ -42,11 +42,11 @@
 
     <br>
 
-    <h3 class="h_red">in media and public sector inp rightly claimed itself as... number one news provider in the country</h3>
+    <h3 style="margin-top: 1vw" class="h_red">in media and public sector inp rightly claimed itself as... number one news provider in the country</h3>
 
     <br>
 
-    <img src="{{asset('images/Logo1.png')}}"  alt="" style="width: 15%;">
+    <img  src="{{asset('images/Logo1.png')}}"  alt="" style="width: 15%;margin-bottom: 1vw;">
 
     <br>
 
@@ -71,7 +71,7 @@
 
     <br>
 
-    <img src="{{asset('images/Logo-3.png')}}"  alt="" style="width: 15%;">
+    <img src="{{asset('images/Logo-3.png')}}"  alt="" style="width: 12%;margin-bottom: 1vw;">
 
     <br>
 
@@ -85,7 +85,7 @@
 
     <br>
 
-    <img src="{{asset('images/Logo-4.png')}}"  alt="" style="width: 55%;">
+    <img src="{{asset('images/Logo-4.png')}}"  alt="" style="width: 12%;margin-bottom: 1vw;">
 
 
     <h3 class="h_red">adgroup advertising and public relations</h3>

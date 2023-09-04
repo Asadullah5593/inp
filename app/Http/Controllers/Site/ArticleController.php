@@ -774,10 +774,14 @@ class ArticleController extends Controller
 					$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
 					->leftJoin('videos','videos.id','gallery_videos.video_id')
 					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
-					->where('albums.slug','videos_wpk')
+					->where('albums.slug',"LIKE",'%wealth%')
 					->take(6)
 					->get();
-
+					// $galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+					// ->leftJoin('videos','videos.id','gallery_videos.video_id')
+					// ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+					// ->where('albums.slug',"LIKE",'%wealth%')
+					// ->get();
 
 					$galleryImages = imagesGallery::whereHas('album',function($query){
 						$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
@@ -1114,17 +1118,19 @@ class ArticleController extends Controller
 						$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
 						->leftJoin('videos','videos.id','gallery_videos.video_id')
 						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
-						->where('albums.slug','videos_wpk')
+						->where('albums.slug',"LIKE",'%wealth%')
 						->get();
 						return view('site.pages.wpk_videos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
 					}
 					if(str_contains(CurrentUrl(), 'photos_wpk') && $subCategory->slug == "photos_wpk")
 					{
-						$galleryImages = SubCategory::leftJoin("albums","albums.slug","sub_categories.slug")
-						->leftJoin("gallery_images","gallery_images.album_id","albums.id")
-						->where('albums.slug','photos_wpk')
+						$galleryImages = DB::table('gallery_images')->leftJoin("albums","albums.id","gallery_images.album_id")
+						// ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+						->where('albums.slug',"LIKE",'%wealth%')
+						// ->where('category_id',$category->id)
 						->select("gallery_images.*")
 						->get();
+						// dd($galleryImages);
 						return view('site.pages.wpk_photos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
 					}
 					if(str_contains(CurrentUrl(), 'podcast') && $subCategory->slug == "podcast")

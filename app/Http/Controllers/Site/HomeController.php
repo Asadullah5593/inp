@@ -741,7 +741,12 @@ class HomeController extends Controller
 					->where('category_id', 9)
 					->orderBy('post_id','desc')->limit(1)->first();
 
-            $more_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')->where('gallery_videos.video_id','!=', $video->id)->limit(13)->orderBy('gallery_videos.id', 'asc')->get();
+            $more_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
+            ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+            ->where('gallery_videos.video_id','!=', $video->id)
+            ->limit(13)
+            ->orderBy('gallery_videos.id', 'desc')
+            ->get();
 
             return view('gallery::video_detail',compact('video','other_videos','galleryVideos','related_image','related_podcast','related_video','other_posts','more_videos'));
         }
@@ -757,6 +762,7 @@ class HomeController extends Controller
         try{
             $galleryImages = GalleryImage::where('id', $id)->first();
             $other_images = GalleryImage::limit(6)->orderBy('id', 'desc')->where('id','!=', $galleryImages->id)->get();
+
             return view('gallery::images_detail',compact('galleryImages','other_images'));
         }
         catch (\Exception $e) {

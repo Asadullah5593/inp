@@ -249,8 +249,6 @@
         </div>
         <div class="h_right">
             <a class="top_btn" style="font-size: 11px;" href="{{route('site.category', ['slug' => $slug])}}">view page</a>
-
-        <a class="top_btn" href="">view page</a>
         </div>
     </div>
     <div class="custom_all" >

@@ -44,7 +44,7 @@
 </div>
 
 
-
+{{-- {{dd($galleryImages)}} --}}
     <div class="videos_section">
         <div class="top_area">
             <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2>
