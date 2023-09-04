@@ -42,6 +42,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Redirect;
 use Session;
 use App\PostCategory;
+use Modules\Gallery\Entities\Audio;
 use Modules\Post\Entities\SubCategory;
 class HomeController extends Controller
 {
@@ -724,7 +725,25 @@ class HomeController extends Controller
             $video = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('video_id',$id)->first();
             $other_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->limit(6)->orderBy('gallery_videos.id', 'desc')->get();
             $galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->limit(10)->orderBy('gallery_videos.id', 'desc')->get();
-            return view('gallery::video_detail',compact('video','other_videos','galleryVideos'));
+
+            $related_video =  GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('album_id',$video->album_id)->where('video_id','!=',$id)->first();
+            $related_image = GalleryImage::where('album_id', $video->album_id)->limit(1)->first();
+            $related_podcast = Audio::where('album_id', $video->album_id)->limit(1)->first();
+
+            $related_article = PostCategory::leftJoin('posts','posts.id','post_category.post_id')->leftJoin('categories','post_category.category_id','categories.id')->leftJoin('images','images.id','posts.image_id')->where('categories.slug','LIKE','%wealthpk%')->limit(1)->first();
+            $other_posts = PostCategory::with(['post', 'category'])
+					->whereHas('post', function ($query) {
+						$query->where('status', 1)
+						->when(Sentinel::check() == false, function ($query) {
+							$query->where('auth_required', 0);
+					})->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+					})
+					->where('category_id', 9)
+					->orderBy('post_id','desc')->limit(1)->first();
+
+            $more_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')->where('gallery_videos.video_id','!=', $video->id)->limit(13)->orderBy('gallery_videos.id', 'asc')->get();
+
+            return view('gallery::video_detail',compact('video','other_videos','galleryVideos','related_image','related_podcast','related_video','other_posts','more_videos'));
         }
         catch (\Exception $e) {
             dd($e->getMessage());
