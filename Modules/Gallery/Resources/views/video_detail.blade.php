@@ -123,7 +123,7 @@
         </div>
 
         <div class="h_right">
-            <a href="#"> <button   class="top_btn">view page</button> </a>
+            <a href="#"> <button  style="padding-top: 5px;"  class="top_btn">view page</button> </a>
 
 
         </div>
@@ -188,27 +188,34 @@
        
         <div class="inner_grid">
             <div class="vid_highlight">
-                <img class="related_content_img" src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="">
-                <h6 class="h_red boldrc">videos</h6>
-                <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p>
+                <video style="height: 6.5vw;"  controls>
+                    <source src="{{ asset($related_video->original) }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                <h6 class="h_red boldrc">{{ $related_video->title }}</h6>
+                <p class="h_black boldrc">{{ $related_video->description }}</p>
             </div>
 
             <div class="vid_highlight">
-                <img class="related_content_img" src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="">
-                <h6 class="h_red boldrc">Photos</h6>
-                <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p>
+                <img class="related_content_img" src="{{ asset($related_image->original_image) }}" alt="">
+                <h6 class="h_red boldrc">{{ $related_image->title }}</h6>
+                <p class="h_black boldrc">{{ $related_image->description }}</p>
             </div>
 
             <div class="vid_highlight">
-                <img class="related_content_img" src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="">
-                <h6 class="h_red boldrc">articles</h6>
-                <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p>
+                @if(isset($other_posts->post->image))
+                <img style="max-width: 100%;" class="related_content_img" src="{{asset($other_posts->post->image->original_image)}}" alt="">
+            @else
+                <img style="max-width: 100%;" class="related_content_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
+            @endif
+                <h6 class="h_red boldrc">{{ $other_posts->post->title }}</h6>
+                {{-- <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p> --}}
             </div>
 
             <div data-toggle="modal" data-target="#myModal" class="vid_highlight">
-                <img class="related_content_img" src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="">
-                <h6 class="h_red boldrc">podcast</h6>
-                <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p>
+                <img class="related_content_img" src="{{ asset($related_podcast->banner) }}" alt="">
+                <h6 class="h_red boldrc">{{ $related_podcast->title }}</h6>
+                <p class="h_black boldrc">{{ $related_podcast->description }}</p>
             </div>
 
             <div class="modal fade" id="myModal">
@@ -223,14 +230,14 @@
               
                     <!-- Modal Body -->
                     <div class="modal-body">
-                        <img id="openButton" src="" alt="" class="podcast_pg_img">
+                        <img id="openButton" src="{{ asset($related_podcast->banner) }}" alt="" class="podcast_pg_img">
                         <h6 style="text-align: center" class="h_black"></h6>
-                        <h6 class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, sed.</h6>
+                        <h6 class="p_grey">{{ $related_podcast->title }}</h6>
                         <h4 style="margin-bottom: 1vw"  class="h_black">22/12/2023</h4>
                         <audio controls class="audio-player" style="width:100%">
                             <source src="" type="audio/mpeg">
                                 <source src="" type="audio/wav">
-                                    <source src="" type="audio/mp3">
+                                    <source src="{{ asset($related_podcast->original) }}" type="audio/mp3">
         
                                 Your browser does not support the audio element.
         
@@ -255,12 +262,14 @@
 
         {{-- this one to be used in foreach... --}}
 
-
+        {{-- {{ dd($more_videos) }} --}}
+        @foreach ($more_videos as $item)
         <div class="image_vids_two">
             <a href="#" data-fancybox="gallery-images" data-caption="{{ $item->title }}"> 
-                <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
+                <img src="{{ asset($item->medium_image) }}" alt="{{ $item->title }}">
             </a>            
         </div>
+        @endforeach
 
         {{-- this one to be used in foreach... --}}
 
@@ -274,7 +283,7 @@
 
 
 
-        <div class="image_vids_two">
+        {{-- <div class="image_vids_two">
             <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
         </div>
 
@@ -320,7 +329,7 @@
 
         <div class="image_vids_two">
             <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
+        </div> --}}
         
     </div>
 
