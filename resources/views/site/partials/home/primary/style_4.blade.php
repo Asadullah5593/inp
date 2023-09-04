@@ -86,7 +86,7 @@ body {
        
         <div class="h_left">
 
-            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >{{ucwords($category->category_name)}} <span  style="font-weight:bolder;" class="h_red">/articles</span></h2>
+            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >{{ucwords($category->category_name)}} / <span  style="font-weight:bolder;" class="h_red">articles</span></h2>
         </div>
 
         <div class="h_right">

@@ -63,12 +63,12 @@
 
         <div class="post">
             <div class="post_upper">
-                <img class="post_img" src="testimg.jpg" alt="">
+                <img class="post_img" src="{{asset($galleryImages->original_image)}}" alt="">
 
             </div>
             <div class="post_lower">
                 <div class="post_left">
-                    <p style="font-weight: bolder" class="h_black">As I walk through the valley of the shadow of death I take a look at my life and realize there's nothin' left</p>
+                    <p style="font-weight: bolder" class="h_black">{{$galleryImages->title}}</p>
                 </div>
 
                 <div class="post_right">
@@ -85,12 +85,12 @@
 
         <div class="post">
             <div class="post_upper">
-                <img class="post_img" src="testimg.jpg" alt="">
+                <img class="post_img" src="{{asset($galleryImages->original_image)}}" alt="">
 
             </div>
             <div class="post_lower">
                 <div class="post_left">
-                    <p style="font-weight: bolder" class="h_black">skyscaper, organic, hexagon, hive</p>
+                    <p style="font-weight: bolder" class="h_black">{{$galleryImages->title}}</p>
                 </div>
 
             </div>
@@ -109,10 +109,10 @@
     <div class="general">
         
             <div class="custom_all">
-                @foreach ($galleryImages as $item)
+                @foreach ($other_images as $item)
                 <div class="custom_content">
-                    <a href="#">
-                        <img src="{{ asset('images/20221110170155_galleryImage_big10.jpg') }}" class="video_section_img">
+                    <a href="{{ route('image.detail', $item->id) }}">
+                        <img src="{{ asset($item->original_image) }}" class="video_section_img">
                     </a>
                    
                 </div>   

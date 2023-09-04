@@ -192,15 +192,25 @@
                     <source src="{{ asset($related_video->original) }}" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
-                <h6 class="h_red boldrc">{{ $related_video->title }}</h6>
-                <p class="h_black boldrc">{{ $related_video->description }}</p>
+                <h6 class="h_red boldrc">VIDEOS</h6>
+                <p class="h_black boldrc">{{ $related_video->title }}</p>
             </div>
+
+
+
+
 
             <div class="vid_highlight">
                 <img class="related_content_img" src="{{ asset($related_image->original_image) }}" alt="">
-                <h6 class="h_red boldrc">{{ $related_image->title }}</h6>
-                <p class="h_black boldrc">{{ $related_image->description }}</p>
+                <h6 class="h_red boldrc">PHOTOS</h6>
+                <p class="h_black boldrc">{{ $related_image->title }}</p>
             </div>
+
+
+
+
+
+
 
             <div class="vid_highlight">
                 @if(isset($other_posts->post->image))
@@ -208,14 +218,15 @@
             @else
                 <img style="max-width: 100%;" class="related_content_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
             @endif
-                <h6 class="h_red boldrc">{{ $other_posts->post->title }}</h6>
-                {{-- <p class="h_black boldrc">Lorem ipsum dolor sit amet.</p> --}}
+                <h6 class="h_red boldrc">ARTICLE</h6>
+                <p class="h_black boldrc">{{ $other_posts->post->title }}</p>
             </div>
 
+            @if ($related_podcast)
             <div data-toggle="modal" data-target="#myModal" class="vid_highlight">
                 <img class="related_content_img" src="{{ asset($related_podcast->banner) }}" alt="">
-                <h6 class="h_red boldrc">{{ $related_podcast->title }}</h6>
-                <p class="h_black boldrc">{{ $related_podcast->description }}</p>
+                <h6 class="h_red boldrc">PODCAST</h6>
+                <p class="h_black boldrc">{{ $related_podcast->title }}</p>
             </div>
 
             <div class="modal fade" id="myModal">
@@ -249,7 +260,8 @@
               
                   </div>
                 </div>
-              </div>
+            </div>
+            @endif
            
 
 
@@ -264,8 +276,13 @@
 
         {{-- {{ dd($more_videos) }} --}}
         @foreach ($more_videos as $item)
+
+
+
+
         <div class="image_vids_two">
-            <a href="#" data-fancybox="gallery-images" data-caption="{{ $item->title }}"> 
+            
+            <a href="{{ route('video.detail',$item->video_id) }}" data-caption="{{ $item->title }}"> 
                 <img src="{{ asset($item->medium_image) }}" alt="{{ $item->title }}">
             </a>            
         </div>
@@ -283,53 +300,6 @@
 
 
 
-        {{-- <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div>
-
-        <div class="image_vids_two">
-            <img src="{{ asset('images/20230808174705_original_image13.webp') }}" alt="Example Image">
-        </div> --}}
         
     </div>
 
