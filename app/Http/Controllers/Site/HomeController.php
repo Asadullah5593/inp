@@ -774,6 +774,17 @@ class HomeController extends Controller
     }
 
     
+	public function getImagesCategories($category_id)
+	{
+		// dd($category_id);
+        $galleryImage = GalleryImage::leftJoin('albums', 'albums.id' ,'gallery_images.album_id')
+        ->where('gallery_images.id', $category_id)->first();
+        // dd($galleryImage->album_id);
+
+        $galleryImages = GalleryImage::orderBy('id', 'desc')->where('id','!=', $category_id)->where('album_id',$galleryImage->album_id)->get();
+        // dd($galleryImage,$galleryImages);
+        return view('site.pages.photos_category',compact('galleryImages','galleryImage'));
+	}
     
     public function feed($category = null)
     {

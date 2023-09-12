@@ -1976,4 +1976,12 @@ class ArticleController extends Controller
         return back()->with('success', 'Thanks for contacting us, We will get back to you soon!');
 
     }
+
+	public function categoryPhotos($category_id)
+	{
+		dd($category_id);
+		
+		view();
+
+	}
 }

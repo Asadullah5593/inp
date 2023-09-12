@@ -130,6 +130,7 @@ Route::group(
 		
 		Route::get('video-detail/{id}', 'HomeController@getVideoDetail')->name('video.detail');
 		Route::get('image-detail/{id}', 'HomeController@getImageDetail')->name('image.detail');
+		Route::get('images-categories/{id}', 'HomeController@getImagesCategories')->name('image.categories');
 
 		Route::post('subscribe-rss', 'RssSubscriptionController@subscribeRss')->name('subscribe-rss');
 

@@ -66,6 +66,7 @@ body {
 @include('site.partials.breaking_news')
 
 <div class="general" >
+    {{-- <h1>HEHEHEH</h1> --}}
     <div class="top_area">
         <h1 style="font-weight:bolder;font-size:x-large;" class="h_red" >{{ucwords($category->category_name)}}</h1>
     </div>
@@ -90,7 +91,7 @@ body {
         </div>
 
         <div class="h_right">
-            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button   class="top_btn">view page</button> </a>
+            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="top_btn">view page</button> </a>
 
 
         </div>
@@ -120,7 +121,7 @@ body {
                             <h1 style="font-size: large;font-weight: 600;" class="h_black">{{$rows->post->title}}</h1>
                         </div>
                         <div class="article_lower_right">
-                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>
+                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="btn vm_btn"><span>{{ __('view_more') }}</span></a>
                         </div>
                     </div>
 
