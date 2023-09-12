@@ -4,12 +4,12 @@
     <style>
 
 @font-face {
-  font-family: 'avenir-custom-font'; 
+  font-family: 'avenir'; 
   src: url('../fonts/AVENIRLTSTD-BLACK.otf') format('opentype');
 }
 
 body {
-  font-family: 'avenir-custom-font', 'AVENIRLTSTD-BLACK';
+  font-family: 'avenir', 'AVENIRLTSTD-BLACK';
 }
 
         .articles_grid{
@@ -117,7 +117,7 @@ body {
 
                     <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
-                            <h1 style="font-size: large" class="h_black">{{$rows->post->title}}</h1>
+                            <h1 style="font-size: large;font-weight: 600;" class="h_black">{{$rows->post->title}}</h1>
                         </div>
                         <div class="article_lower_right">
                             <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>
@@ -161,7 +161,7 @@ body {
         <div class="grid_all all_mobile">
                 @foreach($galleryVideos as $item)
                 
-                <div class="mobile_element">
+                {{-- <div class="mobile_element">
                     @if(!empty($item->video))
                     <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
                     @else
@@ -174,11 +174,18 @@ body {
                     <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
                 </a>
-                <h2 class="h_black">{{ $item->title }}</h2>
+                <h2 class="h_black" style="font-weight: 600;">{{ $item->title }}</h2>
                 <p style="padding-top: 10px;">{{ $item->description }}</p>
-                </div>
+                </div> --}}
 
-                    
+                <a href="{{ route('video.detail',$item->video_id) }}">
+                    {{-- {{ dd($item) }} --}}
+                    <div class="custom_content">
+                      <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                      <h4 class="h_black">{{ $item->title }}</h4>
+                      <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>
+                  </div>   
+                </a>                        
                 
                 @endforeach                
         </div>
@@ -206,7 +213,7 @@ body {
                 <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
                 </a>
-                <h2 class="h_black">{{ $item->title }}</h2>
+                <h2 class="h_black" style="font-weight: 600;">{{ $item->title }}</h2>
             </div>   
             @endforeach
         </div>
@@ -255,7 +262,7 @@ body {
                             <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_img">
                             <div class="podcast_element_inner">
                                 <h6 
-                                style="font-weight: bolder; font-size:x-small;" class="h_black">{{ $item->title }}
+                                style="font-weight: 600; font-size:x-small; " class="h_black">{{ $item->title }}
                                 </h6>
                                 <p style="font-size: xx-small; margin-top: 0%;" class="p_grey">
                                     Lorem ipsum dolor sit, amet consectetur adipisicing elit. Facere, maxime veniam. Reprehenderit labore illum recusandae!

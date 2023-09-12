@@ -5,12 +5,12 @@
 <style>
 
 @font-face {
-  font-family: 'avenir-custom-font'; 
+  font-family: 'avenir'; 
   src: url('../fonts/AVENIRLTSTD-BLACK.otf') format('opentype');
 }
 
 body {
-  font-family: 'avenir-custom-font', 'AVENIRLTSTD-BLACK';
+  font-family: 'avenir', 'AVENIRLTSTD-BLACK' !important;
 }
     .custom_article{
      display: grid;
@@ -75,7 +75,7 @@ body {
 
                     <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
-                            <h1 style="font-size: large" class="h_black">{{$rows->post->title}}</h1>
+                            <h1 style="font-size: large ;font-weight: 600;" class="h_black">{{$rows->post->title}}</h1>
                         </div>
                         <div class="article_lower_right">
                             <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>

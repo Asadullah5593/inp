@@ -248,12 +248,12 @@
 
         </div>
         <div class="h_right">
-            <a class="top_btn" style="font-size: 11px;" href="{{route('site.category', ['slug' => $slug])}}">view page</a>
+            <a class="top_btn" style="padding-top: 5px;font-size: 11px;padding-bottom: 3px;padding-left: 4px;padding-right: 4px;" href="{{route('site.category', ['slug' => $slug])}}">view page</a>
         </div>
     </div>
     <div class="custom_all" >
         @foreach ($galleryVideos  as $item)
-        <div class="mobile_element">
+        {{-- <div class="mobile_element">
             @if(!empty($item->video))
             <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
             @else
@@ -268,7 +268,15 @@
         </a>
         <h4 class="h_black">{{ $item->title }}</h4>
         <p style="padding-top: 10px;">{{ $item->description }}</p>
-        </div>
+        </div> --}}
+        <a href="{{ route('video.detail',$item->video_id) }}">
+            {{-- {{ dd($item) }} --}}
+            <div class="custom_content">
+              <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
+              <h4 class="h_black">{{ $item->title }}</h4>
+              <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>
+          </div>   
+        </a>    
         {{-- <div style="width:30% ;padding:1vw;" class="video_element">
             <a href="{{ route('video.detail',['id'=>Crypt::encrypt($video->id)]) }}" class="img_block">
                 @if(isset($video->videoThumbnail->original_image))
@@ -298,7 +306,7 @@
 
         </div>
         <div class="h_right">
-            <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
+            <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="padding-top: 5px;font-size: 11px;padding-bottom: 3px;padding-left: 4px;padding-right: 4px;">view page</a>
 
         </div>
     </div>
@@ -326,7 +334,7 @@
 
         </div>
         <div class="h_right">
-            <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="font-size: 11px;">view page</a>
+            <a class="top_btn" href="{{route('site.category', ['slug' => $slug])}}" style="padding-top: 5px;font-size: 11px;padding-bottom: 3px;padding-left: 4px;padding-right: 4px;">view page</a>
 
         </div>
     </div>
