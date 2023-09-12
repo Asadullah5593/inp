@@ -6,12 +6,12 @@
 <style>
 
 @font-face {
-  font-family: 'avenir-custom-font'; 
+  font-family: 'avenir'; 
   src: url('../fonts/AVENIRLTSTD-BLACK.otf') format('opentype');
 }
 
 body {
-  font-family: 'avenir-custom-font', 'AVENIRLTSTD-BLACK' !important;
+  font-family: 'avenir', 'AVENIRLTSTD-BLACK' !important;
 }
     .custom_all{
      display: grid;
@@ -111,9 +111,9 @@ body {
                             <!-- Modal Body -->
                             <div class="modal-body">
                                 <img id="openButton" src="{{ asset($item->banner) }}" alt="" class="podcast_pg_img">
-                                <h6 style="text-align: center" class="h_black">{{ $item->title }}</h6>
-                                <h6 class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, sed.</h6>
-                                <h4 style="margin-bottom: 1vw"  class="h_black">22/12/2023</h4>
+                                <h6 style="text-align: center; font-weight:600" class="h_black">{{ $item->title }}</h6>
+                                <h6 class="p_grey">{{ $item->description }}</h6>
+                                <h4 style="margin-bottom: 1vw"  class="h_black">{{date('M d, y', strtotime($item->created_at))}}</h4>
                                 <audio controls class="audio-player" style="width:100%">
                                     <source src="{{ asset($item->original) }}" type="audio/mpeg">
                                         <source src="{{ asset($item->original) }}" type="audio/wav">
@@ -163,7 +163,7 @@ body {
   
               <div style="justify-content: space-evenly;" class="flex">
                   <div class="article_lower_left">
-                      <h1 style="font-size: large" class="h_black">{{$rows->post->title}}</h1>
+                      <h1 style="font-size: large; font-weight:600" class="h_black">{{$rows->post->title}}</h1>
                   </div>
                   <div class="article_lower_right">
                       <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>

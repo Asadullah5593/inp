@@ -260,7 +260,8 @@ class HomeController extends Controller
         $galleryVideos =GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
         ->leftJoin('videos','videos.id','gallery_videos.video_id')
         ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
-        ->where('albums.slug','videos_wpk')
+        // ->where('albums.slug','videos_wpk')
+        ->orderBy('gallery_videos.id','desc')
         ->take(6)
         ->get();
 
@@ -728,6 +729,7 @@ class HomeController extends Controller
 
             $related_video =  GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('album_id',$video->album_id)->where('video_id','!=',$id)->first();
             $related_image = GalleryImage::where('album_id', $video->album_id)->limit(1)->first();
+            
             $related_podcast = Audio::where('album_id', $video->album_id)->limit(1)->first();
 
             $related_article = PostCategory::leftJoin('posts','posts.id','post_category.post_id')->leftJoin('categories','post_category.category_id','categories.id')->leftJoin('images','images.id','posts.image_id')->where('categories.slug','LIKE','%wealthpk%')->limit(1)->first();

@@ -5,12 +5,12 @@
 <style>
 
 @font-face {
-  font-family: 'avenir-custom-font'; 
+  font-family: 'avenir'; 
   src: url('../fonts/AVENIRLTSTD-BLACK.otf') format('opentype');
 }
 
 body {
-  font-family: 'avenir-custom-font', 'AVENIRLTSTD-BLACK' ;
+  font-family: 'avenir', 'AVENIRLTSTD-BLACK' ;
 }
     .custom_all{
         display: grid;

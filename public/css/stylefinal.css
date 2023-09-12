@@ -1,10 +1,10 @@
 @font-face {
-  font-family: 'avenir-custom-font'; 
+  font-family: 'avenir'; 
   src: url('../fonts/AVENIRLTSTD-BLACK.otf') format('opentype');
 }
 
 body {
-  font-family: 'avenir-custom-font', 'AVENIRLTSTD-BLACK';
+  font-family: 'avenir', 'AVENIRLTSTD-BLACK' !important;
 }
 
 
@@ -90,7 +90,8 @@ body {
 .top_btn{
     background-color: red;
     color: white;
-    padding-top: 2px;
+    padding-top: 5px;
+    padding-bottom : 3px;
     text-align: center;
     border: 1px solid red;
     float: right;
