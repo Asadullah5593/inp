@@ -52,7 +52,7 @@
         </div>
         <div class="custom_all">
             @foreach ($galleryImages as $item)
-            <a href="{{ route('image.detail', $item->id) }}">
+            <a href="{{ route('image.categories', $item->id) }}">
                 <div class="custom_content">
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
                     <h2 style="font-size: larger" class="h_black">{{ $item->title }}</h2>
