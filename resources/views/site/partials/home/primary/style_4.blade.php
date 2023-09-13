@@ -84,12 +84,9 @@ body {
     <div class="top_area">
        
         {{-- <button class="top_btn" id="articlePageBtn">view page</button> --}}
-       
-        <div class="h_left">
-
-            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >{{ucwords($category->category_name)}} / <span  style="font-weight:bolder;" class="h_red">articles</span></h2>
+        <div class="h_left" style="padding-bottom: 15px;">
+            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >{{ucwords($category->category_name)}} / <span  style="font-weight:bolder;" class="h_red">articles</span></h2>
         </div>
-
         <div class="h_right">
             <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="top_btn">view page</button> </a>
 
@@ -122,6 +119,8 @@ body {
                         </div>
                         <div class="article_lower_right">
                             <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="btn vm_btn"><span>{{ __('view_more') }}</span></a>
+                            <p>{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+
                         </div>
                     </div>
 
@@ -130,9 +129,9 @@ body {
                         <div class="article_lower_left">
                             <h6 class="p_grey">{{$rows->post->title}}</h6>
                         </div>
-                        <div class="article_lower_right">
+                        {{-- <div class="article_lower_right">
                             <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>
@@ -150,8 +149,8 @@ body {
     <!-- section two vids start over here... -->
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
-            <div class="h_left">
-                <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
+            <div class="h_left" style="padding-bottom: 15px;">
+                <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
 
             </div>
             <div class="h_right">
@@ -199,8 +198,8 @@ body {
     <!-- section two photos start over here... -->
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
-            <div class="h_left">
-                <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
+            <div class="h_left" style="padding-bottom: 15px;">
+                <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
 
             </div>
             <div class="h_right">
@@ -231,8 +230,8 @@ body {
     <div  class="general" >
         <div class="podcast_section">
             <div style="margin-top:2vw;" class="top_area">
-                <div class="h_left">
-                    <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
+                <div class="h_left" style="padding-bottom: 15px;">
+                    <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
 
                 </div>
                 <div class="h_right">

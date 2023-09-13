@@ -47,7 +47,7 @@
 {{-- {{dd($galleryImages)}} --}}
     <div class="videos_section">
         <div class="top_area">
-            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2>
+            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2>
             {{-- <button class="top_btn">view page</button> --}}
         </div>
         <div class="custom_all">
