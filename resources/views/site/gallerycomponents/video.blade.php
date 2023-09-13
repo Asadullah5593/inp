@@ -59,7 +59,7 @@
 <div style="margin-top: 1vw;" class="general">
     <div class="top_area">
         <h1  class="top_area">
-            <h1 style="font-weight:bolder;font-size: x-large;" class="h_red">videos</h1>
+            <h1 style="font-weight:bolder;font-size: 20px;" class="h_red">videos</h1>
     </div>
 </div>
         <div class="general">

@@ -78,7 +78,7 @@ body {
 
 <div class="general">
     <div style="margin-bottom: 2vw; margin-top:2vw;" class="top_area">
-        <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
+        <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
         {{-- <button class="top_btn">view page</button> --}}
     </div>
 </div>
@@ -91,7 +91,7 @@ body {
     
                     <div class="podacts_pg_element">
                         <img data-toggle="modal" data-target="#myModal_{{ $item->id }}" src="{{ asset($item->banner) }}" alt="" class="openButton podcast_pg_img" style="height: 20vh">
-                        <h6 class="h_black">{{ $item->title }}</h6>
+                        <h6 class="h_black" style="font-weight:bolder;">{{ $item->title }}</h6>
                         <h6 style="margin-bottom: 2vw" class="p_grey">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, sed.</h6>
                        
                           
@@ -111,7 +111,7 @@ body {
                             <!-- Modal Body -->
                             <div class="modal-body">
                                 <img id="openButton" src="{{ asset($item->banner) }}" alt="" class="podcast_pg_img">
-                                <h6 style="text-align: center; font-weight:600" class="h_black">{{ $item->title }}</h6>
+                                <h6 style="text-align: center; font-weight:600" class="h_black" >{{ $item->title }}</h6>
                                 <h6 class="p_grey">{{ $item->description }}</h6>
                                 <h4 style="margin-bottom: 1vw"  class="h_black">{{date('M d, y', strtotime($item->created_at))}}</h4>
                                 <audio controls class="audio-player" style="width:100%">

@@ -1,5 +1,18 @@
 <style>
+    .top_btn{
     
+    background-color: red;
+    padding-top: 5px;
+    padding-bottom : 3px;
+    color: white;
+    text-align: center;
+    font-weight: bolder !important;
+    border: 1px solid red;
+    float: right;
+    text-transform: uppercase !important;
+    /* padding: 0.5vw; */
+    font-size: small !important;
+    }
    .custom_all{
         display: grid;
         grid-template-columns: 1fr 1fr 1fr; 
