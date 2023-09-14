@@ -32,6 +32,7 @@
     <div class="top_area">
         <h1 style="font-weight:bolder;font-size:x-large;" class="h_red">{{ucwords($category->category_name)}}</h1>
     </div>
+    {{-- {{ dd($category) }} --}}
     @if(isset($category->video) || isset($category->original_image))
         @if(isset($category->video) && $category->is_video==1)
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
@@ -47,7 +48,9 @@
 {{-- {{dd($galleryImages)}} --}}
     <div class="videos_section">
         <div class="top_area">
-            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2>
+            {{-- <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2> --}}
+            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos </span></h2>
+
             {{-- <button class="top_btn">view page</button> --}}
         </div>
         <div class="custom_all">

@@ -79,6 +79,8 @@ body {
                         </div>
                         <div class="article_lower_right">
                             <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>
+                            <p style="margin-top:10px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+
                         </div>
                     </div>
 
@@ -87,9 +89,9 @@ body {
                         <div class="article_lower_left">
                             <h6 class="p_grey">{{$rows->post->title}}</h6>
                         </div>
-                        <div class="article_lower_right">
+                        {{-- <div class="article_lower_right">
                             <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>

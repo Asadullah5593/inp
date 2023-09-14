@@ -26,6 +26,7 @@
 
 
 <div style="margin-top: 2vw" class="general" >
+    {{-- {{ dd($category) }} --}}
     {{-- <div class="top_area">
         <h1 style="font-weight:800%;font-size:xx-large;" class="h_red">{{ucwords($category->category_name)}}</h1>
     </div> --}}

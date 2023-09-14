@@ -119,7 +119,7 @@ body {
                         </div>
                         <div class="article_lower_right">
                             <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="btn vm_btn"><span>{{ __('view_more') }}</span></a>
-                            <p>{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                            <p style="margin-top:10px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
 
                         </div>
                     </div>

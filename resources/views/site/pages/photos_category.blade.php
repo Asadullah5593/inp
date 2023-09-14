@@ -30,12 +30,13 @@
 @section('content')
 <div class="general" >
     <div class="top_area">
-        <h1 style="font-weight:bolder;font-size:x-large;" class="h_red">{{ucwords($galleryImage->name)}}</h1>
+        <h1 style="font-weight:bolder;font-size: 20px;" class="h_red">{{ucwords($galleryImage->name)}}</h1>
     </div>
-    @if(isset($category->video) || isset($category->original_image))
-        @if(isset($category->video) && $category->is_video==1)
+    @if(isset($galleryImage->video) || isset($galleryImage->original_image))
+    {{-- <h1>heheheh</h1> --}}
+        @if(isset($galleryImage->video) && $galleryImage->is_video==1)
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
-            <source src="{{asset($category->video->original)}}"/>
+            <source src="{{asset($galleryImage->video->original)}}"/>
         </video>
         @else
         <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt=""> 
@@ -44,10 +45,10 @@
 </div>
 
 
-{{-- {{dd($galleryImages)}} --}}
-    <div class="videos_section">
-        <div class="top_area">
-            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps">{{ucwords($galleryImage->name)}}/ <span style="font-weight:bolder" class="h_red">photos</span></h2>
+<div class="videos_section">
+    <div class="top_area">
+            {{-- {{dd($galleryImage)}} --}}
+            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">{{ucwords($galleryImage->name)}}/ <span style="font-weight:bolder" class="h_red">photos</span><span class="h_red">{{ucwords($galleryImage->name)}}</span></h2>
             {{-- <button class="top_btn">view page</button> --}}
         </div>
         <div class="custom_all">
@@ -55,7 +56,7 @@
             <a href="{{ route('image.detail', $item->id) }}">
                 <div class="custom_content">
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
-                    <h2 style="font-size: larger" class="h_black">{{ $item->title }}</h2>
+                    <h2 style="font-size: 20px;" class="h_black">{{ $item->title }}</h2>
                 </div>   
             </a>
             @endforeach
