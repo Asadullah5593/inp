@@ -58,6 +58,21 @@ body {
     .vm_btn{
         display: none;
     }
+    .view_secondary_cta{
+        font-size: 13px;
+        padding: 0px 8px;
+        line-height: 20px; 
+        font-weight: 400; 
+        color: #000; 
+        background-color:#d1d2d4; 
+        text-transform: uppercase; 
+        letter-spacing: .5px; 
+        border:1px solid #a9a9a9; 
+        display: inline-block; 
+        padding-top:0px; 
+        box-sizing: border-box; 
+        transition: .3s ease-in-out;}
+
     }
         
     </style>
@@ -85,7 +100,7 @@ body {
        
         {{-- <button class="top_btn" id="articlePageBtn">view page</button> --}}
         <div class="h_left" style="padding-bottom: 15px;">
-            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >{{ucwords($category->category_name)}} / <span  style="font-weight:bolder;" class="h_red">articles</span></h2>
+            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >{{ucwords($category->category_name)}}/ <span  style="font-weight:bolder;" class="h_red">articles</span></h2>
         </div>
         <div class="h_right">
             <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="top_btn">view page</button> </a>
@@ -115,24 +130,26 @@ body {
 
                     <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
-                            <h1 style="font-size: large;font-weight: 600;" class="h_black">{{$rows->post->title}}</h1>
+                            <h1 style="font-size: large;font-weight: 600;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;max-width: 90%;" class="h_black">{{$rows->post->title}}</h1>
+                            <h6 class="p_grey">{{$rows->post->title}}</h6>
+
                         </div>
                         <div class="article_lower_right">
-                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="btn vm_btn"><span>{{ __('view_more') }}</span></a>
-                            <p style="margin-top:10px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                            <p style="padding-bottom: 2px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta"><span>{{ __('view_more') }}</span></a>
 
                         </div>
                     </div>
 
 
-                    <div style="justify-content: space-between;" class="flex">
+                    {{-- <div style="justify-content: space-between;" class="flex">
                         <div class="article_lower_left">
                             <h6 class="p_grey">{{$rows->post->title}}</h6>
-                        </div>
+                        </div> --}}
                         {{-- <div class="article_lower_right">
                             <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
                         </div> --}}
-                    </div>
+                    {{-- </div> --}}
                 </div>
             </div>
 
@@ -183,7 +200,7 @@ body {
                     <div class="custom_content">
                       <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
                       <h4 class="h_black">{{ $item->title }}</h4>
-                      <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>
+                      <p class="h_black">{{ $item->description }}</p>
                   </div>   
                 </a>                        
                 
@@ -209,7 +226,7 @@ body {
         </div>
         <div class="grid_all all_mobile">
             @foreach ($galleryImages as $item)
-            <div class="mobile_element">
+            <div class="custom_content">
                 <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
                 </a>
@@ -348,4 +365,3 @@ body {
   });
 </script>
 @endpush
-

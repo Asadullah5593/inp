@@ -19,6 +19,21 @@ body {
      column-gap: 1vw;
      
     }
+    .view_secondary_cta{
+        font-size: 13px;
+        padding: 0px 8px;
+        line-height: 20px; 
+        font-weight: 400; 
+        color: #000; 
+        background-color:#d1d2d4; 
+        text-transform: uppercase; 
+        letter-spacing: .5px; 
+        border:1px solid #a9a9a9; 
+        display: inline-block; 
+        padding-top:0px; 
+        box-sizing: border-box; 
+        transition: .3s ease-in-out;
+    }
  
     
  
@@ -55,7 +70,7 @@ body {
 </div>
 <div class="general" >
     <div class="top_area">
-        <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >{{ucwords($category->category_name)}} <span  style="font-weight:bolder;" class="h_red">/articles</span></h2>
+        <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >{{ucwords($category->category_name)}}/ <span  style="font-weight:bolder;" class="h_red">articles</span></h2>
         {{-- <button class="top_btn">view page</button> --}}
     </div>
     @if(@count($otherPosts) > 0)
@@ -75,24 +90,26 @@ body {
 
                     <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
-                            <h1 style="font-size: large ;font-weight: 600;" class="h_black">{{$rows->post->title}}</h1>
+                            <h1 style="font-size: large ;font-weight: 600;overflow: hidden;text-overflow: ellipsis;" class="h_black">{{$rows->post->title}}</h1>
+                            <h6 class="p_grey">{{$rows->post->title}}</h6>
+
                         </div>
                         <div class="article_lower_right">
-                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="vm_btn"><span>{{ __('view_more') }}</span></a>
-                            <p style="margin-top:10px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                            <p style="padding-bottom: 2px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta"><span>{{ __('view_more') }}</span></a>
 
                         </div>
                     </div>
 
 
-                    <div style="justify-content: space-between;" class="flex">
+                    {{-- <div style="justify-content: space-between;" class="flex">
                         <div class="article_lower_left">
                             <h6 class="p_grey">{{$rows->post->title}}</h6>
-                        </div>
+                        </div> --}}
                         {{-- <div class="article_lower_right">
                             <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
                         </div> --}}
-                    </div>
+                    {{-- </div> --}}
                 </div>
             </div>
 
@@ -110,7 +127,6 @@ body {
 
 
 @endsection
-
 
 
 
