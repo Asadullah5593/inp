@@ -81,7 +81,7 @@ body {
   display: flex;
   overflow: hidden;
   margin-bottom: 0.5vw !important;
-  margin-top: 0.5vw;
+  margin-top: 1.5vw;
   font-size: x-large;
 }
 
@@ -377,7 +377,7 @@ div.video_element{
   
   /* position: absolute; */
   /* width: 7vw;  */
-  margin-top: -2.5vw;
+  /* margin-top: -2.5vw; */
   margin-left: -5.7vw;
   font-size: small;
   font-weight: bold;

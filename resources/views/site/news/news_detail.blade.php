@@ -37,8 +37,18 @@
         <div class="view_news_inner">
             <div class="news_description">
                 <p class="text">
+                    {{-- {{ dd($post) }} --}}
                 {!!$post->content!!}
                 </p>
+                @if($post->audio)
+                <audio controls class="audio-player" [] style="width:100%">
+                            <source src="{{ asset($post->audio) }}" type="audio/mp3">
+
+                        Your browser does not support the audio element.
+
+                </audio>
+                @endif
+
                 @include('site.partials.components.share_links')
             </div>
             <div class="related_container">

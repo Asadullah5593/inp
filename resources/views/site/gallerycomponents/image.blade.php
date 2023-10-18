@@ -26,6 +26,7 @@
 
 
 <div style="margin-top: 2vw" class="general" >
+    {{-- {{ dd($category) }} --}}
     {{-- <div class="top_area">
         <h1 style="font-weight:800%;font-size:xx-large;" class="h_red">{{ucwords($category->category_name)}}</h1>
     </div> --}}
@@ -34,8 +35,8 @@
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
             <source src="{{asset($category->video->original)}}"/>
         </video>
-        @else
-        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt=""> 
+        {{-- @else
+        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt="">  --}}
         @endif
     @endif
 </div>

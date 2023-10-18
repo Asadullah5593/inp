@@ -114,6 +114,14 @@
                                     </div>
                                 </div>
                                 <!-- tinemcey end -->
+
+
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <label for="post_audio" class="col-form-label"><b>Audio</b>*</label>
+                                        <input id="post_audio" name="audio" type="file" class="form-control" accept="audio/*" required>
+                                    </div>
+                                </div>
                             </div>
                             {{--
                             <div class="add-new-page  bg-white p-20 m-b-20 add-new-content">

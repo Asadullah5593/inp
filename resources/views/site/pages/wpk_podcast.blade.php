@@ -73,7 +73,7 @@ body {
         <h2 style="font-weight:bolder;font-size:x-large;" class="h_red">INP-WEALTHPK</h2>
     </div>
     {{-- <img class="top_img" src="testimg.jpg" alt=""> --}}
-    <img class="top_img" src="{{ asset('images/20221110170155_galleryImage_big10.jpg') }}" alt=""> 
+    {{-- <img class="top_img" src="{{ asset('images/20221110170155_galleryImage_big10.jpg') }}" alt="">  --}}
 </div>
 
 <div class="general">

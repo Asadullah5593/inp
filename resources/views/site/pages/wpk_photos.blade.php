@@ -37,8 +37,8 @@
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
             <source src="{{asset($category->video->original)}}"/>
         </video>
-        @else
-        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt=""> 
+        {{-- @else
+        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt="">  --}}
         @endif
     @endif
 </div>
@@ -47,7 +47,9 @@
 {{-- {{dd($galleryImages)}} --}}
     <div class="videos_section">
         <div class="top_area">
-            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2>
+            {{-- <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2> --}}
+            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos </span></h2>
+
             {{-- <button class="top_btn">view page</button> --}}
         </div>
         <div class="custom_all">
