@@ -51,7 +51,7 @@
         @else
         <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt=""> 
         @endif --}}
-        <img src="{{asset($category->original_image)}}" alt="" class="top_img">
+        {{-- <img src="{{asset($category->original_image)}}" alt="" class="top_img"> --}}
     @endif
 </div>
 

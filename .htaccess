@@ -30,7 +30,7 @@ RewriteRule ^ server.php
 # To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
 # For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
 <IfModule php7_module>
-   php_flag display_errors Off
+   php_flag display_errors 1
    php_value max_execution_time 900
    php_value max_input_time 900
    php_value max_input_vars 5000
@@ -42,7 +42,7 @@ RewriteRule ^ server.php
    php_flag zlib.output_compression Off
 </IfModule>
 <IfModule lsapi_module>
-   php_flag display_errors Off
+   php_flag display_errors 1
    php_value max_execution_time 900
    php_value max_input_time 900
    php_value max_input_vars 5000

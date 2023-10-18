@@ -148,8 +148,9 @@ class PostController extends Controller
             'language'          => 'required',
             'category_id'       => 'required',
             'duration'          => 'nullable',
+            'audio'             => 'required',
             // 'slug'           => 'nullable|min:2|unique:posts|regex:/^\S*$/u',
-        ])->validate();
+        ])->validate();    
 
         if(isset($request->featured))
         {
@@ -160,6 +161,15 @@ class PostController extends Controller
 
         $post               =   new Post();
         $post->title        =   $request->title;
+
+        $audioFile = $request->file('audio');
+        if ($audioFile) {
+        $directory = 'audios/';
+        $audioNameOriginal = date('YmdHis') . "_original_audio" . rand(1, 50);
+        $audioFile->move($directory, $audioNameOriginal . '.' . $audioFile->getClientOriginalExtension());
+        $post->audio = 'audios/' . $audioNameOriginal . '.' . $audioFile->getClientOriginalExtension();
+        }
+
 
         if ($request->slug != null) :
             $post->slug = $request->slug;
@@ -237,7 +247,7 @@ class PostController extends Controller
         $post->image_id                 = $request->image_id;
         $post->banner_image_id          = $request->banner_image_id;
         $post->resp_banner_image_id     = $request->resp_banner_image_id;
-
+        
         if($type == 'video'):
             if($request->video_url_type != null){
                 Validator::make($request->all(), [
@@ -275,6 +285,7 @@ class PostController extends Controller
         endif;
 
         $post->contents = $request->new_content;
+
         $post->save();
 
         // return $request;
@@ -553,6 +564,7 @@ class PostController extends Controller
             'content'           => 'required',
             'language'          => 'required',
             'category_id'       => 'required',
+            'audio'             => 'required',
             'slug'              => "nullable|min:2|unique:posts,slug,{$id}",
             'duration'          => 'nullable',
 
@@ -568,6 +580,15 @@ class PostController extends Controller
 
         $post           = Post::find($id);
         $post->title    = $request->title;
+
+
+        $audioFile = $request->file('audio');
+        if ($audioFile) {
+        $directory = 'audios/';
+        $audioNameOriginal = date('YmdHis') . "_original_audio" . rand(1, 50);
+        $audioFile->move($directory, $audioNameOriginal . '.' . $audioFile->getClientOriginalExtension());
+        $post->audio = $directory . $audioNameOriginal . '.' . $audioFile->getClientOriginalExtension();
+        }
 
         if ($request->slug != null) :
             $post->slug = $request->slug;

@@ -35,8 +35,8 @@
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
             <source src="{{asset($category->video->original)}}"/>
         </video>
-        @else
-        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt=""> 
+        {{-- @else
+        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt="">  --}}
         @endif
     @endif
 </div>

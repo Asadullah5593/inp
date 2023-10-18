@@ -48,7 +48,7 @@
 <div class="videos_section">
     <div class="top_area">
             {{-- {{dd($galleryImage)}} --}}
-            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">{{ucwords($galleryImage->name)}}/ <span style="font-weight:bolder" class="h_red">photos</span><span class="h_red">{{ucwords($galleryImage->name)}}</span></h2>
+            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">{{ucwords($galleryImage->name)}}/ <span style="font-weight:bolder" class="h_red">photos/ </span><span class="h_red">{{ucwords($galleryImage->name)}}</span></h2>
             {{-- <button class="top_btn">view page</button> --}}
         </div>
         <div class="custom_all">

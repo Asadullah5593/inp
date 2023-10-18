@@ -32,14 +32,13 @@
     <div class="top_area">
         <h1 style="font-weight:bolder;font-size:x-large;" class="h_red">{{ucwords($category->category_name)}}</h1>
     </div>
-    {{-- {{ dd($category) }} --}}
     @if(isset($category->video) || isset($category->original_image))
         @if(isset($category->video) && $category->is_video==1)
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
             <source src="{{asset($category->video->original)}}"/>
         </video>
-        @else
-        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt=""> 
+        {{-- @else
+        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt="">  --}}
         @endif
     @endif
 </div>

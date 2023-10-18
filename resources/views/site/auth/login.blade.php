@@ -1,7 +1,7 @@
 @extends('site.layouts.app') 
 @section('content')
 
-    <div class="main_container">
+    <div class="main_container">    
         <div class="login_page">
             <h2 class="primary_title"><span>{{ __('login') }}</span></h2>
             <p>{{__('please_enter_your_user_information')}}</p>
