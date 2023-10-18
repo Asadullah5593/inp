@@ -130,9 +130,9 @@ body {
 
                     <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
-                            <h1 style="font-size: large;font-weight: 600;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;max-width: 90%;" class="h_black">{{$rows->post->title}}</h1>
+                            <h1 style="font-size: large;font-weight: 600;" class="h_black">{{$rows->post->title}}</h1>
                             <h6 class="p_grey">{{$rows->post->title}}</h6>
-
+                            {{-- white-space: nowrap;overflow: hidden;text-overflow: ellipsis;max-width: 90%; --}}
                         </div>
                         <div class="article_lower_right">
                             <p style="padding-bottom: 2px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
@@ -228,7 +228,7 @@ body {
             @foreach ($galleryImages as $item)
             <div class="custom_content">
                 <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
-                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img" style="height:14vw !important;">
                 </a>
                 <h2 class="h_black" style="font-weight: 600;">{{ $item->title }}</h2>
             </div>   

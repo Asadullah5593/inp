@@ -48,7 +48,7 @@
     <div class="latest_news_bg">
         <div class="main_container">
             <div class="latest_news_container">
-                <h2 class="primary_title">
+                <h2 class="primary_title ">
                     {{--<span class="small_i">i</span> {{ __('news') }} --}}
                      {{ __('stories') }}</h2>
 
@@ -108,7 +108,7 @@
                     @if(!empty($featuredScheduledPosts[$indexDurationCount]) || !empty($subCategoryOtherPosts[$indexCount]))
 
                         <div id="{{strtolower($sub_category_rows->sub_category_name)}}-news" class="category_container">
-                            <h2 class="primary_title">
+                            <h2 class="primary_title secondary_title">
                                 {{--<span class="small_i">i</span>--}}
                                 <a href="{{route('site.sub-category', ['category' => $sub_category_rows->category->slug,'slug'=> $sub_category_rows->slug])}}">  {{strtoupper($sub_category_rows->sub_category_name)}} </a></h2>
                             <div class="view_all_btn">
@@ -350,7 +350,7 @@
                 @endif
 
                 <div class="video_container">
-                    <h2 class="primary_title">
+                    <h2 class="primary_title secondary_title" >
                           <a href="{{route('site.sub-category', ['category' => $category_slug,'slug'=> $sub_category_slug])}}"> {{ __('photos') }} </a></h2>
                     <div class="news_video_btn">
                         <a href="{{route('site.sub-category', ['category' => $category_slug,'slug'=> $sub_category_slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
@@ -374,7 +374,7 @@
                 @endif
 
                 <div class="video_container">
-                    <h2 class="primary_title">
+                    <h2 class="primary_title secondary_title>
                           <a href="{{route('site.sub-category', ['category' => $category_slug,'slug'=> $sub_category_slug])}}" >{{ __('videos') }} </a></h2>
                     <div class="news_video_btn">
                         <a href="{{route('site.sub-category', ['category' => $category_slug,'slug'=> $sub_category_slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>

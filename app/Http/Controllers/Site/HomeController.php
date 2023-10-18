@@ -257,15 +257,9 @@ class HomeController extends Controller
 	
         // $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
 
-        $galleryVideos =GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
-        ->leftJoin('videos','videos.id','gallery_videos.video_id')
-        ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
-        // ->where('albums.slug','videos_wpk')
-        ->orderBy('gallery_videos.id','desc')
-        ->take(6)
-        ->get();
+        $galleryVideos = GalleryVideo::get();
 
-        $galleryImages = GalleryImage::orderBy('id','desc')->limit(6)->get();
+        $galleryImages = GalleryImage::get();
 
         // TWITTER POSTS
 
@@ -402,9 +396,7 @@ class HomeController extends Controller
         // $color1 = Setting::where('title', 'color1')->first();
         // $color2 = Setting::where('title', 'color2')->first();
         // $color3 = Setting::where('title', 'color3')->first();
-        $audios = DB::table('audio')->limit(6)->get();
-
-        return view('site.pages.home', compact('categories','primarySection','primarySectionPosts', 'sliderPosts', 'categorySections','video_posts','totalPostCount','latest_posts','featuredSliderPosts','featuredCategories','galleryVideos','featuredScheduledPostsAll','breakingNews','status','featuredScheduledPostsIds','allGalleryVideos','galleryImages','audios'));
+        return view('site.pages.home', compact('categories','primarySection','primarySectionPosts', 'sliderPosts', 'categorySections','video_posts','totalPostCount','latest_posts','featuredSliderPosts','featuredCategories','galleryVideos','featuredScheduledPostsAll','breakingNews','status','featuredScheduledPostsIds','allGalleryVideos','galleryImages'));
     }
 
     public function categorySections($language)
