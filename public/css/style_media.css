@@ -8,7 +8,9 @@
 	.news_container .primary_title a{color:red;}
     .view_primary_cta{font-size:11px; line-height:17px; padding:0px 4px;}
     .view_secondary_cta{font-size: 13px; line-height: 20px; padding:0px 4px;}
-
+.news_container{
+    max-width:100%; overflow: hidden;
+}
     /* Header */
     header {min-height: 50px;}
     .top_bar{padding:12px 0px;}
@@ -1038,13 +1040,16 @@
     .right_col .news_block .news_content .news_dtl .secondary_title{font-size: 16px; line-height: 24px;}
     .secondary_title {font-size: 22px; line-height: 30px; }
     .right_col .news_block .news_content{padding: 10px 15px;}
-    .news_block .news_content{padding:31px 15px;}
+    .news_block .news_content{padding:30px 15px;}
+    
+    .news_block .news_content{padding:30px 15px;}
+
     .secondary_title a { -webkit-line-clamp: 1; }
     .secondary_title a { min-height: 24px;}
     .news_block .news_content .news_dtl .text { -webkit-line-clamp: 1; min-height: 20px; }
     .news_container .news_inner { padding-top:7px; }
     .video_container .primary_title { padding-bottom:0px; }
-    .news_container .news_inner .left_col .secondary_title a { -webkit-line-clamp: 2; }
+    .news_container .news_inner .left_col .secondary_title a { -webkit-line-clamp: 1; }
 }
 
 
