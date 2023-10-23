@@ -370,7 +370,7 @@ div.video_element {
   background-color: transparent;
   color: grey;
   border-radius: 5px;
-  transition: transform 0.3s ease-in-out;x
+  transition: transform 0.3s ease-in-out;
 }
 
 .share_btn:hover {
