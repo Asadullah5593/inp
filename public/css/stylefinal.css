@@ -120,6 +120,11 @@ div.video_element{
   /* height: 15vw; */
   border-radius: 10px;
 }
+.video_section_img :hover{
+  transform: scale(1.1);
+  transition: transform 0.3s ;
+}
+
 .podcast_element{
   display: flex;
   
