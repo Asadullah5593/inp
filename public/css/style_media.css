@@ -1049,7 +1049,7 @@
     .news_block .news_content .news_dtl .text { -webkit-line-clamp: 1; min-height: 20px; }
     .news_container .news_inner { padding-top:7px; }
     .video_container .primary_title { padding-bottom:0px; }
-    .news_container .news_inner .left_col .secondary_title a { -webkit-line-clamp: 1; }
+    .news_container .news_inner .left_col .secondary_title a { -webkit-line-clamp: 0; }
 }
 
 

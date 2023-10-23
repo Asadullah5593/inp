@@ -69,3 +69,4 @@ final class Header
         return $result;
     }
 }
+

@@ -36,6 +36,7 @@ body {
     }
  
     
+    
  
     @media (max-width: 768px) {
    .custom_article{

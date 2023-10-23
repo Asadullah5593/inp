@@ -366,6 +366,7 @@ header.saudi_header .headersearch .search input::placeholder{color: #000;}
  .right_col .news_block .image_block a{max-height:280px;} 
 
 
+
 /* Videos Section */
 
 .news_video_btn {display: flex; justify-content: flex-end;}
@@ -467,7 +468,7 @@ header.saudi_header .headersearch .search input::placeholder{color: #000;}
 .footer_blocks .footer_links .footer_list li{display: flex; align-items: top; margin-bottom:0px; }
 /*.footer_blocks .footer_links .footer_list li:before{content:''; width:5px; height:5px; background-color: #e8e8e8; display: block; margin:0px 15px; margin-top:9px; margin-left: 1px; } */
 .footer_blocks .footer_links .footer_list li a { font-size:18px; line-height: 26px; color: #000; font-weight: 600; /* margin:6px 0px; */ transition: .3s ease-in-out; }
-.footer_blocks .footer_links.social_icons {align-items: flex-start; justify-content: center; padding-top:0px; /* float:left; */ margin-left:0px; display:grid; grid-template-columns:1fr 1fr 1fr; grid-gap:0px; width:auto%; flex:unset; padding-right:25px; box-sizing:border-box;}
+.footer_blocks .footer_links.social_icons {align-items: flex-start; justify-content: center; padding-top:0px; /* float:left; */ margin-left:0px; display:grid; grid-template-columns:1fr 1fr 1fr; grid-gap:0px; width:auto; flex:unset; padding-right:25px; box-sizing:border-box;}
 .footer_blocks .footer_links.social_icons li a:hover img{display:block;}
 .footer_blocks .footer_links .footer_title{font-size: 16px; line-height: 26px; letter-spacing: 1px; color: #fff; text-transform: uppercase; padding:12px 0px; margin-bottom:10px; display: none;padding-top:0}
 .footer_blocks .footer_content.resp_footer_block{display: none;}
@@ -1391,9 +1392,9 @@ div#main-menu2 { border-bottom: none; }
             animation: marquee 250s linear infinite;
         }
 
-        .marquee__seperator {
-            /* margin: 0 1.5rem; */
-        }
+        /* .marquee__seperator {
+            margin: 0 1.5rem;
+        } */
 
         .dot-sep {
             height: 14px;
@@ -1438,9 +1439,9 @@ div#main-menu2 { border-bottom: none; }
                 padding-left: 0px;
                 padding-right: 5px;
             }
-            .ticker-container::before {
+            /* .ticker-container::before {
                 /* margin-top: 50px; */
-            }
+            } */
             .ticker-container .breakng-news span {
                 font-size: 12px;
             }
@@ -1471,8 +1472,7 @@ div#main-menu2 { border-bottom: none; }
                 width: 100%;
                 margin-bottom:0;
             }
-        }
-            
+                   
 
 @media screen and (min-width:769px){
     
