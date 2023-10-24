@@ -135,7 +135,7 @@ body {
                         </div>
                         <div class="article_lower_right">
                             <p style="padding-bottom: 2px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
-                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta"><span>{{ __('view_more') }}</span></a>
+                            <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta_custom"><span>{{ __('view_more') }}</span></a>
 
                         </div>
                     </div>

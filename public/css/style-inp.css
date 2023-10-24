@@ -313,6 +313,7 @@ header.saudi_header .headersearch .search input::placeholder{color: #000;}
 .view_primary_cta{font-size:16px; line-height: 26px; font-weight: 400; color: #000; background-color:#d1d2d4; text-transform: uppercase; letter-spacing: .5px; border:1px solid #a9a9a9; display: inline-block; padding:1px 10px; padding-top:3px; box-sizing: border-box; transition: .3s ease-in-out;}
 .view_primary_cta:hover{background-color:#202020; color: #fff; border:1px solid #202020;}
 .view_secondary_cta{font-size: 13px;padding: 0px 8px; line-height: 20px; font-weight: 400; color: #000; background-color:#d1d2d4; text-transform: uppercase; letter-spacing: .5px; border:1px solid #a9a9a9; display: inline-block; padding-top:0px; box-sizing: border-box; transition: .3s ease-in-out;}
+.view_secondary_cta_custom{font-size: 13px;padding: 0px 5px; line-height: 20px; font-weight: 400; color: #000; background-color:#d1d2d4; border:1px solid #a9a9a9; display: inline-block; padding-top:0px; box-sizing: border-box; transition: .3s ease-in-out;}
 
 
 .news_container{padding:20px 0px; padding-bottom:0px; box-sizing: border-box;}
