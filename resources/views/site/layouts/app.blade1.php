@@ -39,7 +39,7 @@
     <style type="text/css">
         :root {
             --primary-color: {{data_get(activeTheme(), 'options.primary_color')}};
-            --primary-font: {{\Config::get('site.fonts.'.data_get(activeTheme(), 'options.fonts').'')}};
+            --primary-font: {{Config::get('site.fonts.'.data_get(activeTheme(), 'options.fonts').'')}};
             --plyr-color-main: {{data_get(activeTheme(), 'options.primary_color')}};
         }
     </style>
