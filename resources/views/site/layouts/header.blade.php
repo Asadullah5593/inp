@@ -1,6 +1,8 @@
 
 @php($category_slug = '')
-<script src="{{static_asset('js/jquery.js') }}"></script>
+<script src="{{static_asset('js/jquery.js') }}">
+    
+</script>
 
 @if(str_contains(currentUrl(), 'sub-category'))
     @php($string = (explode("/",currentUrl())))
@@ -85,6 +87,7 @@
                             @endforeach
                         </ul>
                     </div>
+                
                 @endif
             @endif
         </div>

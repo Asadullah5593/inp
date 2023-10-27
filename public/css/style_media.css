@@ -340,11 +340,14 @@
 
     /* News blocks */
     .news_container{padding:0px 0px 15px;}
-    .news_container .news_inner .left_col .view_secondary_cta{font-size: 12px; line-height: 15px; margin-top: 1.5vw;}
-    .news_container .news_inner .right_col .view_secondary_cta{font-size: 11px; line-height: 15px; margin-top:1.5vw;}
+    .news_container .news_inner .left_col .view_secondary_cta{font-size: 12px; line-height: 15px; 
+        margin-top: 2.5vw; margin-right: 30px;}
+    .news_container .news_inner .right_col .view_secondary_cta{font-size: 11px; line-height: 15px;
+         margin-top:1.5vw; margin-right:30px;}
     .left_col .news_block .news_content .view_secondary_btn { top: -40px; }
     .right_col .news_block .news_content .view_secondary_btn { top: -40px; }
 
+    .news_block .news_content{padding:50px 20px; margin: -25px -25px;}
     .news_block .news_content{padding:53px 20px;}
     .secondary_title {font-size: 22px; line-height: 30px; }
     .right_col .news_block .news_content .news_dtl .secondary_title{font-size: 20px; line-height: 24px;}
@@ -352,14 +355,17 @@
     .right_col .news_block .news_content{padding: 20px 20px;}
     
     .secondary_title a{min-height:25px;}
-    .news_block .news_content .news_date .date{font-size: 11px; line-height: 22px;}
+    .news_block .news_content .news_date .date{font-size: 11px; line-height: 22px; margin-right:30px;}
     .right_col .news_block:first-child{margin-bottom:13px;}
     .secondary_title_grid { font-size: 16px; line-height: 26px;
     }
  
 
     .news_container .news_inner .left_col .news_block .image_block { /* height:438px;overflow: hidden; */ height: 82%; }
-    .news_block .image_block img {  width: 100%; aspect-ratio: 4/1; border-top: lightgray;}
+    .news_block .image_block img {  width: 100%; aspect-ratio: 4/1; border-top: lightgray;
+    margin-top:-1.5vw; 
+}
+
 
     /* Video block */
     .video_container{padding:8px 0px 0px;}
@@ -1042,7 +1048,7 @@
     .right_col .news_block .news_content{padding: 10px 15px;}
     .news_block .news_content{padding:30px 15px;}
     
-    .news_block .news_content{padding:30px 15px;}
+    .news_block .news_content{padding:30px 15px; }
 
     .secondary_title a { -webkit-line-clamp: 1; }
     .secondary_title a { min-height: 24px;}
