@@ -347,11 +347,8 @@
     .left_col .news_block .news_content .view_secondary_btn { top: -40px; }
     .right_col .news_block .news_content .view_secondary_btn { top: -40px; }
 
-<<<<<<< HEAD
-    .news_block .news_content{padding:50px 20px; margin:-25px -25px;}
-=======
+    .news_block .news_content{padding:50px 20px; margin: -25px -25px;}
     .news_block .news_content{padding:53px 20px;}
->>>>>>> 31f8982afa10978de1dcc401880de3d3c0866409
     .secondary_title {font-size: 22px; line-height: 30px; }
     .right_col .news_block .news_content .news_dtl .secondary_title{font-size: 20px; line-height: 24px;}
 
@@ -365,7 +362,10 @@
  
 
     .news_container .news_inner .left_col .news_block .image_block { /* height:438px;overflow: hidden; */ height: 82%; }
-    .news_block .image_block img {  width: 100%; aspect-ratio: 4/1; border-top: lightgray;}
+    .news_block .image_block img {  width: 100%; aspect-ratio: 4/1; border-top: lightgray;
+    margin-top:-1.5vw; 
+}
+
 
     /* Video block */
     .video_container{padding:8px 0px 0px;}

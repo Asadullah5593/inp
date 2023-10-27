@@ -1506,6 +1506,7 @@ div#main-menu2 { border-bottom: none; }
 /* .search_pagination .prev.disabled, .search_pagination .next.disabled {opacity: 0.6;} */
 
 .custom_pagination {padding: 0px 0px 20px;}
+
 .pagination_links li {/* width: 46px;  *//* height: 35px; */border: 1px solid #ececec;margin: 0px 5px;display: flex;justify-content: center;align-items: center;font-size: 15px;line-height: 20px;color: #000;transition: .3s ease-in-out;padding: 8px 16px;
 }
 
