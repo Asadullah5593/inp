@@ -413,19 +413,21 @@ class AlbumController extends Controller
 
     public function saveImageGallery(Request $request)
     {
+        // dd($request);
 
         Validator::make($request->all(), [
             'album_id' => 'required',
             'files' => 'required',
         ])->validate();
-
+// dd("after validating");
         if ($request->hasFile('files')):
             try {
+                // dd("inside if block try");
 
                 $images = $request->file('files');
 
                 foreach ($images as $requestImage):
-
+// dd("inside foreach");
                     $galleryImage = new GalleryImage();
 
                     $fileType = $requestImage->getClientOriginalExtension();
@@ -434,7 +436,9 @@ class AlbumController extends Controller
 
                     if (strpos(php_sapi_name(), 'cli') !== false || settingHelper('default_storage') == 's3' || defined('LARAVEL_START_FROM_PUBLIC')) :
                         $directory = 'images/';
+                        // dd("directory if");
                     else:
+                        dd("directory else");
                         $directory = 'public/images/';
                     endif;
 
@@ -470,9 +474,11 @@ class AlbumController extends Controller
                     $galleryImage->description = $request->description;
                     $galleryImage->language = $request->language;
                     $galleryImage->disk = settingHelper('default_storage');
+                    // dd("about to save",$galleryImage);
                     $galleryImage->save();
-
+// dd("saved");
                 endforeach;
+                // dd("saved");
 
                 return redirect()->back()->with('success', __('successfully_added'));
             } catch (\Exception $e) {
@@ -480,6 +486,7 @@ class AlbumController extends Controller
                 return null;
             }
         else:
+            // dd("not saved");
             return redirect()->back()->with('error', __('something_went_wrong'));
         endif;
     }
