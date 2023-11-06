@@ -796,6 +796,7 @@ class ArticleController extends Controller
 				else if($slug === "videos" || $slug === "ویڈیوز" )
 				{
 					$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+					$albums = DB::table('albums')->select('*')->get();
 
 					$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
 					->leftJoin('videos','videos.id','gallery_videos.video_id')
@@ -806,7 +807,7 @@ class ArticleController extends Controller
 					
 					$galleryImages = [];
 
-					return view('site.pages.gallery', compact('galleryVideos','slug','category'));
+					return view('site.pages.gallery', compact('galleryVideos','slug','category','albums'));
 					
 					// return view('site.pages.gallery',compact('galleryVideos','slug','galleryImages'));
 	
@@ -824,7 +825,9 @@ class ArticleController extends Controller
 
 					$galleryVideos = [];
 
-					return view('site.pages.gallery', compact('galleryImages','slug','category'));
+					$albums = DB::table('albums')->where('language','en')->select('*')->get();
+
+					return view('site.pages.gallery', compact('galleryImages','slug','category','albums'));
 					
 					// return view('site.pages.gallery',compact('galleryVideos','slug','galleryImages'));
 	
@@ -1976,7 +1979,7 @@ class ArticleController extends Controller
 
 	public function getImagesCategories($category_id)
 	{
-		dd($category_id);
+		// dd($category_id);
         $galleryImage = GalleryImage::leftJoin('albums', 'albums.id' ,'gallery_images.album_id')
         ->where('gallery_images.id', $category_id)->first();
         // dd($galleryImage->album_id);
@@ -1985,4 +1988,5 @@ class ArticleController extends Controller
         // dd($galleryImage,$galleryImages);
         return view('site.pages.photos_category',compact('galleryImages','galleryImage'));
 	}
+
 }

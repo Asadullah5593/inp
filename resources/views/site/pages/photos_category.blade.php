@@ -28,12 +28,12 @@
 @endsection
 
 @section('content')
+{{-- {{ dd($galleryImage) }} --}}
 <div class="general" >
     <div class="top_area">
         <h1 style="font-weight:bolder;font-size: 20px;" class="h_red">{{ucwords($galleryImage->name)}}</h1>
     </div>
     @if(isset($galleryImage->video) || isset($galleryImage->original_image))
-    {{-- <h1>heheheh</h1> --}}
         @if(isset($galleryImage->video) && $galleryImage->is_video==1)
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
             <source src="{{asset($galleryImage->video->original)}}"/>
