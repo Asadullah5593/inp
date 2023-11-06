@@ -53,7 +53,7 @@
                             @endif
                         </div>
                         <div class="latest_news_content">
-                           {{-- <h3 class="title"> <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}"> {{ Str::limit($rows->title, 24) }} </a></h3>
+                          {{--  <h3 class="title"> <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}"> {{ Str::limit($rows->title, 24) }} </a></h3>
                             --}}
                         </div>
                     </div>
@@ -127,7 +127,6 @@
                                                     <img src="{{asset($featuredScheduledPosts[$indexDurationCount]->post->image->original_image)}}" alt="">
                                                 @else
                                                     <img src="{{asset('images/default-post-image.jpg')}}" alt="">
-
                                                 @endif
                                             </a>
                                         </div>
@@ -138,7 +137,7 @@
                                             <div class="news_content_inner">
                                                 <div class="news_dtl">
                                                     <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">{{$featuredScheduledPosts[$indexDurationCount]->post->title}} </a></h2>
-{{--                                                     
+                                                    {{--
                                                     <span class="text">{!! trimContent($featuredScheduledPosts[$indexDurationCount]->post->content,200)  !!}</span> --}}
                                                 </div>
 
@@ -174,12 +173,7 @@
                                                         </div>
                                                         <div class="news_content_inner">
                                                             <div class="news_dtl">
-                                                                <h2 class="secondary_title">
-                                                                    <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">{{$categoryOtherPosts[$indexCount]->title}} </a>
-                                                                </h2>
-                                                                {{-- {{ dd($categoryOtherPosts) }} --}}
-                                                                <h2 class="h_black" style="font-weight: 600;">{{ $categoryOtherPosts[$indexCount]->meta_title }}</h2>
-
+                                                                <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">{{$categoryOtherPosts[$indexCount]->title}} </a></h2>
                                                                 {{--
                                                                 <span class="text">{!! trimContent($categoryOtherPosts[$indexCount]->content,200)  !!}</span>
                                                                 --}}
@@ -220,7 +214,7 @@
                                                 <div class="news_dtl">
                                                     <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">{{$featuredScheduledPosts[$indexDurationCount]->post->title}} </a></h2>
                                                     
-{{--                                                     
+                                                    {{--
                                                     <span class="text">{!! trimContent($featuredScheduledPosts[$indexDurationCount]->post->content,200)  !!}</span>
                                                     --}}
                                                 </div>

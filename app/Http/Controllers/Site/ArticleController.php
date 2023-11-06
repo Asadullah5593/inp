@@ -69,7 +69,6 @@ class ArticleController extends Controller
 									}, 'comments.reply.user', 'comments.user'])
 									->where('slug', $id)->first();
 
-//		dd($post);
 
 		$widgetService      = new WidgetService();
 		$widgets            = $widgetService->getWidgetDetails();
@@ -129,7 +128,6 @@ class ArticleController extends Controller
 		$relatedPost = data_get($categoryWithPost, 'post');
 
 		$data['is_you'] = Reaction::where('post_id', $post->id)->where('ip_address', \Request::ip())->first();
-//        $audios_array[] =array();
 		if ($post->post_type == "audio"):
 			foreach ($post->audio as $key => $audio):
 				$audios_array[] =
@@ -158,7 +156,6 @@ class ArticleController extends Controller
 		$tracker->agent_browser = UserAgentBrowser(\Request()->header('User-Agent'));
 		$tracker->save();
 
-//		dd($post);
 
 		return view('site.pages.article_detail', compact('post', 'widgets', 'socialLinks', 'relatedPost', 'tracks', 'post_contents'));
 	}
