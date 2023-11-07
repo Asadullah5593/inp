@@ -69,7 +69,6 @@ class ArticleController extends Controller
 									}, 'comments.reply.user', 'comments.user'])
 									->where('slug', $id)->first();
 
-//		dd($post);
 
 		$widgetService      = new WidgetService();
 		$widgets            = $widgetService->getWidgetDetails();
@@ -129,7 +128,6 @@ class ArticleController extends Controller
 		$relatedPost = data_get($categoryWithPost, 'post');
 
 		$data['is_you'] = Reaction::where('post_id', $post->id)->where('ip_address', \Request::ip())->first();
-//        $audios_array[] =array();
 		if ($post->post_type == "audio"):
 			foreach ($post->audio as $key => $audio):
 				$audios_array[] =
@@ -158,7 +156,6 @@ class ArticleController extends Controller
 		$tracker->agent_browser = UserAgentBrowser(\Request()->header('User-Agent'));
 		$tracker->save();
 
-//		dd($post);
 
 		return view('site.pages.article_detail', compact('post', 'widgets', 'socialLinks', 'relatedPost', 'tracks', 'post_contents'));
 	}
@@ -799,6 +796,7 @@ class ArticleController extends Controller
 				else if($slug === "videos" || $slug === "ویڈیوز" )
 				{
 					$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+					$albums = DB::table('albums')->select('*')->get();
 
 					$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
 					->leftJoin('videos','videos.id','gallery_videos.video_id')
@@ -809,7 +807,7 @@ class ArticleController extends Controller
 					
 					$galleryImages = [];
 
-					return view('site.pages.gallery', compact('galleryVideos','slug','category'));
+					return view('site.pages.gallery', compact('galleryVideos','slug','category','albums'));
 					
 					// return view('site.pages.gallery',compact('galleryVideos','slug','galleryImages'));
 	
@@ -827,7 +825,9 @@ class ArticleController extends Controller
 
 					$galleryVideos = [];
 
-					return view('site.pages.gallery', compact('galleryImages','slug','category'));
+					$albums = DB::table('albums')->where('language','en')->select('*')->get();
+
+					return view('site.pages.gallery', compact('galleryImages','slug','category','albums'));
 					
 					// return view('site.pages.gallery',compact('galleryVideos','slug','galleryImages'));
 	
@@ -1979,7 +1979,7 @@ class ArticleController extends Controller
 
 	public function getImagesCategories($category_id)
 	{
-		dd($category_id);
+		// dd($category_id);
         $galleryImage = GalleryImage::leftJoin('albums', 'albums.id' ,'gallery_images.album_id')
         ->where('gallery_images.id', $category_id)->first();
         // dd($galleryImage->album_id);
@@ -1988,4 +1988,5 @@ class ArticleController extends Controller
         // dd($galleryImage,$galleryImages);
         return view('site.pages.photos_category',compact('galleryImages','galleryImage'));
 	}
+
 }
