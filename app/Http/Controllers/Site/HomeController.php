@@ -770,12 +770,47 @@ class HomeController extends Controller
 	{
 		// dd($category_id);
         $galleryImage = GalleryImage::leftJoin('albums', 'albums.id' ,'gallery_images.album_id')
-        ->where('gallery_images.id', $category_id)->first();
+        ->where('gallery_images.album_id', $category_id)->first();
         // dd($galleryImage->album_id);
 
-        $galleryImages = GalleryImage::orderBy('id', 'desc')->where('id','!=', $category_id)->where('album_id',$galleryImage->album_id)->get();
+        $galleryImages = GalleryImage::orderBy('id', 'desc')->where('album_id',$category_id)->get();
         // dd($galleryImage,$galleryImages);
         return view('site.pages.photos_category',compact('galleryImages','galleryImage'));
+	}
+
+    public function getVideosCategories($category_id)
+	{
+        $video = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('video_id',$category_id)->first();
+        $related_video =  GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('album_id',$video->album_id)->where('video_id','!=',$category_id)->first();
+        $related_image = GalleryImage::where('album_id', $video->album_id)->limit(1)->first();
+        $related_podcast = Audio::where('album_id', $video->album_id)->limit(1)->first();
+
+        $other_posts = PostCategory::with(['post', 'category'])
+        ->whereHas('post', function ($query) {
+            $query->where('status', 1)
+            ->when(Sentinel::check() == false, function ($query) {
+                $query->where('auth_required', 0);
+        })->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+        })
+        ->where('category_id', 9)
+        ->orderBy('post_id','desc')->limit(1)->first();
+		// dd($category_id);
+        $galleryVideo = GalleryVideo::leftJoin('albums', 'albums.id' ,'gallery_videos.album_id')
+        ->where('gallery_videos.album_id', $category_id)->first();
+        // dd($galleryImage->album_id);
+
+        $galleryVideos = GalleryVideo::orderBy('id', 'asc')->where('album_id',$category_id)->get();
+        // dd($galleryVideos);
+
+        $other_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->limit(6)->orderBy('gallery_videos.id', 'desc')->get();
+        $more_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
+        ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+        ->where('gallery_videos.video_id','!=', $video->id)
+        ->limit(13)
+        ->orderBy('gallery_videos.id', 'desc')
+        ->get();
+
+        return view('site.pages.videos_category',compact('galleryVideos','galleryVideo','other_videos','video','related_video','related_image','other_posts','related_podcast','more_videos'));
 	}
     
     public function feed($category = null)
