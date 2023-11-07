@@ -329,7 +329,7 @@
 @media screen and (min-width: 1080px) and (max-width: 1840px) {
     .view_secondary_cta {
         padding: 2px;
-        font-size: 8px;
+        font-size: 9px;
         line-height: 16px;
         margin-right: 33px;
         white-space: nowrap;
@@ -339,7 +339,7 @@
         color: #000;
         background-color: #d1d2d4;
         display: block;
-        margin-top: 1vw;
+        margin-top: 0.3vw;
     }
 }
 
@@ -429,6 +429,7 @@
 
     }
 } */
+/* min width */
 @media screen and (min-width: 1080px) and (max-width: 1840px) {
     .news_container .news_inner .right_col .view_secondary_cta {
         height: 15px;
@@ -437,7 +438,7 @@
         margin-right: 27px;
         display: block;
         margin-left: 10px;
-        margin-top: 10px;
+        margin-top: 5px;
     }
 }
 
