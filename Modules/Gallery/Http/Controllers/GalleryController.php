@@ -82,7 +82,10 @@ class GalleryController extends Controller
                 $mediumImageNameTwo     = date('YmdHis') . "_medium_350x190_" . rand(1, 50) . '.' . 'webp';
                 $mediumImageNameThree   = date('YmdHis') . "_medium_255x175_" . rand(1, 50) . '.' . 'webp';
                 $smallImageName         = date('YmdHis') . "_small_123x83_" . rand(1, 50) . '.' . 'webp';
-    
+                $customSmallImageName         = date('YmdHis') . "_customSmall_600x400_" . rand(1, 50) . '.' . 'webp';
+                $customMediumImageName         = date('YmdHis') . "_customMedium_1300x450_" . rand(1, 50) . '.' . 'webp';
+                $customLargeImageName         = date('YmdHis') . "_customLarge_1920x500_" . rand(1, 50) . '.' . 'webp';
+
                 // dd(settingHelper('default_storage'));
                 // image upload directory
 
@@ -103,6 +106,9 @@ class GalleryController extends Controller
                 $mediumImageUrlTwo      = $directory . $mediumImageNameTwo;
                 $mediumImageUrlThree    = $directory . $mediumImageNameThree;
                 $smallImageUrl          = $directory . $smallImageName;
+                $customSmallImageUrl    = $directory . $customSmallImageName;
+                $customMediumImageUrl   = $directory . $customMediumImageName;
+                $customLargeImageUrl    = $directory . $customLargeImageName;
 
                 if(settingHelper('default_storage') =='s3') :
                     //ogImage
@@ -118,7 +124,10 @@ class GalleryController extends Controller
                         $imgMediumTwo   = Image::make(imagecreatefromjpeg($requestImage))->fit(350, 190)->encode('webp', 80);
                         $imgMediumThree = Image::make(imagecreatefromjpeg($requestImage))->fit(255, 175)->encode('webp', 80);
                         $imgSmall       = Image::make(imagecreatefromjpeg($requestImage))->fit(123, 83)->encode('webp', 80);
-    
+                        $customImgSmall = Image::make(imagecreatefromjpeg($requestImage))->fit(600, 400)->encode('webp', 80);
+                        $customImgMedium= Image::make(imagecreatefromjpeg($requestImage))->fit(1300, 450)->encode('webp', 80);
+                        $customImgLarge = Image::make(imagecreatefromjpeg($requestImage))->fit(1920, 500)->encode('webp', 80);
+
                     //png compression
                     elseif ($fileType == 'PNG' or $fileType == 'png'):
     
@@ -130,7 +139,10 @@ class GalleryController extends Controller
                         $imgMediumTwo   = Image::make(imagecreatefrompng($requestImage))->fit(350, 190)->encode('webp', 80);
                         $imgMediumThree = Image::make(imagecreatefrompng($requestImage))->fit(255, 175)->encode('webp', 80);
                         $imgSmall       = Image::make(imagecreatefrompng($requestImage))->fit(123, 83)->encode('webp', 80);
-    
+                        $customImgSmall = Image::make(imagecreatefrompng($requestImage))->fit(600, 400)->encode('webp', 80);
+                        $customImgMedium= Image::make(imagecreatefrompng($requestImage))->fit(1300, 450)->encode('webp', 80);
+                        $customImgLarge = Image::make(imagecreatefrompng($requestImage))->fit(1920, 500)->encode('webp', 80);
+
                     endif;
     
                     try {
@@ -143,6 +155,10 @@ class GalleryController extends Controller
                         Storage::disk('s3')->put($mediumImageUrlTwo, $imgMediumTwo);
                         Storage::disk('s3')->put($mediumImageUrlThree, $imgMediumThree);
                         Storage::disk('s3')->put($smallImageUrl, $imgSmall);
+                        Storage::disk('s3')->put($customSmallImageUrl, $customImgSmall);
+                        Storage::disk('s3')->put($customMediumImageUrl, $customImgMedium);
+                        Storage::disk('s3')->put($customLargeImageUrl, $customImgLarge);
+
     
                     } catch(S3 $e) {
                         $data['status']     = 'error';
@@ -165,7 +181,10 @@ class GalleryController extends Controller
                         Image::make(imagecreatefromjpeg($requestImage))->fit(350, 190)->save($mediumImageUrlTwo, 80);
                         Image::make(imagecreatefromjpeg($requestImage))->fit(255, 175)->save($mediumImageUrlThree, 80);
                         Image::make(imagecreatefromjpeg($requestImage))->fit(123, 83)->save($smallImageUrl, 80);
-    
+                        Image::make(imagecreatefromjpeg($requestImage))->fit(600, 400)->save($customSmallImageUrl, 80);
+                        Image::make(imagecreatefromjpeg($requestImage))->fit(1300, 450)->save($customMediumImageUrl, 80);
+                        Image::make(imagecreatefromjpeg($requestImage))->fit(1920, 500)->save($customLargeImageUrl, 80);
+
                     //PNG, png compression
                     elseif ($fileType == 'PNG' or $fileType == 'png'):
                         Image::make(imagecreatefrompng($requestImage))->save($originalImageUrl, 80);
@@ -177,6 +196,10 @@ class GalleryController extends Controller
                         Image::make(imagecreatefrompng($requestImage))->fit(350, 190)->save($mediumImageUrlTwo, 80);
                         Image::make(imagecreatefrompng($requestImage))->fit(255, 175)->save($mediumImageUrlThree, 80);
                         Image::make(imagecreatefrompng($requestImage))->fit(123, 83)->save($smallImageUrl, 80);
+                        Image::make(imagecreatefrompng($requestImage))->fit(600, 400)->save($customSmallImageUrl, 80);
+                        Image::make(imagecreatefrompng($requestImage))->fit(1300, 450)->save($customMediumImageUrl, 80);
+                        Image::make(imagecreatefrompng($requestImage))->fit(1920, 500)->save($customLargeImageUrl, 80);
+
                     endif;
                 endif;
     
@@ -189,11 +212,13 @@ class GalleryController extends Controller
                 $image->medium_image_two    = str_replace("public/","",$mediumImageUrlTwo);
                 $image->medium_image_three  = str_replace("public/","",$mediumImageUrlThree);
                 $image->small_image         = str_replace("public/","",$smallImageUrl);
-    
+                $image->custom_small_image  = str_replace("public/","",$customSmallImageUrl);
+                $image->custom_medium_image = str_replace("public/","",$customMediumImageUrl);
+                $image->custom_large_image  = str_replace("public/","",$customLargeImageUrl);
+
                 $image->disk                = settingHelper('default_storage');
-    
+                // dd($image);
                 $image->save();
-    
                 $image                      = galleryImage::latest()->first();
     
                 $data['status']             = 'success';

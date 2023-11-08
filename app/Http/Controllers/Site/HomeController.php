@@ -257,9 +257,13 @@ class HomeController extends Controller
 	
         // $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
 
-        $galleryVideos = GalleryVideo::get();
-
-        $galleryImages = GalleryImage::get();
+        $galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+        ->leftJoin('videos','videos.id','gallery_videos.video_id')
+        ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+        ->orderBy('gallery_videos.id', 'desc')
+        ->take(6)
+        ->get();
+        $galleryImages = GalleryImage::leftJoin("albums","albums.id","gallery_images.album_id")->orderBy('gallery_images.id', 'desc')->limit(6)->get();
 
         // TWITTER POSTS
 

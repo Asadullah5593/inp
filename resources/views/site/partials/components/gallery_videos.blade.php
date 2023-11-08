@@ -1,23 +1,13 @@
-@foreach($galleryVideos  as $video)
-    <div class="news_video_block">
-        <a href="{{ route('video.detail',['id'=>Crypt::encrypt($video->id)]) }}" class="img_block">
-            @if(isset($video->videoThumbnail->original_image))
-                <img src="{{asset($video->videoThumbnail->original_image)}}" alt="">
-            @endif
-        </a>
-      
-        <div class="news_video_content">
-            <a href="{{ route('video.detail',['id'=>Crypt::encrypt($video->id)]) }}" class="video_title"> {{$video->title}} </a>
-                <div class="video_basic_info">
-                    @if($video->video_url_type === "youtube_url")
-                    <span class="video_channel">@if(isset($video->ytapi->snippet->channelTitle)){{ $video->ytapi->snippet->channelTitle }} @endif</span>
-                    <div class="bottom_row">
-                        <span class="video_views"> @if(isset($video->ytapi->statistics->viewCount)){{ ($video->ytapi->statistics->viewCount) }} views @endif</span>
-                        <span class="video_uploaded"> @if(isset($video->ytapi->snippet->publishedAt)){{ time_elapsed_string($video->ytapi->snippet->publishedAt) }} @endif</span>
-                    </div>
-                    @endif
-                </div>
-        </div>
-        
+<div style="width: 100%; margin:auto">
+    <div style="display: grid;grid-template-columns: 1fr 1fr 1fr;row-gap: 1vw;column-gap: 1vw;">
+        @foreach($galleryVideos as $item)
+            <a href="{{ route('video.detail',$item->video_id) }}">
+                <div class="custom_content">
+                    <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                    <h4 class="h_black">{{ $item->title }}</h4>
+                    <p class="h_black">{{ $item->description }}</p>
+                </div>   
+            </a>                        
+        @endforeach
     </div>
-@endforeach
+</div>

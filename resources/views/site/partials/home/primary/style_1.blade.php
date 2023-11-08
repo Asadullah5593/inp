@@ -376,17 +376,11 @@
                 @else
                     @php($slug = "تصاویر" )
                 @endif
-                <div class="video_container">
-                    <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $slug])}}" >  <span class="small_i">i</span> {{ __('news') }}  {{ __('photos') }} </a></h2>
-                    <div class="news_video_btn">
-                        <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
-                    </div>
-                    <div class="news_video_inner">
-                        <div class="news_video_carousel owl-carousel">
-                            @include('site.partials.components.gallery_images')
-                        </div>
-                    </div>
+                <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $slug])}}" >  <span class="small_i">i</span> {{ __('news') }}  {{ __('photos') }} </a></h2>
+                <div class="news_video_btn">
+                    <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
                 </div>
+                    @include('site.partials.components.gallery_images')
             @endif
 
             @if(@count($galleryVideos) > 0)
@@ -398,17 +392,11 @@
                 @else
                     @php($slug = "ویڈیوز" )
                 @endif
-                <div class="video_container">
                     <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $slug])}}"> <span class="small_i">i</span> {{ __('news') }}  {{ __('videos') }} </a></h2>
                     <div class="news_video_btn">
                         <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
                     </div>
-                    <div class="news_video_inner">
-                        <div class="news_video_carousel owl-carousel">
-                            @include('site.partials.components.gallery_videos')
-                        </div>
-                    </div>
-                </div>
+                        @include('site.partials.components.gallery_videos')
             @endif
 
                 <div class="social_media_container">
