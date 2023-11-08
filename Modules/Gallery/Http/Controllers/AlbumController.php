@@ -433,27 +433,38 @@ class AlbumController extends Controller
                     $fileType = $requestImage->getClientOriginalExtension();
                     $originalImageName = date('YmdHis') . "_galleryImage_big" . rand(1, 50) . '.' . $fileType;
                     $thumbnailImageName = date('YmdHis') . "_galleryImage_thumb" . rand(1, 50) . '.' . $fileType;
+                    $customSmallImageName = date('YmdHis') . "_galleryImage_smallCustom" . rand(1, 50) . '.' . $fileType;
+                    $customMediumImageName = date('YmdHis') . "_galleryImage_mediumCustom" . rand(1, 50) . '.' . $fileType;
+                    $customLargeImageName = date('YmdHis') . "_galleryImage_largeCustom" . rand(1, 50) . '.' . $fileType;
 
                     if (strpos(php_sapi_name(), 'cli') !== false || settingHelper('default_storage') == 's3' || defined('LARAVEL_START_FROM_PUBLIC')) :
                         $directory = 'images/';
                         // dd("directory if");
                     else:
-                        dd("directory else");
                         $directory = 'public/images/';
                     endif;
 
                     $originalImageUrl       = $directory . $originalImageName;
                     $thumbnailImageUrl      = $directory . $thumbnailImageName;
+                    $smallImageUrl      = $directory . $customSmallImageName;
+                    $mediumImageUrl      = $directory . $customMediumImageName;
+                    $largeImageUrl      = $directory . $customLargeImageName;
 
                     if (settingHelper('default_storage') == 's3'):
 
                         //ogImage
                         $imgOriginal    = Image::make($requestImage)->stream();
                         $imgThumbnail   = Image::make($requestImage)->fit(100, 100)->stream();
+                        $imgSmallCustom   = Image::make($requestImage)->fit(600, 400)->stream();
+                        $imgMediumCustom   = Image::make($requestImage)->fit(1300, 450)->stream();
+                        $imgLargeCustom   = Image::make($requestImage)->fit(1920, 500)->stream();
 
                         try {
                             Storage::disk('s3')->put($originalImageUrl, $imgOriginal);
                             Storage::disk('s3')->put($thumbnailImageUrl, $imgThumbnail);
+                            Storage::disk('s3')->put($smallImageUrl, $imgSmallCustom);
+                            Storage::disk('s3')->put($mediumImageUrl, $imgMediumCustom);
+                            Storage::disk('s3')->put($largeImageUrl, $imgLargeCustom);
 
                         } catch (S3 $e) {
                             return redirect()->back()->with('error', __('something_went_wrong'));
@@ -463,10 +474,18 @@ class AlbumController extends Controller
                 //  dd($requestImage);
                         Image::make($requestImage)->save($originalImageUrl);
                         Image::make($requestImage)->fit(100, 100)->save($thumbnailImageUrl);
+                        Image::make($requestImage)->fit(600, 400)->save($smallImageUrl);
+                        Image::make($requestImage)->fit(1300, 450)->save($mediumImageUrl);
+                        Image::make($requestImage)->fit(1920, 500)->save($largeImageUrl);
+
                     endif;
 
                     $galleryImage->original_image   = str_replace("public/", "", $originalImageUrl);
                     $galleryImage->thumbnail        = str_replace("public/", "", $thumbnailImageUrl);
+                    $galleryImage->custom_small     = str_replace("public/", "", $smallImageUrl);
+                    $galleryImage->custom_medium    = str_replace("public/", "", $mediumImageUrl);
+                    $galleryImage->custom_large     = str_replace("public/", "", $largeImageUrl);
+
 
                     $galleryImage->album_id = $request->album_id;
                     $galleryImage->tab = $request->tab;
