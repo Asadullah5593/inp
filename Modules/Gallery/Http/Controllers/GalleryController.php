@@ -181,9 +181,21 @@ class GalleryController extends Controller
                         Image::make(imagecreatefromjpeg($requestImage))->fit(350, 190)->save($mediumImageUrlTwo, 80);
                         Image::make(imagecreatefromjpeg($requestImage))->fit(255, 175)->save($mediumImageUrlThree, 80);
                         Image::make(imagecreatefromjpeg($requestImage))->fit(123, 83)->save($smallImageUrl, 80);
-                        Image::make(imagecreatefromjpeg($requestImage))->fit(600, 400)->save($customSmallImageUrl, 80);
-                        Image::make(imagecreatefromjpeg($requestImage))->fit(1300, 450)->save($customMediumImageUrl, 80);
-                        Image::make(imagecreatefromjpeg($requestImage))->fit(1920, 500)->save($customLargeImageUrl, 80);
+                        // Image::make(imagecreatefromjpeg($requestImage))->fit(600, 400)->save($customSmallImageUrl, 80);
+                        // Image::make(imagecreatefromjpeg($requestImage))->fit(1300, 450)->save($customMediumImageUrl, 80);
+                        // Image::make(imagecreatefromjpeg($requestImage))->fit(1920, 500)->save($customLargeImageUrl, 80);
+                        
+                        Image::make($request->file('image'))
+                        ->resize(600, 400)
+                        ->save($customSmallImageUrl, 80);
+
+                        Image::make($request->file('image'))
+                        ->resize(1300, 450)
+                        ->save($customMediumImageUrl, 80);
+                        
+                        Image::make($request->file('image'))
+                        ->resize(1920, 500)
+                        ->save($customLargeImageUrl, 80);
 
                     //PNG, png compression
                     elseif ($fileType == 'PNG' or $fileType == 'png'):
@@ -196,9 +208,20 @@ class GalleryController extends Controller
                         Image::make(imagecreatefrompng($requestImage))->fit(350, 190)->save($mediumImageUrlTwo, 80);
                         Image::make(imagecreatefrompng($requestImage))->fit(255, 175)->save($mediumImageUrlThree, 80);
                         Image::make(imagecreatefrompng($requestImage))->fit(123, 83)->save($smallImageUrl, 80);
-                        Image::make(imagecreatefrompng($requestImage))->fit(600, 400)->save($customSmallImageUrl, 80);
-                        Image::make(imagecreatefrompng($requestImage))->fit(1300, 450)->save($customMediumImageUrl, 80);
-                        Image::make(imagecreatefrompng($requestImage))->fit(1920, 500)->save($customLargeImageUrl, 80);
+                        // Image::make(imagecreatefrompng($requestImage))->fit(600, 400)->save($customSmallImageUrl, 80);
+                        // Image::make(imagecreatefrompng($requestImage))->fit(1300, 450)->save($customMediumImageUrl, 80);
+                        // Image::make(imagecreatefrompng($requestImage))->fit(1920, 500)->save($customLargeImageUrl, 80);
+                        Image::make($request->file('image'))
+                        ->resize(600, 400)
+                        ->save($customSmallImageUrl, 80);
+
+                        Image::make($request->file('image'))
+                        ->resize(1300, 450)
+                        ->save($customMediumImageUrl, 80);
+                        
+                        Image::make($request->file('image'))
+                        ->resize(1920, 500)
+                        ->save($customLargeImageUrl, 80);
 
                     endif;
                 endif;

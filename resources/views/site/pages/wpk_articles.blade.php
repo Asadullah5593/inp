@@ -82,7 +82,9 @@ body {
             <div style="border: 1px solid #dedede;" class="custom_article_element">
                 <div class="articles_inner_top">
                     @if(isset($rows->post->image))
-                        <img style="max-width: 100%;" class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
+                     <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}">
+                        <img style="max-width: 100%;" class="articles_img" src="{{asset($rows->post->image->custom_medium_image)}}" alt="">
+                    </a>
                     @else
                         <img style="max-width: 100%;" class="articles_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
@@ -96,7 +98,7 @@ body {
 
                         </div>
                         <div class="article_lower_right">
-                            <p style="padding-bottom: 2px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                            <p style="padding-bottom: 10px; font-size: 14px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
                             <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta_custom"><span>{{ __('view_more') }}</span></a>
 
                         </div>
@@ -119,6 +121,9 @@ body {
         </div>
 
     </div>
+    <div class="pagination" style="margin-top: 25px">
+        {!! $otherPosts->links('vendor.pagination.default') !!}
+    </div>
     @endif
 </div> 
 
@@ -128,7 +133,6 @@ body {
 
 
 @endsection
-
 
 
 

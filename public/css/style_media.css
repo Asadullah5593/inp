@@ -286,7 +286,7 @@
         height: 20px;
         margin-right: 2px;
         font-size: x-small;
-        font-family: 'Avenir bold';
+        font-family: 'Avenir';
         font-weight: 400;}
 
     .footer_blocks .footer_links.social_icons {
@@ -347,10 +347,10 @@
     /* News blocks */
     .news_container{padding:0px 0px 15px;}
     .news_container .news_inner .left_col .view_secondary_cta{margin: 2px;
-        font-size: 9px;
-        line-height: 18px; font-family: 'Avenir',
-            'Roboto';}
-    .news_container .news_inner .right_col .view_secondary_cta{font-size: 11px; line-height: 15px; width:100%; margin-left:-3px;margin-right:-6px;color:#000;font-family:unset;}
+        font-size: 10px;
+        margin-right : 6px;
+        line-height: 18px; font-family: 'Avenir','Roboto';}
+    .news_container .news_inner .right_col .view_secondary_cta{font-size: 11px; width:100%; margin-top: 11px; margin-left:-3px;margin-right:4px;color:#000;font-family:unset;}
     .left_col .news_block .news_content .view_secondary_btn { top: 40px; }
     .right_col .news_block .news_content .view_secondary_btn { top: 33px; color: #000; font-family: 'Avenir' 'Roboto'; font-weight: 400;}
 /* @media screen and (min-width: 1080px) and (max-width: 1840px) {
@@ -962,7 +962,7 @@
   }
   .main_container .error_title{
       color: #fff;
-      font-family: 'Avenir bold', 'Roboto';
+      font-family: 'Avenir', 'Roboto';
       font-weight: 700;
       color: #000;
       text-transform: uppercase;
@@ -1157,4 +1157,3 @@
 @media screen and (min-width:1280px) and (max-width:1480px){
     .top_bar_block .current_status li{padding-right:0px;}
 }
-

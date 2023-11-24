@@ -263,7 +263,7 @@ class HomeController extends Controller
         ->orderBy('gallery_videos.id', 'desc')
         ->take(6)
         ->get();
-        $galleryImages = GalleryImage::leftJoin("albums","albums.id","gallery_images.album_id")->orderBy('gallery_images.id', 'desc')->limit(6)->get();
+        $galleryImages = GalleryImage::select('gallery_images.*','gallery_images.id AS main_id')->limit(6)->get();
 
         // TWITTER POSTS
 
@@ -785,9 +785,9 @@ class HomeController extends Controller
     public function getVideosCategories($category_id)
 	{
         $video = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('video_id',$category_id)->first();
-        $related_video =  GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('album_id',$video->album_id)->where('video_id','!=',$category_id)->first();
-        $related_image = GalleryImage::where('album_id', $video->album_id)->limit(1)->first();
-        $related_podcast = Audio::where('album_id', $video->album_id)->limit(1)->first();
+        $related_video =  GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('album_id', optional($video)->album_id)->where('video_id','!=',$category_id)->first();
+        $related_image = GalleryImage::where('album_id', optional($video)->album_id)->limit(1)->first();
+        $related_podcast = Audio::where('album_id', optional($video)->album_id)->limit(1)->first();
 
         $other_posts = PostCategory::with(['post', 'category'])
         ->whereHas('post', function ($query) {
@@ -806,10 +806,10 @@ class HomeController extends Controller
         $galleryVideos = GalleryVideo::orderBy('id', 'asc')->where('album_id',$category_id)->get();
         // dd($galleryVideos);
 
-        $other_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->limit(6)->orderBy('gallery_videos.id', 'desc')->get();
+        $other_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', optional($video)->id)->limit(6)->orderBy('gallery_videos.id', 'desc')->get();
         $more_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
         ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
-        ->where('gallery_videos.video_id','!=', $video->id)
+        ->where('gallery_videos.video_id','!=', optional($video)->id)
         ->limit(13)
         ->orderBy('gallery_videos.id', 'desc')
         ->get();

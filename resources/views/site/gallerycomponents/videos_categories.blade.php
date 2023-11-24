@@ -71,7 +71,7 @@
                     {{-- <p>{{$item->title}}</p> --}}
                     @if(isset($item->original_image))
                     <img class="vidimg" alt="" src="{{asset($item->original_image)}}" />
-                    <img class="vidimg" alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
+                    <!--<img class="vidimg" alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>-->
                     @else
                         <img class="vidimg" src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif

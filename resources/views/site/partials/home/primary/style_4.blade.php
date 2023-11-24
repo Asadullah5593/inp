@@ -120,7 +120,9 @@ body {
             <div style="border: 1px solid #dedede;" class="mobile_element article_mobile">
                 <div class="articles_inner_top">
                     @if(isset($rows->post->image))
-                        <img style="max-width: 100%" class="articles_img" src="{{asset($rows->post->image->original_image)}}" alt="">
+                    <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}">
+                        <img style="max-width: 100%" class="articles_img" src="{{asset($rows->post->image->custom_medium_image)}}" alt="">
+                    </a>
                     @else
                         <img style="max-width: 100%" class="articles_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
@@ -134,7 +136,7 @@ body {
                             {{-- white-space: nowrap;overflow: hidden;text-overflow: ellipsis;max-width: 90%; --}}
                         </div>
                         <div class="article_lower_right">
-                            <p style="padding-bottom: 2px;">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                            <p style="padding-bottom: 10px; font-size: 14px;">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</p>
                             <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta_custom"><span>{{ __('view_more') }}</span></a>
 
                         </div>
@@ -226,7 +228,9 @@ body {
         <div class="grid_all all_mobile">
             @foreach ($galleryImages as $item)
             <div class="custom_content">
-                <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+                <a href="{{ route('image.detail', $item->id) }}">
+
+                <!--<a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">-->
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img" style="height:14vw !important;">
                 </a>
                 <h2 class="h_black" style="font-weight: 600;">{{ $item->title }}</h2>

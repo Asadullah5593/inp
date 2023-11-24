@@ -166,7 +166,7 @@ body {
                       <h1 style="font-size: large; font-weight:600" class="h_black">{{$rows->post->title}}</h1>
                   </div>
                   <div class="article_lower_right">
-                      <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta_custom"><span>{{ __('view_more') }}</span></a>
+                    <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
                   </div>
               </div>
   
@@ -176,7 +176,7 @@ body {
                       <h6 class="p_grey">{{$rows->post->title}}</h6>
                   </div>
                   <div class="article_lower_right">
-                      <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
+                    <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta_custom"><span>{{ __('view_more') }}</span></a>
                   </div>
               </div>
           </div>

@@ -82,4 +82,3 @@ Route::group(
 );
 
 Route::get('delete_image', 'GalleryController@delete_image');
-

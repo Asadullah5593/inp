@@ -175,15 +175,6 @@ div.video_element {
   height: 100%;
 }
 
-
-.articles_img:hover {
-  transform: scale(1.1);
-
-  transition: transform 0.3s;
-}
-
-
-
 .article_lower_left {
   width: 100%;
   overflow-wrap: break-word;
