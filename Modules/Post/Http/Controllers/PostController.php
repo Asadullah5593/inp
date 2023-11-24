@@ -141,14 +141,14 @@ class PostController extends Controller
         if (strtolower(\Config::get('app.demo_mode')) == 'yes'):
             return redirect()->back()->with('error', __('You are not allowed to add/modify in demo mode.'));
         endif;
-
+// dd($request);
         Validator::make($request->all(), [
             'title'             => 'required|min:2',
             'content'           => 'required',
             'language'          => 'required',
             'category_id'       => 'required',
             'duration'          => 'nullable',
-            'audio'             => 'required',
+            // 'audio'             => 'required',
             // 'slug'           => 'nullable|min:2|unique:posts|regex:/^\S*$/u',
         ])->validate();    
 
@@ -564,7 +564,7 @@ class PostController extends Controller
             'content'           => 'required',
             'language'          => 'required',
             'category_id'       => 'required',
-            'audio'             => 'required',
+            // 'audio'             => 'required',
             'slug'              => "nullable|min:2|unique:posts,slug,{$id}",
             'duration'          => 'nullable',
 

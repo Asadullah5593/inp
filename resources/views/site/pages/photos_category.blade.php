@@ -28,11 +28,16 @@
 @endsection
 
 @section('content')
-{{-- {{ dd($galleryImage) }} --}}
+{{-- {{ dd($galleryImage->name) }} --}}
 <div class="general" >
     <div class="top_area">
-        <h1 style="font-weight:bolder;font-size: 20px;" class="h_red">{{ucwords($galleryImage->name)}}</h1>
+        @if (isset($galleryImage) && $galleryImage->name !== NULL)
+            <h1 style="font-weight:bolder;font-size: 20px;" class="h_red">{{ ucwords($galleryImage->name) }}</h1>
+        @else
+            <h1 style="font-weight:bolder;font-size: 20px;" class="h_red">{{ ucwords($galleryImage) }}</h1>
+        @endif
     </div>
+    
     @if(isset($galleryImage->video) || isset($galleryImage->original_image))
         @if(isset($galleryImage->video) && $galleryImage->is_video==1)
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
@@ -48,7 +53,11 @@
 <div class="videos_section">
     <div class="top_area">
             {{-- {{dd($galleryImage)}} --}}
+            @if (isset($galleryImage) && $galleryImage->name !== NULL)
             <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">{{ucwords($galleryImage->name)}}/ <span style="font-weight:bolder" class="h_red">photos/ </span><span class="h_red">{{ucwords($galleryImage->name)}}</span></h2>
+            @else
+            <h2 style="font-weight:bolder;font-size: 20px; justify-content:center;" class="h_black_caps">No Data Avaiable In Album</span></h2>
+            @endif
             {{-- <button class="top_btn">view page</button> --}}
         </div>
         <div class="custom_all">

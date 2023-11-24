@@ -117,7 +117,7 @@
                                 <div class="col-sm-12">
                                     <div class="form-group">
                                         <label for="post_audio" class="col-form-label"><b>Audio</b>*</label>
-                                        <input id="post_audio" name="audio" type="file" class="form-control" accept="audio/*" required>
+                                        <input id="post_audio" name="audio" type="file" class="form-control" accept="audio/*" >
                                     </div>
                                 </div>
                                 
@@ -416,7 +416,7 @@
 
                                 <div class="col-sm-12">
                                     <div class="form-group">
-                                        <!-- Large modal -->
+                                         Large modal 
                                         <div id="image_library_selection">
                                             <button type="button" id="btn_image_modal"
                                                     class="btn btn-primary btn-image-modal" data-id="3"
@@ -445,7 +445,7 @@
 
                                 <div class="col-sm-12">
                                     <div class="form-group">
-                                        <!-- Large modal -->
+                                         Large modal 
                                         <div id="image_library_selection">
                                             <button type="button" id="btn_image_modal" class="btn btn-primary btn-image-modal" data-id="4"
                                             data-toggle="modal" data-target=".image-modal-lg">{{ __('add_image') }}</button>

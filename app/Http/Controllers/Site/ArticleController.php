@@ -751,7 +751,7 @@ class ArticleController extends Controller
 					->groupBy('post_id')
 
 					->paginate('4');
-			
+
 					$breakingNewss  = Cache::rememberForever('breakingNewssAuth',function (){
 						return Post::select('id', 'slug', 'title','updated_at')->orderBy('id','desc')
 							->where('breaking',1)
@@ -780,10 +780,11 @@ class ArticleController extends Controller
 					// ->where('albums.slug',"LIKE",'%wealth%')
 					// ->get();
 
-					$galleryImages = imagesGallery::whereHas('album',function($query){
+					$galleryImages = imagesGallery::leftJoin('albums','albums.id','gallery_images.album_id')->select('albums.*', 'gallery_images.*', 'gallery_images.id as id')->whereHas('album',function($query){
 						$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
 					})
-					->orderBy('created_at','desc')
+					->where('albums.slug',"LIKE",'%wealth%')
+					->orderBy('gallery_images.created_at','desc')
 					->take(6) // Limit the results to the last 4 images
 					->get();
 
@@ -802,7 +803,7 @@ class ArticleController extends Controller
 					->leftJoin('videos','videos.id','gallery_videos.video_id')
 					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
 					->orderBy('videos.id','desc')
-					->take(10)
+					->take(200)
 					->get();
 					
 					$galleryImages = [];
@@ -816,11 +817,11 @@ class ArticleController extends Controller
 				{
 					$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
 
-					// $galleryImages = imagesGallery::get();
+					$galleryImages = imagesGallery::get();
 					
-					$galleryImages = imagesGallery::whereHas('album',function($query){
-						$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
-					})->orderBy('created_at','desc')->get();
+				// 	$galleryImages = imagesGallery::whereHas('album',function($query){
+				// 		$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+				// 	})->orderBy('created_at','desc')->get();
 					
 
 					$galleryVideos = [];
@@ -1168,17 +1169,20 @@ class ArticleController extends Controller
 					}
 					else if(str_contains(CurrentUrl(), 'xinhua-video') || str_contains(CurrentUrl(), 'xinhua-pakistan-video-service'))
 					{
-						$galleryVideos = GalleryVideo::whereHas('album',function($query){
+					    $galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
+						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')->whereHas('album',function($query){
 							$query->where('slug', 'like', '%' ."xinhua-video". '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
-						})->orderBy('id','desc')->get();
-						
+						})
+						->orderBy('gallery_videos.id','desc')->get();
 						return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));
 					}
 					else if(str_contains(unicode_urldecode(currentUrl()), 'ویڈیوسروس-شِنہوا') || str_contains(unicode_urldecode(currentUrl()), 'شِنہواپاکستان-ویڈیوسروس')) 
 					{
-						$galleryVideos = GalleryVideo::whereHas('album',function($query){
+						$galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
+						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')->whereHas('album',function($query){
 							$query->where('slug', 'like', '%' ."شِنہواپاکستان-ویڈیوسروس". '%');
-						})->orderBy('id','desc')->get();
+						})->orderBy('gallery_videos.id','desc')->get();
+						
 						
 						return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));
 					}

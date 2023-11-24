@@ -9,10 +9,10 @@
 
 @if (str_contains(currentUrl(), 'photos') || str_contains(unicode_urldecode(currentUrl()),"تصاویر") || str_contains(currentUrl(), 'photo-bank') || str_contains(unicode_urldecode(currentUrl()),"فوٹو-بینک") )
 
-        @include('site.gallerycomponents.image_categories')
+        @include('site.gallerycomponents.image')
     </div>
 @else
-    @include('site.gallerycomponents.videos_categories')
+    @include('site.gallerycomponents.video')
 @endif
 
 @endsection
@@ -21,7 +21,6 @@
 
 
 @endsection
-
 
 
 
