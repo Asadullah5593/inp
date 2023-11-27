@@ -647,12 +647,18 @@ class AlbumController extends Controller
             $albums = Album::
             whereIn('slug',['xinhua-photo-bank','شنہوا-فوٹو-بینک','xinhua-video-service','شِنہواپاکستان-ویڈیوسروس'])
             ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+    
         }else{
             $activeLang = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
             $albums = Album::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+    
         }
       
-        return view('gallery::add_gallery_video', compact('activeLang', 'albums'));
+        return view('gallery::add_gallery_video', compact('activeLang', 'albums','categories','sub_categories'));
     }
 
     public function saveVideoGallery(Request $request)
@@ -660,8 +666,10 @@ class AlbumController extends Controller
         try{
             
             Validator::make($request->all(), [
+                'category_id' => 'required',
+                'sub_category_id' => 'sometimes',
                 'title'             => 'required|min:2|unique:posts',
-                'album_id'          => 'required',
+                // 'album_id'          => 'required',
                 'slug'              => 'nullable|min:2|unique:posts|regex:/^\S*$/u',
             ])->validate();
 
@@ -698,6 +706,9 @@ class AlbumController extends Controller
             //     $galleryVideo->slug =  $request->slug;
             // }
             $galleryVideo->album_id = $request->album_id;
+            $galleryVideo->category_id = $request->category_id;
+            $galleryVideo->sub_category_id = $request->sub_category_id;
+
             $galleryVideo->language = $request->language;
             $galleryVideo->title    =  $request->title;
             $galleryVideo->description = $request->description;
