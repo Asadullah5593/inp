@@ -311,7 +311,7 @@ font-size: 20px; line-height: 28px; display:-webkit-box; -webkit-line-clamp: 1; 
     .top_bar_block .bottom_content .news_with_us,
     .top_bar_block .bottom_content .add_banner{font-size: 11px; line-height: 16px; margin-top:4px;}
 
-    .top_bar_block .bottom_content{padding-top:10px;}
+    .top_bar_block .bottom_content{padding-top:10px; float: right;}
     .top_bar_inner .logo_col .main_logo img{width:85%;}
 	header.china_header .top_bar_inner .logo_col .main_logo img{width:35%;}
     .top_bar_inner .logo_col .sub_text li .logo_btm_txt{font-size: 12px; line-height: 16px; letter-spacing: .2px;}

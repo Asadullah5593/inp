@@ -49,7 +49,8 @@
 
 <div class="general">
     <div class="custom_all">
-        @foreach ($albums as $item)
+        {{-- {{ dd($galleryImages) }} --}}
+        @foreach ($galleryImages as $item)
         {{-- {{ dd($item) }} --}}
         {{-- <div class="custom_content" >
             <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
@@ -57,10 +58,10 @@
             </a>
             <h4 class="h_black">{{ $item->title }}</h4>
         </div> --}}
-        <a href="{{ route('image.categories', $item->id) }}">
+        <a href="{{ route('site.category-name', ['category' => $item->category_id, 'slug' => $item->slug, 'category_name' => $item->category_name]) }}">
             <div class="custom_content">
-                <img src="{{ asset($item->original_image) }}" alt="{{ $item->name }}" class="video_section_img hov">
-                <h2 style="font-size: larger" class="h_black">{{ $item->name }}</h2>
+                <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img hov">
+                <h2 style="font-size: larger" class="h_black">{{ $item->sub_category_name }}</h2>
             </div>
         </a>
         @endforeach

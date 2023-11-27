@@ -164,7 +164,7 @@
                                                     <div class="image_block">
                                                         <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">
                                                             @if(isset($categoryOtherPosts[$indexCount]->image))
-                                                                <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" alt="">
+                                                                <img src="{{asset($categoryOtherPosts[$indexCount]->image->custom_medium_image)}}" alt="">
                                                             @else
                                                                 <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                                             @endif
@@ -248,7 +248,7 @@
                                                 <div class="image_block">
                                                     <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">
                                                     @if(isset($categoryOtherPosts[$indexCount]->image))
-                                                        <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" alt="">
+                                                        <img src="{{asset($categoryOtherPosts[$indexCount]->image->custom_medium_image)}}" alt="">
                                                     @else
                                                         <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                                     @endif
@@ -329,7 +329,7 @@
                                                 <div class="image_block">
                                                     <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">
                                                     @if(isset($categoryOtherPosts[$indexCount]->image))
-                                                            <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}">
+                                                            <img src="{{asset($categoryOtherPosts[$indexCount]->image->custom_medium_image)}}">
                                                     @else
                                                         <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                                     @endif

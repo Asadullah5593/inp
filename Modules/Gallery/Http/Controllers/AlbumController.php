@@ -14,6 +14,8 @@ use Modules\Gallery\Entities\Album;
 use Modules\Gallery\Entities\GalleryImage;
 use Modules\Gallery\Entities\GalleryVideo;
 use Modules\Gallery\Entities\Video;
+use Modules\Post\Entities\Category;
+use Modules\Post\Entities\SubCategory;
 use Sentinel;
 use Image;
 use File;
@@ -407,16 +409,29 @@ class AlbumController extends Controller
         }else{
         $activeLang = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
         $albums = Album::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+
         }
-        return view('gallery::add_gallery_image', compact('activeLang', 'albums'));
+        return view('gallery::add_gallery_image', compact('activeLang', 'albums','categories','sub_categories'));
     }
+
+    public function getSubCategories(Request $request)
+{
+    $category_id = $request->input('category_id');
+    
+    $subCategories = SubCategory::where('category_id', $category_id)->pluck('sub_category_name', 'id')->toArray();
+
+    return response()->json($subCategories);
+}
 
     public function saveImageGallery(Request $request)
     {
         // dd($request);
 
         Validator::make($request->all(), [
-            'album_id' => 'required',
+            'category_id' => 'required',
+            'sub_category_id' => 'required',
             'files' => 'required',
         ])->validate();
 // dd("after validating");
@@ -474,11 +489,23 @@ class AlbumController extends Controller
                 //  dd($requestImage);
                         Image::make($requestImage)->save($originalImageUrl);
                         Image::make($requestImage)->fit(100, 100)->save($thumbnailImageUrl);
-                        Image::make($requestImage)->fit(600, 400)->save($smallImageUrl);
-                        Image::make($requestImage)->fit(1300, 450)->save($mediumImageUrl);
-                        Image::make($requestImage)->fit(1920, 500)->save($largeImageUrl);
+                        Image::make($requestImage)
+                        ->resize(600, 400)
+                        ->save($smallImageUrl, 80);
+
+                        Image::make($requestImage)
+                        ->resize(1300, 450)
+                        ->save($mediumImageUrl, 80);
+                        
+                        Image::make($requestImage)
+                        ->resize(1920, 500)
+                        ->save($largeImageUrl, 80);
+                        // Image::make($requestImage)->fit(600, 400)->save($smallImageUrl);
+                        // Image::make($requestImage)->fit(1300, 450)->save($mediumImageUrl);
+                        // Image::make($requestImage)->fit(1920, 500)->save($largeImageUrl);
 
                     endif;
+                    // dd("resized");
 
                     $galleryImage->original_image   = str_replace("public/", "", $originalImageUrl);
                     $galleryImage->thumbnail        = str_replace("public/", "", $thumbnailImageUrl);
@@ -487,7 +514,9 @@ class AlbumController extends Controller
                     $galleryImage->custom_large     = str_replace("public/", "", $largeImageUrl);
 
 
-                    $galleryImage->album_id = $request->album_id;
+                    // $galleryImage->album_id = $request->album_id;
+                    $galleryImage->category_id = $request->category_id;
+                    $galleryImage->sub_category_id = $request->sub_category_id;
                     $galleryImage->tab = $request->tab;
                     $galleryImage->title = $request->title;
                     $galleryImage->description = $request->description;
