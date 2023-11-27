@@ -13,7 +13,7 @@
             <div class="news_block">
                 <div class="image_block">
                     @if(isset($post->image))
-                        <img src="{{asset($post->image->original_image)}}" alt="">
+                        <img src="{{asset($post->image->custom_large_image)}}" alt="">
                     @else
                         <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
@@ -61,7 +61,7 @@
                         <div class="relared_image">
                             <a href="{{route('news.detail',['category' => $related_posts->category->slug,'slug'=> $related_posts->post->slug]) }}">
                                 @if(isset($related_posts->post->image))
-                                    <img src="{{asset($related_posts->post->image->original_image)}}" alt="">
+                                    <img src="{{asset($related_posts->post->image->custom_small_image)}}" alt="">
                                 @else
                                     <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                 @endif

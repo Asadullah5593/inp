@@ -90,7 +90,7 @@
                                         <div class="image_block">
                                             <a href="{{ route('news.detail',['category' => $latest_posts[$indexCount]->category->slug,'slug'=> $latest_posts[$indexCount]->post->slug]) }}">
                                                 @if(isset($latest_posts[$indexCount]->post->image))
-                                                    <img src="{{asset($latest_posts[$indexCount]->post->image->original_image)}}" alt="">
+                                                    <img src="{{asset($latest_posts[$indexCount]->post->image->custom_medium_image)}}" alt="">
                                                 @else
                                                     <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                                 @endif
@@ -164,7 +164,7 @@
                                     <div class="image_block">
                                         <a href="{{ route('news.detail',['category' => $latest_posts[$indexCount]->category->slug,'slug'=> $latest_posts[$indexCount]->post->slug]) }}">
                                         @if(isset($latest_posts[$indexCount]->post->image))
-                                            <img src="{{asset($latest_posts[$indexCount]->post->image->original_image)}}" alt=""></a>
+                                            <img src="{{asset($latest_posts[$indexCount]->post->image->custom_medium_image)}}" alt=""></a>
                                         @else
                                             <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                         @endif
@@ -233,7 +233,7 @@
                                         <div class="image_block">
                                             <a href="{{ route('news.detail',['category' => $latest_posts[$indexCount]->category->slug,'slug'=> $latest_posts[$indexCount]->post->slug]) }}">
                                             @if(isset($latest_posts[$indexCount]->post->image))
-                                                    <img src="{{asset($latest_posts[$indexCount]->post->image->original_image)}}">
+                                                    <img src="{{asset($latest_posts[$indexCount]->post->image->custom_medium_image)}}">
                                             @else
                                                 <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                             @endif
@@ -274,7 +274,7 @@
                     <div class="image_block">
                         <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug])}}">
                             @if(isset($rows->post->image))
-                                <img src="{{asset($rows->post->image->original_image)}}" alt="">
+                                <img src="{{asset($rows->post->image->custom_medium_image)}}" alt="">
                             @else
                                 <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                             @endif 

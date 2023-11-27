@@ -695,6 +695,7 @@ class HomeController extends Controller
             if($option === "Photos")
             {
 				$galleryImages = GalleryImage::get();
+                // dd($galleryImages);
 
                 $data['view'] = view('site.gallerycomponents.image',compact('galleryImages'))->render();
                 return $data;

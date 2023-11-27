@@ -94,7 +94,7 @@ body {
                     <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
                             <h1 style="font-size: large ;font-weight: 600;overflow: hidden;text-overflow: ellipsis;" class="h_black">{{$rows->post->title}}</h1>
-                            <h6 class="p_grey">{{$rows->post->title}}</h6>
+                            {{-- <h6 class="p_grey">{{$rows->post->title}}</h6> --}}
 
                         </div>
                         <div class="article_lower_right">

@@ -1858,6 +1858,29 @@ text-align:center;
 .videoUrl{
 object-fit: fill;
 }
+.view_secondary_cta_custom{
+
+  font-size: 12px;
+  padding: 2px 4px;
+  /* font-weight: bolder; */
+  color: #000;
+  background-color: #d1d2d4;
+  font-weight: 400;
+  color: #000;
+  text-transform: uppercase;
+  text-transform: uppercase;
+  /* letter-spacing: -1.5px; */
+  display: inline-block;
+  letter-spacing: .5px;
+  border: 1px solid #a9a9a9;
+  margin-right: -5px;
+  display: inline-block;
+  padding-top: 3px;
+  box-sizing: border-box;
+  transition: .3s ease-in-out;
+
+  /* font-size: 11px; line-height:17px; padding: 0px 4px; border-bottom-right-radius: 0px; */
+}
 
 .top_content .current_status .separator{padding:0px 15px; color:#fff;}
 header.china_header .top_bar_inner .logo_col .main_logo img{width:35%;padding-left:10px;}

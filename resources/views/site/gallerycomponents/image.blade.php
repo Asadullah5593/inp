@@ -51,7 +51,7 @@
         @foreach ($galleryImages as $item)
         {{-- {{ dd($item) }} --}}
         <div class="custom_content" >
-            <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+            <a href="{{ route('image.detail', $item->id) }}">
                 <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
             </a>
             <h4 class="h_black">{{ $item->title }}</h4>
