@@ -18,6 +18,12 @@
     @elseif (str_contains(currentUrl(), 'photo-bank') || str_contains(unicode_urldecode(currentUrl()),"فوٹو-بینک") )
     @include('site.gallerycomponents.xinhuaimage')
         </div>
+    @elseif (str_contains(currentUrl(), 'videos') || str_contains(unicode_urldecode(currentUrl()),"ویڈیوز") )
+    @include('site.gallerycomponents.videos_categories')
+    </div>
+    @elseif (str_contains(currentUrl(), 'xinhua') || str_contains(unicode_urldecode(currentUrl()), 'شِنہوا') || str_contains(unicode_urldecode(currentUrl()), 'شنہوا'))
+    @include('site.gallerycomponents.xinhuavideo')
+    </div>
 @else
     @include('site.gallerycomponents.video')
 @endif

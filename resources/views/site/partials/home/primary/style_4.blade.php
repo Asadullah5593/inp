@@ -196,7 +196,7 @@ body {
                 <p style="padding-top: 10px;">{{ $item->description }}</p>
                 </div> --}}
 
-                <a href="{{ route('video.detail',$item->video_id) }}">
+                <a href="{{ route('video.detail',[$item->video_id,"videos_wpk"]) }}">
                     {{-- {{ dd($item) }} --}}
                     <div class="custom_content">
                       <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">

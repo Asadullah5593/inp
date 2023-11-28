@@ -102,13 +102,12 @@
 
 </div> --}}
 
-<div class="general">
+{{-- <div class="general">
     <div class="top_area">
         <h2 style="font-weight:bolder;font-size:x-large;" class="h_red">INP-WEALTHPK</h2>
     </div>
-    {{-- <img class="top_img" src="testimg.jpg" alt=""> --}}
     <img class="top_img" src="{{ asset('images/20221110170155_galleryImage_big10.jpg') }}" alt=""> 
-</div>
+</div> --}}
 
 
 <div style="margin-top: 3vw;" class="general">
@@ -116,10 +115,9 @@
 
     <div class="top_area">
     
-       
         <div style="margin-bottom: 1vw;" class="h_left">
 
-            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >INP-WEALTHPK/<span  style="font-weight:bolder;" class="h_red">VIDEO/</span>{{ $video->title }}</h2>
+            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >{{ $subCategory->sub_category_name }}/<span  style="font-weight:bolder;" class="h_red">VIDEO/</span>{{ $video->title }}</h2>
         </div>
 
         <div class="h_right">
@@ -129,7 +127,6 @@
         </div>
 
     </div>
-        
     <div class="grid_vids_one">
         <div class="vid_box_left">
             <div class="vid_element_left">
@@ -185,8 +182,8 @@
     </div>
 
     <div class="grid_vids_two">
-       
         <div class="inner_grid">
+            @if ($related_video)
             <div class="vid_highlight">
                 <video style="height: 6.5vw;"  controls>
                     <source src="{{ asset($related_video->original) }}" type="video/mp4">
@@ -195,6 +192,7 @@
                 <h6 class="h_red boldrc">VIDEOS</h6>
                 <p class="h_black boldrc">{{ $related_video->title }}</p>
             </div>
+            @endif
 
 
 
@@ -277,12 +275,9 @@
         {{-- {{ dd($more_videos) }} --}}
         @foreach ($more_videos as $item)
 
-
-
-
         <div class="image_vids_two">
             
-            <a href="{{ route('video.detail',$item->video_id) }}" data-caption="{{ $item->title }}"> 
+            <a href="{{ route('video.detail',[$item->video_id,$subCategory->slug]) }}" data-caption="{{ $item->title }}"> 
                 <img src="{{ asset($item->medium_image) }}" alt="{{ $item->title }}">
             </a>            
         </div>
