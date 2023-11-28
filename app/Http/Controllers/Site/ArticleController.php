@@ -780,13 +780,26 @@ class ArticleController extends Controller
 					// ->where('albums.slug',"LIKE",'%wealth%')
 					// ->get();
 
-					$galleryImages = imagesGallery::leftJoin('albums','albums.id','gallery_images.album_id')->select('albums.*', 'gallery_images.*', 'gallery_images.id as id')->whereHas('album',function($query){
-						$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
-					})
-					->where('albums.slug',"LIKE",'%wealth%')
-					->orderBy('gallery_images.created_at','desc')
+					// $galleryImages = imagesGallery::leftJoin('albums','albums.id','gallery_images.album_id')->select('albums.*', 'gallery_images.*', 'gallery_images.id as id')->whereHas('album',function($query){
+					// 	$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+					// })
+					// ->where('albums.slug',"LIKE",'%wealth%')
+					// ->orderBy('gallery_images.created_at','desc')
+					// ->take(6) // Limit the results to the last 4 images
+					// ->get();
+					$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+
+					$galleryImages = DB::table('sub_categories')
+					->leftJoin("categories","categories.id","sub_categories.category_id")
+					// ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+					// ->where('albums.slug',"LIKE",'%wealth%')
+					->where('category_id',$category->id)
+					->select('sub_categories.*','categories.category_name')
+					// ->orderBy('gallery_images.id', 'desc')
 					->take(6) // Limit the results to the last 4 images
+
 					->get();
+// dd($galleryImages);
 
 					$audios = DB::table('audio')->limit(6)->get();
 
