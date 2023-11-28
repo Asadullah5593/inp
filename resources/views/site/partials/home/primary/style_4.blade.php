@@ -226,14 +226,15 @@ body {
             
         </div>
         <div class="grid_all all_mobile">
+            {{-- {{ dd($galleryImages) }} --}}
             @foreach ($galleryImages as $item)
             <div class="custom_content">
-                <a href="{{ route('image.detail', $item->id) }}">
+                <a href="{{ route('site.sub_category_name_photos_wpk', ['category' => $item->category_id, 'slug' => $item->slug]) }}">
 
-                <!--<a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">-->
-                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img" style="height:14vw !important;">
+                <!--<a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->sub_category_name }}">-->
+                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img" style="height:14vw !important;">
                 </a>
-                <h2 class="h_black" style="font-weight: 600;">{{ $item->title }}</h2>
+                <h2 class="h_black" style="font-weight: 600;">{{ $item->sub_category_name }}</h2>
             </div>   
             @endforeach
         </div>
