@@ -60,7 +60,7 @@ body {
     <div class="team custom_all">
         
             @foreach($galleryVideos as $item)
-          <a href="{{ route('video.detail',$item->video_id) }}">
+          <a href="{{ route('video.detail',[$item->video_id, "videos_wpk"]) }}">
               {{-- {{ dd($item) }} --}}
               <div class="custom_content">
                 <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">

@@ -729,7 +729,7 @@ class ArticleController extends Controller
 				{
 					
 					$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
-	
+					
 					// $featuredSliderPosts = Post::where(['featured'=>'1','status' => 1,'slider' =>'1','category_id' => $category->id])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
 					$featuredSliderPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
 						$query->where(['featured'=>'1','status' => 1,'slider' =>'1','visibility'=> 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->with(['bannerImage']);
@@ -771,7 +771,7 @@ class ArticleController extends Controller
 					$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
 					->leftJoin('videos','videos.id','gallery_videos.video_id')
 					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
-					->where('albums.slug',"LIKE",'%wealth%')
+					->where('gallery_videos.category_id', $category->id)
 					->take(6)
 					->get();
 					// $galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
@@ -798,7 +798,7 @@ class ArticleController extends Controller
 				{
 					$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
 					$albums = DB::table('albums')->select('*')->get();
-
+					$sub_category = SubCategory::where('category_id', $category->id)->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
 					$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
 					->leftJoin('videos','videos.id','gallery_videos.video_id')
 					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
@@ -808,7 +808,7 @@ class ArticleController extends Controller
 					
 					$galleryImages = [];
 
-					return view('site.pages.gallery', compact('galleryVideos','slug','category','albums'));
+					return view('site.pages.gallery', compact('galleryVideos','slug','category','albums','sub_category'));
 					
 					// return view('site.pages.gallery',compact('galleryVideos','slug','galleryImages'));
 	
@@ -1022,7 +1022,6 @@ class ArticleController extends Controller
 			$locale  = Config::get('app.locale');
 
 			$language =  Language::where('code',$locale)->first();
-// dd($sub_category->id);
 			if(isset($sub_category->id))
 			{
 				$id = $sub_category->id;
@@ -1377,7 +1376,44 @@ class ArticleController extends Controller
 			return view('site.pages.404');
 		}
 	}
+	public function postByVideoCategory($category_slug,$slug)
+	{
+		// dd($category_slug);
+		// dd($category_name);
 
+		try {
+			$sub_category = SubCategory::where('slug', $slug)->where('category_id', $category_slug)->first();
+
+			$locale  = Config::get('app.locale');
+
+			$language =  Language::where('code',$locale)->first();
+			if(isset($sub_category->id))
+			{
+				$id = $sub_category->id;
+			
+					$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+
+					$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+					->leftJoin('videos','videos.id','gallery_videos.video_id')
+					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+					->where('gallery_videos.sub_category_id',$id)
+					->get();
+					// $galleryVideos = [];
+
+					$albums = DB::table('albums')->where('language','en')->select('*')->get();
+					
+					return view('site.pages.gallery', compact('galleryVideos','slug','category','albums'));
+					
+	
+			}
+			
+			
+		} catch (\Exception $e) {
+			\Log::info($e);
+			return $e->getMessage();
+			return view('site.pages.404');
+		}
+	}
 	//post by sub category
 
 	public function getReadMorePostCategory(Request $request)
@@ -1495,7 +1531,7 @@ class ArticleController extends Controller
 						$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
 						->leftJoin('videos','videos.id','gallery_videos.video_id')
 						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
-						->where('albums.slug',"LIKE",'%wealth%')
+						->where('gallery_videos.category_id', $category_id)
 						->get();
 						return view('site.pages.wpk_videos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
 					}

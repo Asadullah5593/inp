@@ -66,7 +66,7 @@
             
             <div class="vid_grid">
                 @foreach($galleryVideos as $item)
-            
+{{--             
                 <div class="vid_element_responsive">
                     @if(!empty($item->video))
                     <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
@@ -82,9 +82,16 @@
                     @endif
                 </a>
                 <h4 class="h_black">{{ $item->title }}</h4>
-                <p style="padding-top: 10px;">{{ $item->description }}</p>
             
-                </div>
+                </div> --}}       
+                <a href="{{ route('video.detail',[$item->video_id,$slug]) }}">
+                    {{-- {{ dd($item) }} --}}
+                    <div class="custom_content">
+                      <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                      <h4 class="h_black">{{ $item->title }}</h4>
+                      <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>
+                  </div>   
+                </a>
                 @endforeach
 
             </div>
