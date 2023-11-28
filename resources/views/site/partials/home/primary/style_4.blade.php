@@ -80,7 +80,7 @@ body {
 @section('content')
 @include('site.partials.breaking_news')
 
-<div class="general" >
+{{-- <div class="general" >
     <div class="top_area">
         <h1 style="font-weight:bolder;font-size:x-large;" class="h_red" >{{ucwords($category->category_name)}}</h1>
     </div>
@@ -89,24 +89,17 @@ body {
         <video class="embed-responsive-item embedded-video embedded-video-style" width="100%" loop="true" autoplay="autoplay" controls="false" muted>
             <source src="{{asset($category->video->original)}}"/>
         </video>
-        {{-- @else
-        <img class="top_img"  src="{{asset('images/20221110170155_galleryImage_big10.jpg')}}" alt="">  --}}
         @endif
     @endif
-</div>
+</div> --}}
 <div class="general" >
     <div class="top_area">
-       
-        {{-- <button class="top_btn" id="articlePageBtn">view page</button> --}}
         <div class="h_left" style="padding-bottom: 15px;">
-            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >{{ucwords($category->category_name)}}/ <span  style="font-weight:bolder;" class="h_red">articles</span></h2>
+            <h2 style="font-weight:bolder;font-size: 20px;" class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span  style="font-weight:bolder;" class="h_red">{{ __('Articles') }} </span></h2>
         </div>
-        <div class="h_right">
-            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="top_btn">view page</button> </a>
-
-
+        <div class="view_all_btn h_right">
+            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
         </div>
-
     </div>
 
 
@@ -131,7 +124,7 @@ body {
 
                     <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
-                            <h1 style="font-size: large;font-weight: 600;" class="h_black">{{$rows->post->title}}</h1>
+                            <h1 style="font-size: large;font-weight: 600;" class="secondary_title h_black">{{$rows->post->title}}</h1>
                             {{-- <h6 class="p_grey">{{$rows->post->title}}</h6> --}}
                             {{-- white-space: nowrap;overflow: hidden;text-overflow: ellipsis;max-width: 90%; --}}
                         </div>
@@ -168,11 +161,11 @@ body {
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
             <div class="h_left" style="padding-bottom: 15px;">
-                <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
+                <h2 style="font-weight:bolder;font-size: 20px;" class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">{{ __('Videos') }}</span></h2>
 
             </div>
             <div class="h_right">
-                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}"> <button class="top_btn">view page</button> </a>
+                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
             </div>
         
         </div>
@@ -217,11 +210,11 @@ body {
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
             <div class="h_left" style="padding-bottom: 15px;">
-                <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
+                <h2 style="font-weight:bolder;font-size: 20px;" class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
 
             </div>
             <div class="h_right">
-                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}"> <button class="top_btn">view page</button> </a>
+                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
             </div>
             
         </div>
@@ -252,11 +245,11 @@ body {
         <div class="podcast_section">
             <div style="margin-top:2vw;" class="top_area">
                 <div class="h_left" style="padding-bottom: 15px;">
-                    <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
+                    <h2 style="font-weight:bolder;font-size: 20px;" class="primary_title h_black_caps">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
 
                 </div>
                 <div class="h_right">
-                    <a  href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}"> <button  class="top_btn">view page</button> </a>
+                    <a  href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}"> <button  class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
                 </div>
            
             </div>

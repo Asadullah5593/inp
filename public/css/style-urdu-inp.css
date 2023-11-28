@@ -284,7 +284,7 @@ header.saudi_header .headersearch .search input::placeholder{color: #000;}
 .banner_carousel.owl-carousel .owl-dots button.active{background-color: #fff;}
 
 .primary_title{font-size: 41px; line-height: 40px; color:#000; text-transform: uppercase;text-align:right;}
-.primary_title span{color: #000; text-transform: initial; font-family:'Arabic bold', Arial, Verdana, Geneva, Helvetica, sans-serif; font-weight: 700; text-transform: uppercase;}
+.primary_title span{color: #000; text-transform: initial; font-family:'Arabic bold', Arial, Verdana, Geneva, Helvetica, sans-serif; font-weight: 500; text-transform: uppercase;}
 
 .primary_title .small_i{color: var(--primary_bg); text-transform: initial; font-family: 'Arabic bold', Arial, Verdana, Geneva, Helvetica, sans-serif; font-weight: 700; text-transform: lowecase;}
 
@@ -1902,3 +1902,38 @@ header.china_header .top_bar_inner .logo_col .main_logo img{width:35%;padding-le
 .china_version .related_news_block .related_news_content .title{font-family:'Arabic-ur-chn';}
 .china_version .related_news_block .related_news_content .badge a{font-family:'Arabic-ur-chn';}
 .china_version .news_content_inner .news_dtl .secondary_title .sub_ttl{font-family:'Arabic-ur-chn';}
+
+.top_area {
+  justify-content: space-between !important;
+}
+
+.h_right {
+  width : 8% !important;
+}
+
+.article_lower_left {
+  text-align: right;
+}
+.h_black {
+  font-weight: 500 !important;
+}
+
+.h_black_caps {
+  font-weight : 500 !important;
+}
+
+.h_red {
+  font-weight: 500 !important;
+}
+
+.top_btn {
+  font-weight : 400 !important;
+}
+
+.secondary_title_grid {
+  text-align : right;
+}
+
+.article_lower_right {
+  text-align : left !important;
+}
