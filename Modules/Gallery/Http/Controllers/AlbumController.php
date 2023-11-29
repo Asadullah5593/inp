@@ -545,14 +545,18 @@ class AlbumController extends Controller
         $activeLang         = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
         $albums             = Album::where('language', @$galleryImage->album->language)->get();
         //   $image_categories   = ImageCategory::where('album_id', $galleryImage->album_id)->get();
+        $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
 
-        return view('gallery::edit_gallery_image', compact('activeLang', 'albums','galleryImage'));
+        return view('gallery::edit_gallery_image', compact('activeLang', 'albums','galleryImage','categories','sub_categories'));
     }
 
     public function updateImage(Request $request){
         //  dd($request->all());
         Validator::make($request->all(), [
-            'album_id'  => 'required',
+            // 'album_id'  => 'required',
+            'category_id' => 'required',
+            'sub_category_id' => 'required',
             'image'     => 'mimes:jpg,JPG,JPEG,jpeg,png|max:5120',
         ])->validate();
 
@@ -629,8 +633,9 @@ class AlbumController extends Controller
         if($galleryImage->album_id != $request->album_id && $galleryImage->is_cover):
             $galleryImage->is_cover = 0;
         endif;
-
-        $galleryImage->album_id             = $request->album_id;
+        $galleryImage->category_id = $request->category_id;
+        $galleryImage->sub_category_id = $request->sub_category_id;
+        // $galleryImage->album_id             = $request->album_id;
         $galleryImage->description          = $request->description;
 
         $galleryImage->save();

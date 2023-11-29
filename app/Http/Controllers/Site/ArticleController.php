@@ -794,10 +794,10 @@ class ArticleController extends Controller
 					// ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
 					// ->where('albums.slug',"LIKE",'%wealth%')
 					->where('category_id',$category->id)
+					->whereNotIn('sub_categories.id', [63, 65, 66, 67]) // Exclude sub_categories with these IDs
 					->select('sub_categories.*','categories.category_name')
 					// ->orderBy('gallery_images.id', 'desc')
 					->take(6) // Limit the results to the last 4 images
-
 					->get();
 // dd($galleryImages);
 
@@ -1562,6 +1562,7 @@ class ArticleController extends Controller
 						// ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
 						// ->where('albums.slug',"LIKE",'%wealth%')
 						->where('category_id',$category->id)
+						->whereNotIn('sub_categories.id', [63, 65, 66, 67]) // Exclude sub_categories with these IDs
 						// ->select("gallery_images.*")
 						// ->orderBy('gallery_images.id', 'desc')
 						->get();
