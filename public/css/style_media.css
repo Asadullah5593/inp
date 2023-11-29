@@ -373,7 +373,7 @@
  
 
     .news_container .news_inner .left_col .news_block .image_block { /* height:438px;overflow: hidden; */ height: 82%; }
-    .news_block .image_block img {width: 100%; object-fit: cover; height: 100%;  width: 100%; }
+    .news_block .image_block img {width: 100%; /* object-fit: cover; */ height: 100%;  width: 100%; }
 
     /* Video block */
     .video_container{padding:8px 0px 0px;}

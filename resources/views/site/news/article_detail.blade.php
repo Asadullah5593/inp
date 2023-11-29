@@ -8,7 +8,7 @@
             <div class="news_block">
                 <div class="image_block">
                     @if(isset($post->image))
-                        <img src="{{asset($post->image->custom_large_image)}}" alt="">
+                        <img src="{{asset($post->image->custom_medium_image)}}" alt="">
                     @else
                         <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
