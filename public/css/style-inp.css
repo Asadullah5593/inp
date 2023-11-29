@@ -1504,6 +1504,9 @@ div#main-menu2 { border-bottom: none; }
                 width: 100%;
                 margin-bottom:0;
             }
+            .view_secondary_cta_custom {
+              font-size : 9px !important;
+            }
         }
             
 
