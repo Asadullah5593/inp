@@ -737,8 +737,10 @@ class AlbumController extends Controller
         $galleryVideo       = GalleryVideo::findOrfail($id);
         $activeLang         = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
         $albums             = Album::where('language', @$galleryVideo->album->language)->get();
+        $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
 
-        return view('gallery::edit_gallery_video', compact('activeLang', 'albums','galleryVideo'));
+        return view('gallery::edit_gallery_video', compact('activeLang', 'albums','galleryVideo','categories','sub_categories'));
     }
 
     public function updateVideo(Request $request){
@@ -747,7 +749,9 @@ class AlbumController extends Controller
             
             Validator::make($request->all(), [
                 'title'             => 'required|min:2',
-                'album_id'          => 'required',
+                'category_id' => 'required',
+                'sub_category_id' => 'sometimes',
+                // 'album_id'          => 'required',
                 // 'slug'              => 'nullable|min:2|unique:posts|regex:/^\S*$/u',
                 'gallery_video'     => 'required',
             ])->validate();
@@ -782,6 +786,9 @@ class AlbumController extends Controller
                 $galleryVideo->slug =  $request->slug;
             }
             $galleryVideo->album_id = $request->album_id;
+            $galleryVideo->category_id = $request->category_id;
+            $galleryVideo->sub_category_id = $request->sub_category_id;
+
             $galleryVideo->title    =  $request->title;
             $galleryVideo->description    =  $request->description;
             $galleryVideo->disk     = settingHelper('default_storage');

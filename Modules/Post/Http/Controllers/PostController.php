@@ -155,7 +155,7 @@ class PostController extends Controller
         if(isset($request->featured))
         {
             Validator::make($request->all(), [
-                'banner_image_id' => 'required',
+                'banner_image_id' => 'sometimes',
             ])->validate();
         }
 
@@ -574,7 +574,7 @@ class PostController extends Controller
         if(isset($request->featured))
         {
             Validator::make($request->all(), [
-                'banner_image_id' => 'required',
+                'banner_image_id' => 'sometimes',
             ])->validate();
         }
 

@@ -120,31 +120,48 @@ body {
                         <img style="max-width: 100%" class="articles_img" src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
                 </div>
-                <div style="padding: 1vw;"  class="article_inner_bottom">
 
-                    <div style="justify-content: space-evenly;" class="flex">
+
+
+                <div class="article_inner_bottom">
+                    <div>
+                        <div style="display: flex; justify-content: space-between;" class="article_lower_left">
+                            <h2 style="margin-left:8px; width:100%;" class="secondary_title"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;">{{$rows->post->title}}</a></h2>
+
+                            {{-- <h2 style="margin-left:8px;" class="secondary_title"><a style="overflow: hidden; text-overflow:ellipsis; width:85%;">{{$rows->post->title}}</a></h2> --}}
+                            <span style="padding-top: 7px; font-size:11px; width: 11.5%;" class="date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>
+                        </div>
+                        <div class="view_secondary_btn">
+                            <a style="float: right; margin-bottom:5px;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                        </div> 
+                    </div>
+                </div>
+
+
+
+                {{-- <div style="padding: 1vw;"  class="article_inner_bottom"> --}}
+
+                    {{-- <div style="justify-content: space-evenly;" class="flex">
                         <div class="article_lower_left">
                             <h1 style="font-size: large;font-weight: 600;" class="secondary_title h_black">{{$rows->post->title}}</h1>
-                            {{-- <h6 class="p_grey">{{$rows->post->title}}</h6> --}}
-                            {{-- white-space: nowrap;overflow: hidden;text-overflow: ellipsis;max-width: 90%; --}}
                         </div>
                         <div class="article_lower_right">
                             <p style="padding-bottom: 10px; font-size: 14px;">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</p>
                             <a href="{{route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta_custom"><span>{{ __('view_more') }}</span></a>
 
                         </div>
-                    </div>
+                    </div> --}}
 
 
                     {{-- <div style="justify-content: space-between;" class="flex">
                         <div class="article_lower_left">
                             <h6 class="p_grey">{{$rows->post->title}}</h6>
-                        </div> --}}
-                        {{-- <div class="article_lower_right">
+                        </div>
+                        <div class="article_lower_right">
                             <p class="h_black">{{date('M d, y', strtotime($rows->post->created_at))}}</p>
-                        </div> --}}
-                    {{-- </div> --}}
-                </div>
+                        </div>
+                    </div>
+                </div> --}}
             </div>
 
             @endif
