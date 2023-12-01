@@ -671,7 +671,7 @@ class AlbumController extends Controller
         try{
             
             Validator::make($request->all(), [
-                'category_id' => 'required',
+                'category_id' => 'sometimes',
                 'sub_category_id' => 'sometimes',
                 'title'             => 'required|min:2|unique:posts',
                 // 'album_id'          => 'required',
