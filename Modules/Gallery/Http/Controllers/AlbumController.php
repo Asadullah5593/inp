@@ -431,6 +431,7 @@ class AlbumController extends Controller
 
         Validator::make($request->all(), [
             'category_id' => 'required',
+            'album_id' => 'sometimes',
             'sub_category_id' => 'required',
             'files' => 'required',
         ])->validate();
@@ -514,7 +515,7 @@ class AlbumController extends Controller
                     $galleryImage->custom_large     = str_replace("public/", "", $largeImageUrl);
 
 
-                    // $galleryImage->album_id = $request->album_id;
+                    $galleryImage->album_id = $request->album_id;
                     $galleryImage->category_id = $request->category_id;
                     $galleryImage->sub_category_id = $request->sub_category_id;
                     $galleryImage->tab = $request->tab;
@@ -554,7 +555,7 @@ class AlbumController extends Controller
     public function updateImage(Request $request){
         //  dd($request->all());
         Validator::make($request->all(), [
-            // 'album_id'  => 'required',
+            'album_id'  => 'sometimes',
             'category_id' => 'required',
             'sub_category_id' => 'required',
             'image'     => 'mimes:jpg,JPG,JPEG,jpeg,png|max:5120',
@@ -635,7 +636,7 @@ class AlbumController extends Controller
         endif;
         $galleryImage->category_id = $request->category_id;
         $galleryImage->sub_category_id = $request->sub_category_id;
-        // $galleryImage->album_id             = $request->album_id;
+        $galleryImage->album_id             = $request->album_id;
         $galleryImage->description          = $request->description;
 
         $galleryImage->save();
@@ -674,7 +675,7 @@ class AlbumController extends Controller
                 'category_id' => 'sometimes',
                 'sub_category_id' => 'sometimes',
                 'title'             => 'required|min:2|unique:posts',
-                // 'album_id'          => 'required',
+                'album_id'          => 'sometimes',
                 'slug'              => 'nullable|min:2|unique:posts|regex:/^\S*$/u',
             ])->validate();
 
@@ -751,7 +752,7 @@ class AlbumController extends Controller
                 'title'             => 'required|min:2',
                 'category_id' => 'required',
                 'sub_category_id' => 'sometimes',
-                // 'album_id'          => 'required',
+                'album_id'          => 'required',
                 // 'slug'              => 'nullable|min:2|unique:posts|regex:/^\S*$/u',
                 'gallery_video'     => 'required',
             ])->validate();

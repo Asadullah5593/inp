@@ -100,7 +100,7 @@
                                             </select>
                                         </div>
                                     </div>
-                                    {{-- <div class="col-sm-12">
+                                    <div class="col-sm-12">
                                         <div class="form-group">
                                             <label for="album_id">{{ __('album') }} *</label>
                                             <select class="form-control dynamic-album-tab" id="album_id" name="album_id"
@@ -112,7 +112,7 @@
                                                 @endforeach
                                             </select>
                                         </div>
-                                    </div> --}}
+                                    </div>
                                     <div class="col-sm-12">
                                         <div class="form-group">
                                             <label for="tab">{{ __('tab') }} </label>
