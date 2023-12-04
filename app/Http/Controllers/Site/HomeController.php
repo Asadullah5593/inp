@@ -729,11 +729,15 @@ class HomeController extends Controller
     public function getVideoDetail($id, $slug)
     {
         try{
+            $subCategory =  SubCategory::where('slug', $slug)->first();
+            
             $video = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('video_id',$id)->first();
-            $other_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->limit(6)->orderBy('gallery_videos.id', 'desc')->get();
-            $galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->limit(10)->orderBy('gallery_videos.id', 'desc')->get();
+            
+            $other_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->where('gallery_videos.sub_category_id',$subCategory->id)->limit(6)->orderBy('gallery_videos.id', 'desc')->get();
+            
+            $galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->where('gallery_videos.sub_category_id',$subCategory->id)->limit(10)->orderBy('gallery_videos.id', 'desc')->get();
 
-            $related_video =  GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('album_id',$video->album_id)->where('video_id','!=',$id)->first();
+            $related_video =  GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('album_id',$video->album_id)->where('gallery_videos.sub_category_id',$subCategory->id)->where('video_id','!=',$id)->first();
             $related_image = GalleryImage::where('album_id', $video->album_id)->limit(1)->first();
             
             $related_podcast = Audio::where('album_id', $video->album_id)->limit(1)->first();
@@ -752,12 +756,11 @@ class HomeController extends Controller
             $more_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
             ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
             ->where('gallery_videos.video_id','!=', $video->id)
+            ->where('gallery_videos.sub_category_id',$subCategory->id)
             ->limit(13)
             ->orderBy('gallery_videos.id', 'desc')
             ->get();
-            
-            $subCategory =  SubCategory::where('slug', $slug)->first();
-            
+
             return view('gallery::video_detail',compact('video','other_videos','galleryVideos','related_image','related_podcast','related_video','other_posts','more_videos','subCategory'));
         }
         catch (\Exception $e) {
