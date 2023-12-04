@@ -120,11 +120,11 @@
             <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >{{ $subCategory->sub_category_name }}/<span  style="font-weight:bolder;" class="h_red">VIDEO/</span>{{ $video->title }}</h2>
         </div>
 
-        <div class="h_right">
+        {{-- <div class="h_right">
             <a href="#"> <button  style="padding-top: 5px;"  class="top_btn">view page</button> </a>
 
 
-        </div>
+        </div> --}}
 
     </div>
     <div class="grid_vids_one">
