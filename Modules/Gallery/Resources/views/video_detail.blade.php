@@ -60,7 +60,7 @@
   .vid_element_left video{
     height: 30vh !important;
   }
-    .vid_highlight video{
+  .vid_highlight video{
     height: 10vh !important;
   }
 }
@@ -192,7 +192,7 @@
 
     <div style="width: 64%;">
         <h1 style="font-weight:bolder;font-size:x-large;" class="h_black">{{ $video->title }}</h1>
-        <br>
+        {{-- <br> --}}
         <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">{{ $video->description }}</p>
     </div>
 

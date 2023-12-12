@@ -427,7 +427,6 @@ class AlbumController extends Controller
 
     public function saveImageGallery(Request $request)
     {
-        // dd($request);
 
         Validator::make($request->all(), [
             'category_id' => 'required',
@@ -435,7 +434,7 @@ class AlbumController extends Controller
             'sub_category_id' => 'required',
             'files' => 'required',
         ])->validate();
-// dd("after validating");
+            // dd("after validating");
         if ($request->hasFile('files')):
             try {
                 // dd("inside if block try");
@@ -443,7 +442,7 @@ class AlbumController extends Controller
                 $images = $request->file('files');
 
                 foreach ($images as $requestImage):
-// dd("inside foreach");
+            // dd("inside foreach");
                     $galleryImage = new GalleryImage();
 
                     $fileType = $requestImage->getClientOriginalExtension();
@@ -487,7 +486,6 @@ class AlbumController extends Controller
                         }
                     elseif (settingHelper('default_storage') == 'local'):
 
-                //  dd($requestImage);
                         Image::make($requestImage)->save($originalImageUrl);
                         Image::make($requestImage)->fit(100, 100)->save($thumbnailImageUrl);
                         Image::make($requestImage)
@@ -552,7 +550,7 @@ class AlbumController extends Controller
                     $galleryImage->disk = settingHelper('default_storage');
                     // dd("about to save",$galleryImage);
                     $galleryImage->save();
-// dd("saved");
+            // dd("saved");
                 endforeach;
                 // dd("saved");
 
@@ -779,7 +777,7 @@ class AlbumController extends Controller
                 'title'             => 'required|min:2',
                 'category_id' => 'required',
                 'sub_category_id' => 'sometimes',
-                'album_id'          => 'required',
+                'album_id'          => 'sometimes',
                 // 'slug'              => 'nullable|min:2|unique:posts|regex:/^\S*$/u',
                 'gallery_video'     => 'required',
             ])->validate();

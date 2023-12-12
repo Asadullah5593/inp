@@ -242,6 +242,12 @@ div.video_element {
   .podcast_img {
     width: 100%;
   }
+  .general {
+    width: 90%;
+  }
+  .video_section_img {
+    height: 100% !important;
+  }
 }
 
 @media screen and (max-width: 1245px) {

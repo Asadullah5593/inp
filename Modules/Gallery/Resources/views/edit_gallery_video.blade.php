@@ -97,7 +97,7 @@
                                         <div class="form-group">
                                             <label for="album_id">{{ __('album') }} *</label>
                                             <select class="form-control dynamic-album-tab" id="album_id" name="album_id"
-                                                    required data-dependent="album_tab">
+                                                     data-dependent="album_tab">
                                                 <option value="">{{ __('select_album') }}</option>
                                                 @foreach ($albums as $album)
                                                     <option @if(@$galleryVideo->album_id == $album->id) Selected

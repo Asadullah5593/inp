@@ -242,7 +242,7 @@ body {
                 <a href="{{ route('site.sub_category_name_photos_wpk', ['category' => $item->category_id, 'slug' => $item->slug]) }}">
 
                 <!--<a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->sub_category_name }}">-->
-                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img" style="height:14vw !important;">
+                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img" style="height:14vw">
                 </a>
                 <h2 class="h_black" style="font-weight: 600;">{{ $item->sub_category_name }}</h2>
             </div>   
