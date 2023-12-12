@@ -41,8 +41,13 @@ Route::group(
 			Route::get('site-switch-langauge', 'CommentController@switchLanguage');
 			Route::get('mode-change', 'CommentController@modeChange');
 			Route::get('category/{slug}','ArticleController@postByCategory')->name('site.category');
+			Route::get('category-name/{category}/{slug}/{category_name}','ArticleController@postByCategoryName')->name('site.category-name');
 			
+			Route::get('subCategory/{category}/{slug}','ArticleController@postByVideoCategory')->name('site.video-category');
+
 			Route::get('sub-category/{category}/{slug}','ArticleController@postBySubCategory')->name('site.sub-category');
+			Route::get('sub_category_name_photos_wpk/{category}/{slug}','ArticleController@postBySubCategoryName')->name('site.sub_category_name_photos_wpk');
+
 			Route::get('get-read-more-post-subcategory','ArticleController@getPostSubcategory');
 			Route::get('get-read-more-post-category','ArticleController@getReadMorePostCategory');
 			Route::get('tags/{slug}','ArticleController@postByTags')->name('site.tags');
@@ -128,7 +133,7 @@ Route::group(
 
 		Route::get('/social-media-share', 'SocialShareButtonsController@ShareWidget')->name('social-media-share');
 		
-		Route::get('video-detail/{id}', 'HomeController@getVideoDetail')->name('video.detail');
+		Route::get('video-detail/{id}/{slug}', 'HomeController@getVideoDetail')->name('video.detail');
 		Route::get('image-detail/{id}', 'HomeController@getImageDetail')->name('image.detail');
 		Route::get('images-categories/{id}', 'HomeController@getImagesCategories')->name('image.categories');
 		Route::get('videos-categories/{id}', 'HomeController@getVideosCategories')->name('video.categories');

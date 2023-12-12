@@ -106,6 +106,27 @@
                                             </select>
                                         </div>
                                     </div>
+
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label for="category_id">{{ __('category') }} *</label>
+                                            <select class="form-control dynamic-album-tab" id="category_id" name="category_id" required data-dependent="category_tab">
+                                                <option value="">{{ __('select_category') }}</option>
+                                                @foreach ($categories as $category)
+                                                    <option value="{{ $category->id }}">{{ $category->category_name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label for="sub_category_id">{{ __('sub_category') }}</label>
+                                            <select class="form-control dynamic-album-tab" id="sub_category_id" name="sub_category_id" required data-dependent="sub_category_tab">
+                                                <option value="">{{ __('select_sub_category') }}</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                     <div class="col-sm-12">
                                         <div class="form-group">
                                             <input type="hidden" name="gallery_video" value="{{$galleryVideo->id}}">
@@ -295,6 +316,34 @@
             let element = $(this).parents('.add-new-page');
             //element.remove(1000);
             element.hide("slow", function(){ $(this).remove(); })
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            // On change of category dropdown
+            $('#category_id').change(function () {
+                var categoryId = $(this).val();
+    
+                // Make an AJAX request to fetch sub-categories
+                $.ajax({
+                    url: '{{ route('getSubCategories') }}', // Update this route to your actual route
+                    type: 'POST',
+                    data: {
+                        'category_id': categoryId,
+                        '_token': '{{ csrf_token() }}'
+                    },
+                    dataType: 'json',
+                    success: function (data) {
+                        // Clear existing options in the sub-category dropdown
+                        $('#sub_category_id').empty();
+    
+                        // Add new options based on the response
+                        $.each(data, function (key, value) {
+                            $('#sub_category_id').append('<option value="' + key + '">' + value + '</option>');
+                        });
+                    }
+                });
+            });
         });
     </script>
     @endsection

@@ -66,27 +66,32 @@
             
             <div class="vid_grid">
                 @foreach($galleryVideos as $item)
-            
-                <a href="{{ route('video.detail',$item->video_id) }}">
-                    <div class="vid_element_responsive">
-                    {{-- @if(!empty($item->video))
+{{--             
+                <div class="vid_element_responsive">
+                    @if(!empty($item->video))
                     <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
                     @else
-                    < href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
-                    @endif  --}}
-                    {{-- <p>{{$item->title}}</p> --}}
+                    <a href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
+                    @endif 
+                    <p>{{$item->title}}</p>
                     @if(isset($item->original_image))
-                    <img class="vidimg" alt="" src="{{asset($item->original_image)}}" />
-                    <img class="vidimg" alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
+                    <img alt="" src="{{asset($item->original_image)}}" />
+                    <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
                     @else
-                        <img class="vidimg" src="{{asset('images/default-post-image.jpg')}}" alt="">
+                    <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
-                
+                </a>
                 <h4 class="h_black">{{ $item->title }}</h4>
-                <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>
             
-                </div>
-            </a>
+                </div> --}}       
+                <a href="{{ route('video.detail',[$item->video_id,$slug]) }}">
+                    {{-- {{ dd($item) }} --}}
+                    <div class="custom_content">
+                      <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                      <h4 class="h_black">{{ $item->title }}</h4>
+                      <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>
+                  </div>   
+                </a>
                 @endforeach
 
             </div>

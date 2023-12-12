@@ -43,6 +43,7 @@ Route::group(
                 Route::post('add-album', 'AlbumController@addAlbum')->name('add-album')->middleware('permissionCheck:album_write');
                 Route::get('edit-album/{id}', 'AlbumController@editAlbum')->name('edit-album')->middleware('permissionCheck:album_write');
                 Route::post('update-album', 'AlbumController@updateAlbum')->name('update-album')->middleware('permissionCheck:album_write');
+                Route::post('/get-sub-categories', 'AlbumController@getSubCategories')->name('getSubCategories');
 
 //                Route::get('album-categories', 'AlbumController@categories')->name('album-categories')->middleware('permissionCheck:album_read');
 //                Route::post('add-album-category', 'AlbumController@addCategory')->name('add-album-category')->middleware('permissionCheck:album_write');
@@ -82,4 +83,3 @@ Route::group(
 );
 
 Route::get('delete_image', 'GalleryController@delete_image');
-

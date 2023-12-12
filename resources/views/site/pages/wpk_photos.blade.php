@@ -49,20 +49,20 @@
 </div>
 
 
-{{-- {{dd($galleryImages)}} --}}
+{{-- {{dd($subCategory)}} --}}
     <div class="videos_section">
         <div class="top_area">
             {{-- <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2> --}}
-            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos </span></h2>
+            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos/ {{ $subCategory->sub_category_name }} </span></h2>
 
             {{-- <button class="top_btn">view page</button> --}}
         </div>
         <div class="custom_all">
             @foreach ($galleryImages as $item)
-            <a href="{{ route('image.categories', $item->id) }}">
+            <a href="{{ route('image.detail', $item->id) }}">
                 <div class="custom_content">
-                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img hov">
-                    <h2 style="font-size: larger" class="h_black">{{ $item->title }}</h2>
+                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img ">
+                    <h2 style="font-size: medium" class="h_black">{{ $item->title }}</h2>
                 </div>   
             </a>
             @endforeach

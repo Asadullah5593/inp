@@ -50,18 +50,18 @@
     <div class="custom_all">
         @foreach ($galleryImages as $item)
         {{-- {{ dd($item) }} --}}
-        {{-- <div class="custom_content" >
-            <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}">
+        <div class="custom_content" >
+            <a href="{{ route('image.detail', $item->id) }}">
                 <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
             </a>
             <h4 class="h_black">{{ $item->title }}</h4>
-        </div> --}}
-        <a href="{{ route('image.categories', $item->id) }}">
-            <div class="custom_content">
-                <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img hov">
-                <h2 style="font-size: larger" class="h_black">{{ $item->title }}</h2>
-            </div>
-        </a>
+        </div> 
+        <!--<a href="{{ route('image.categories', $item->id) }}">-->
+        <!--    <div class="custom_content">-->
+        <!--        <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img hov">-->
+        <!--        <h2 style="font-size: larger" class="h_black">{{ $item->title }}</h2>-->
+        <!--    </div>-->
+        <!--</a>-->
         @endforeach
     </div>
 </div>

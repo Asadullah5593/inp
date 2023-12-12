@@ -59,26 +59,32 @@
         <div class="general">
             
             <div class="vid_grid">
-                @foreach($albums as $item)
+                @foreach($sub_category as $item)
             
-                <a href="{{ route('video.categories',$item->id) }}">
-                    <div class="vid_element_responsive">
+                {{-- <a href="{{ route('video.categories',$item->id) }}">
+                    <div class="vid_element_responsive"> --}}
                     {{-- @if(!empty($item->video))
                     <a data-fancybox="video-gallery" href="{{asset($item->original)}}"  id="openPopUp" class="profile pop">
                     @else
                     < href="#popUp" data-title="{{$item->title}}" data-video-url="" id="openPopUp" class="profile pop">
                     @endif  --}}
                     {{-- <p>{{$item->title}}</p> --}}
-                    @if(isset($item->original_image))
-                    <img class="vidimg" alt="" src="{{asset($item->original_image)}}" />
-                    <img class="vidimg" alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
-                    @else
+                    {{-- @if(isset($item->original_image))
+                    <img class="vidimg" alt="" src="{{asset($item->original_image)}}" /> --}}
+                    <!--<img class="vidimg" alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>-->
+                    {{-- @else
                         <img class="vidimg" src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
                 
                 <h4 class="h_black">{{ $item->name }}</h4>
                 <p class="h_black" style="padding-top: 10px;">{{ $item->name }}</p>
             
+                </div>
+            </a> --}}
+            <a href="{{ route('site.video-category', ['category' => $item->category_id, 'slug' => $item->slug]) }}">
+                <div class="custom_content">
+                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img hov">
+                    <h2 style="font-size: larger" class="h_black">{{ $item->sub_category_name }}</h2>
                 </div>
             </a>
                 @endforeach

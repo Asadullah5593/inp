@@ -33,8 +33,11 @@
 
     <div class="top_area">
         <div style="margin-bottom: 1vw;" class="h_left">
-
-            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >INP-WEALTHPK/<span  style="font-weight:bolder;" class="h_red">VIDEO/</span>{{ $galleryVideo->title }}</h2>
+            @if (isset($galleryVideo) && $galleryVideo->title !== NULL)
+                <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >INP-WEALTHPK/<span  style="font-weight:bolder;" class="h_red">VIDEO/</span>{{ $galleryVideo->title }}</h2>
+            @else
+                <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >INP-WEALTHPK/<span  style="font-weight:bolder;" class="h_red">VIDEO/</span>{{ $galleryVideo }}</h2>
+            @endif
         </div>
         <div class="h_right">
             <a href="#"> <button  style="padding-top: 5px;"  class="top_btn">view page</button> </a>
@@ -44,11 +47,20 @@
     <div class="grid_vids_one">
         <div class="vid_box_left">
             <div class="vid_element_left">
-                <video style="width: 100%;height:25vw;" controls>
-                    <source src="{{ asset($galleryVideo->original) }}" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-                <br>
+                @if (isset($galleryVideo) && $galleryVideo->original !== NULL)
+                    <video style="width: 100%;height:25vw;" controls>
+                        <source src="{{ asset($galleryVideo->original) }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <br>
+                @else
+                    <video style="width: 100%;height:25vw;" controls>
+                        <source src="{{ asset($galleryVideo) }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <br>
+                @endif
+
             </div>
         </div>
 
@@ -68,9 +80,15 @@
     </div>
 
     <div style="width: 64%;">
-        <h1 style="font-weight:bolder;font-size:x-large;" class="h_black">{{ $video->title }}</h1>
-        <br>
-        <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">{{ $video->description }}</p>
+        @if (isset($video) && $video->title !== NULL)
+            <h1 style="font-weight:bolder;font-size:x-large;" class="h_black">{{ $video->title }}</h1>
+            <br>
+            <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">{{ $video->description }}</p>
+        @else
+            <h1 style="font-weight:bolder;font-size:x-large;" class="h_black">{{ $video }}</h1>
+            <br>
+            <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">{{ $video }}</p>
+        @endif
     </div>
 
     <div class="section_two_heading">
@@ -89,17 +107,37 @@
        
         <div class="inner_grid">
             <div class="vid_highlight">
-                <video style="height: 6.5vw;"  controls>
-                    <source src="{{ asset($related_video->original) }}" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
+                @if (isset($related_video) && $related_video->original !== NULL)
+                    <video style="height: 6.5vw;"  controls>
+                        <source src="{{ asset($related_video->original) }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                @else
+                    <video style="height: 6.5vw;"  controls>
+                        <source src="{{ asset($related_video) }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                @endif
                 <h6 class="h_red boldrc">VIDEOS</h6>
-                <p class="h_black boldrc">{{ $related_video->title }}</p>
+                @if (isset($related_video) && $related_video->title !== NULL)
+                    <p class="h_black boldrc">{{ $related_video->title }}</p>
+                @else
+                    <p class="h_black boldrc">{{ $related_video }}</p>
+                @endif
+
             </div>
             <div class="vid_highlight">
-                <img class="related_content_img" src="{{ asset($related_image->original_image) }}" alt="">
+                @if (isset($related_image) && $related_image->original_image !== NULL)
+                    <img class="related_content_img" src="{{ asset($related_image->original_image) }}" alt="">
+                @else
+                    <img class="related_content_img" src="" alt="">
+                @endif
                 <h6 class="h_red boldrc">PHOTOS</h6>
-                <p class="h_black boldrc">{{ $related_image->title }}</p>
+                @if (isset($related_image) && $related_image->title !== NULL)
+                    <p class="h_black boldrc">{{ $related_image->title }}</p>
+                @else
+                    <p class="h_black boldrc"></p>
+                @endif
             </div>
 
             <div class="vid_highlight">

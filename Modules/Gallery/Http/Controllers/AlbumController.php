@@ -14,6 +14,8 @@ use Modules\Gallery\Entities\Album;
 use Modules\Gallery\Entities\GalleryImage;
 use Modules\Gallery\Entities\GalleryVideo;
 use Modules\Gallery\Entities\Video;
+use Modules\Post\Entities\Category;
+use Modules\Post\Entities\SubCategory;
 use Sentinel;
 use Image;
 use File;
@@ -407,16 +409,30 @@ class AlbumController extends Controller
         }else{
         $activeLang = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
         $albums = Album::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+
         }
-        return view('gallery::add_gallery_image', compact('activeLang', 'albums'));
+        return view('gallery::add_gallery_image', compact('activeLang', 'albums','categories','sub_categories'));
     }
+
+    public function getSubCategories(Request $request)
+{
+    $category_id = $request->input('category_id');
+    
+    $subCategories = SubCategory::where('category_id', $category_id)->pluck('sub_category_name', 'id')->toArray();
+
+    return response()->json($subCategories);
+}
 
     public function saveImageGallery(Request $request)
     {
         // dd($request);
 
         Validator::make($request->all(), [
-            'album_id' => 'required',
+            'category_id' => 'required',
+            'album_id' => 'sometimes',
+            'sub_category_id' => 'required',
             'files' => 'required',
         ])->validate();
 // dd("after validating");
@@ -433,27 +449,38 @@ class AlbumController extends Controller
                     $fileType = $requestImage->getClientOriginalExtension();
                     $originalImageName = date('YmdHis') . "_galleryImage_big" . rand(1, 50) . '.' . $fileType;
                     $thumbnailImageName = date('YmdHis') . "_galleryImage_thumb" . rand(1, 50) . '.' . $fileType;
+                    $customSmallImageName = date('YmdHis') . "_galleryImage_smallCustom" . rand(1, 50) . '.' . $fileType;
+                    $customMediumImageName = date('YmdHis') . "_galleryImage_mediumCustom" . rand(1, 50) . '.' . $fileType;
+                    $customLargeImageName = date('YmdHis') . "_galleryImage_largeCustom" . rand(1, 50) . '.' . $fileType;
 
                     if (strpos(php_sapi_name(), 'cli') !== false || settingHelper('default_storage') == 's3' || defined('LARAVEL_START_FROM_PUBLIC')) :
                         $directory = 'images/';
                         // dd("directory if");
                     else:
-                        dd("directory else");
                         $directory = 'public/images/';
                     endif;
 
                     $originalImageUrl       = $directory . $originalImageName;
                     $thumbnailImageUrl      = $directory . $thumbnailImageName;
+                    $smallImageUrl      = $directory . $customSmallImageName;
+                    $mediumImageUrl      = $directory . $customMediumImageName;
+                    $largeImageUrl      = $directory . $customLargeImageName;
 
                     if (settingHelper('default_storage') == 's3'):
 
                         //ogImage
                         $imgOriginal    = Image::make($requestImage)->stream();
                         $imgThumbnail   = Image::make($requestImage)->fit(100, 100)->stream();
+                        $imgSmallCustom   = Image::make($requestImage)->fit(600, 400)->stream();
+                        $imgMediumCustom   = Image::make($requestImage)->fit(1300, 450)->stream();
+                        $imgLargeCustom   = Image::make($requestImage)->fit(1920, 500)->stream();
 
                         try {
                             Storage::disk('s3')->put($originalImageUrl, $imgOriginal);
                             Storage::disk('s3')->put($thumbnailImageUrl, $imgThumbnail);
+                            Storage::disk('s3')->put($smallImageUrl, $imgSmallCustom);
+                            Storage::disk('s3')->put($mediumImageUrl, $imgMediumCustom);
+                            Storage::disk('s3')->put($largeImageUrl, $imgLargeCustom);
 
                         } catch (S3 $e) {
                             return redirect()->back()->with('error', __('something_went_wrong'));
@@ -463,12 +490,61 @@ class AlbumController extends Controller
                 //  dd($requestImage);
                         Image::make($requestImage)->save($originalImageUrl);
                         Image::make($requestImage)->fit(100, 100)->save($thumbnailImageUrl);
+                        Image::make($requestImage)
+                        ->resize(600, 400)
+                        ->save($smallImageUrl, 80);
+
+
+
+                        $image = Image::make($requestImage);
+                        $image->resize(1300, 450, function ($constraint) {
+                            $constraint->aspectRatio();
+                        });
+                        $image->save($mediumImageUrl);
+
+
+                        // Image::make($requestImage)
+                        // ->resize(1300, 450)
+                        // ->save($mediumImageUrl, 80);
+                        
+                        Image::make($requestImage)
+                        ->resize(1920, 500)
+                        ->save($largeImageUrl, 80);
+
+                        
+
+                        // Image::make($requestImage)->fit(Manipulations::FIT_FILL,1300, 450)->save($mediumImageUrl);
+
+
+
+                        // $image = Image::make($requestImage);
+
+                        // // Resize the image to fit within a 1920x500 canvas without stretching
+                        // $image->fit(1300, 450, function ($constraint) {
+                        // $constraint->upsize(); // Prevent up-sizing the image if it's smaller than the specified dimensions
+                        // });
+
+                        // // Save the resized image
+                        // $image->save($mediumImageUrl, 80);
+
+
+                        // Image::make($requestImage)->fit(600, 400)->save($smallImageUrl);
+                        // Image::make($requestImage)->fit(1300, 450)->save($mediumImageUrl);
+                        // Image::make($requestImage)->fit(1920, 500)->save($largeImageUrl);
+
                     endif;
+                    // dd("resized");
 
                     $galleryImage->original_image   = str_replace("public/", "", $originalImageUrl);
                     $galleryImage->thumbnail        = str_replace("public/", "", $thumbnailImageUrl);
+                    $galleryImage->custom_small     = str_replace("public/", "", $smallImageUrl);
+                    $galleryImage->custom_medium    = str_replace("public/", "", $mediumImageUrl);
+                    $galleryImage->custom_large     = str_replace("public/", "", $largeImageUrl);
+
 
                     $galleryImage->album_id = $request->album_id;
+                    $galleryImage->category_id = $request->category_id;
+                    $galleryImage->sub_category_id = $request->sub_category_id;
                     $galleryImage->tab = $request->tab;
                     $galleryImage->title = $request->title;
                     $galleryImage->description = $request->description;
@@ -497,14 +573,18 @@ class AlbumController extends Controller
         $activeLang         = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
         $albums             = Album::where('language', @$galleryImage->album->language)->get();
         //   $image_categories   = ImageCategory::where('album_id', $galleryImage->album_id)->get();
+        $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
 
-        return view('gallery::edit_gallery_image', compact('activeLang', 'albums','galleryImage'));
+        return view('gallery::edit_gallery_image', compact('activeLang', 'albums','galleryImage','categories','sub_categories'));
     }
 
     public function updateImage(Request $request){
         //  dd($request->all());
         Validator::make($request->all(), [
-            'album_id'  => 'required',
+            'album_id'  => 'sometimes',
+            'category_id' => 'required',
+            'sub_category_id' => 'required',
             'image'     => 'mimes:jpg,JPG,JPEG,jpeg,png|max:5120',
         ])->validate();
 
@@ -581,7 +661,8 @@ class AlbumController extends Controller
         if($galleryImage->album_id != $request->album_id && $galleryImage->is_cover):
             $galleryImage->is_cover = 0;
         endif;
-
+        $galleryImage->category_id = $request->category_id;
+        $galleryImage->sub_category_id = $request->sub_category_id;
         $galleryImage->album_id             = $request->album_id;
         $galleryImage->description          = $request->description;
 
@@ -599,12 +680,18 @@ class AlbumController extends Controller
             $albums = Album::
             whereIn('slug',['xinhua-photo-bank','شنہوا-فوٹو-بینک','xinhua-video-service','شِنہواپاکستان-ویڈیوسروس'])
             ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+    
         }else{
             $activeLang = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
             $albums = Album::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+    
         }
       
-        return view('gallery::add_gallery_video', compact('activeLang', 'albums'));
+        return view('gallery::add_gallery_video', compact('activeLang', 'albums','categories','sub_categories'));
     }
 
     public function saveVideoGallery(Request $request)
@@ -612,8 +699,10 @@ class AlbumController extends Controller
         try{
             
             Validator::make($request->all(), [
+                'category_id' => 'sometimes',
+                'sub_category_id' => 'sometimes',
                 'title'             => 'required|min:2|unique:posts',
-                'album_id'          => 'required',
+                'album_id'          => 'sometimes',
                 'slug'              => 'nullable|min:2|unique:posts|regex:/^\S*$/u',
             ])->validate();
 
@@ -650,6 +739,9 @@ class AlbumController extends Controller
             //     $galleryVideo->slug =  $request->slug;
             // }
             $galleryVideo->album_id = $request->album_id;
+            $galleryVideo->category_id = $request->category_id;
+            $galleryVideo->sub_category_id = $request->sub_category_id;
+
             $galleryVideo->language = $request->language;
             $galleryVideo->title    =  $request->title;
             $galleryVideo->description = $request->description;
@@ -673,8 +765,10 @@ class AlbumController extends Controller
         $galleryVideo       = GalleryVideo::findOrfail($id);
         $activeLang         = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
         $albums             = Album::where('language', @$galleryVideo->album->language)->get();
+        $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
 
-        return view('gallery::edit_gallery_video', compact('activeLang', 'albums','galleryVideo'));
+        return view('gallery::edit_gallery_video', compact('activeLang', 'albums','galleryVideo','categories','sub_categories'));
     }
 
     public function updateVideo(Request $request){
@@ -683,6 +777,8 @@ class AlbumController extends Controller
             
             Validator::make($request->all(), [
                 'title'             => 'required|min:2',
+                'category_id' => 'required',
+                'sub_category_id' => 'sometimes',
                 'album_id'          => 'required',
                 // 'slug'              => 'nullable|min:2|unique:posts|regex:/^\S*$/u',
                 'gallery_video'     => 'required',
@@ -718,6 +814,9 @@ class AlbumController extends Controller
                 $galleryVideo->slug =  $request->slug;
             }
             $galleryVideo->album_id = $request->album_id;
+            $galleryVideo->category_id = $request->category_id;
+            $galleryVideo->sub_category_id = $request->sub_category_id;
+
             $galleryVideo->title    =  $request->title;
             $galleryVideo->description    =  $request->description;
             $galleryVideo->disk     = settingHelper('default_storage');

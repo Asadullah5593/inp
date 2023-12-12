@@ -131,9 +131,9 @@
                                             </a>
                                         </div>
                                         <div class="news_content">
-                                            <div class="view_secondary_btn">
+                                            <!-- <div class="view_secondary_btn">
                                                 <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                            </div>
+                                            </div> -->
                                             <div class="news_content_inner">
                                                 <div class="news_dtl">
                                                     <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">{{$featuredScheduledPosts[$indexDurationCount]->post->title}} </a></h2>
@@ -144,6 +144,9 @@
                                                 <div class="news_date">
                                                     <span class="date">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</span>
                                                 </div>
+                                                 <div class="view_secondary_btn">
+                                                <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                            </div>
                                             </div>
                                         </div>
                                     </div>
@@ -161,16 +164,16 @@
                                                     <div class="image_block">
                                                         <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">
                                                             @if(isset($categoryOtherPosts[$indexCount]->image))
-                                                                <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" alt="">
+                                                                <img src="{{asset($categoryOtherPosts[$indexCount]->image->custom_medium_image)}}" alt="">
                                                             @else
                                                                 <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                                             @endif
                                                         </a>
                                                     </div>
                                                     <div class="news_content">
-                                                        <div class="view_secondary_btn">
+                                                        <!-- <div class="view_secondary_btn">
                                                             <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                                        </div>
+                                                        </div> -->
                                                         <div class="news_content_inner">
                                                             <div class="news_dtl">
                                                                 <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">{{$categoryOtherPosts[$indexCount]->title}} </a></h2>
@@ -182,6 +185,9 @@
                                                             <div class="news_date">
                                                                 <span class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
                                                             </div>
+                                                             <div class="view_secondary_btn">
+                                                            <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                                        </div> 
                                                         </div>
                                                     </div>
                                                 </div>
@@ -207,9 +213,9 @@
                                             </a>
                                         </div>
                                         <div class="news_content">
-                                            <div class="view_secondary_btn">
+                                            <!-- <div class="view_secondary_btn">
                                                 <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                            </div>
+                                            </div> -->
                                             <div class="news_content_inner">
                                                 <div class="news_dtl">
                                                     <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}">{{$featuredScheduledPosts[$indexDurationCount]->post->title}} </a></h2>
@@ -222,6 +228,9 @@
                                                 <div class="news_date">
                                                     <span class="date">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</span>
                                                 </div>
+                                                  <div class="view_secondary_btn">
+                                                <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                            </div>
                                             </div>
                                         </div>
                                     </div>
@@ -239,16 +248,16 @@
                                                 <div class="image_block">
                                                     <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">
                                                     @if(isset($categoryOtherPosts[$indexCount]->image))
-                                                        <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}" alt="">
+                                                        <img src="{{asset($categoryOtherPosts[$indexCount]->image->custom_medium_image)}}" alt="">
                                                     @else
                                                         <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                                     @endif
 													</a>
                                                 </div>
                                                 <div class="news_content">
-                                                    <div class="view_secondary_btn">
+                                                    <!-- <div class="view_secondary_btn">
                                                         <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                                    </div>
+                                                    </div> -->
                                                     <div class="news_content_inner">
                                                         <div class="news_dtl">
                                                             <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">{{$categoryOtherPosts[$indexCount]->title}} </a></h2>
@@ -258,6 +267,9 @@
                                                         <div class="news_date">
                                                             <span class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
                                                         </div>
+                                                         <div class="view_secondary_btn">
+                                                        <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                                    </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -295,6 +307,9 @@
                                                 <div class="news_date">
                                                     <span class="date">{{date('M d, y', strtotime($featuredScheduledPosts[$indexDurationCount]->post->created_at))}}</span>
                                                 </div>
+                                                  <div class="view_secondary_btn">
+                                                <a href="{{ route('news.detail',['category' => $featuredScheduledPosts[$indexDurationCount]->category->slug,'slug'=> $featuredScheduledPosts[$indexDurationCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                            </div>
                                             </div>
                                         </div>
                                     </div>
@@ -314,16 +329,16 @@
                                                 <div class="image_block">
                                                     <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">
                                                     @if(isset($categoryOtherPosts[$indexCount]->image))
-                                                            <img src="{{asset($categoryOtherPosts[$indexCount]->image->original_image)}}">
+                                                            <img src="{{asset($categoryOtherPosts[$indexCount]->image->custom_medium_image)}}">
                                                     @else
                                                         <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                                     @endif
                                                     </a>
                                                 </div>
                                                 <div class="news_content">
-                                                    <div class="view_secondary_btn">
+                                                    <!-- <div class="view_secondary_btn">
                                                         <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
-                                                    </div>
+                                                    </div> -->
                                                     <div class="news_content_inner">
                                                         <div class="news_dtl">
                                                             <h2 class="secondary_title"><a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}">{{$categoryOtherPosts[$indexCount]->title}}</a></h2>
@@ -333,6 +348,9 @@
                                                         <div class="news_date">
                                                             <span class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
                                                         </div>
+                                                          <div class="view_secondary_btn">
+                                                        <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                                    </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -358,17 +376,11 @@
                 @else
                     @php($slug = "تصاویر" )
                 @endif
-                <div class="video_container">
-                    <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $slug])}}" >  <span class="small_i">i</span> {{ __('news') }}  {{ __('photos') }} </a></h2>
-                    <div class="news_video_btn">
-                        <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
-                    </div>
-                    <div class="news_video_inner">
-                        <div class="news_video_carousel owl-carousel">
-                            @include('site.partials.components.gallery_images')
-                        </div>
-                    </div>
+                <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $slug])}}" >  <span class="small_i">i</span> {{ __('news') }}  {{ __('photos') }} </a></h2>
+                <div class="news_video_btn">
+                    <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
                 </div>
+                    @include('site.partials.components.gallery_images')
             @endif
 
             @if(@count($galleryVideos) > 0)
@@ -380,17 +392,11 @@
                 @else
                     @php($slug = "ویڈیوز" )
                 @endif
-                <div class="video_container">
                     <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $slug])}}"> <span class="small_i">i</span> {{ __('news') }}  {{ __('videos') }} </a></h2>
                     <div class="news_video_btn">
                         <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
                     </div>
-                    <div class="news_video_inner">
-                        <div class="news_video_carousel owl-carousel">
-                            @include('site.partials.components.gallery_videos')
-                        </div>
-                    </div>
-                </div>
+                        @include('site.partials.components.gallery_videos')
             @endif
 
                 <div class="social_media_container">

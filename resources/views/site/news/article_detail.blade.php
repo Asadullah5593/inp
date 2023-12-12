@@ -8,7 +8,7 @@
             <div class="news_block">
                 <div class="image_block">
                     @if(isset($post->image))
-                        <img src="{{asset($post->image->original_image)}}" alt="">
+                        <img src="{{asset($post->image->custom_medium_image)}}" alt="">
                     @else
                         <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                     @endif
@@ -54,22 +54,25 @@
                                 <div class="image_block">
                                     <a href="{{route('article.details',['category' => $related_posts->category->slug,'slug'=> $related_posts->post->slug]) }}">
                                         @if(isset($related_posts->post->image))
-                                            <img src="{{asset($related_posts->post->image->original_image)}}" alt="">
+                                            <img src="{{asset($related_posts->post->image->custom_medium_image)}}" alt="">
                                         @else
                                             <img src="{{asset('images/default-post-image.jpg')}}" alt="">
                                         @endif
                                     </a>
                                 </div>
                                 <div class="news_content">
-                                    <div class="view_secondary_btn">
-                                        <a href="{{route('article.details',['category' => $related_posts->category->slug,'slug'=> $related_posts->post->slug]) }}" class="view_secondary_cta">View more</a>
-                                    </div>
+                                    {{-- <div class="view_secondary_btn"> --}}
+                                    {{-- </div> --}}
                                     <div class="news_content_inner">
                                         <div class="news_dtl">
                                             <h2 class="secondary_title"><a href="{{route('article.details',['category' => $related_posts->category->slug,'slug'=> $related_posts->post->slug]) }}"> {{$related_posts->post->title}}</a></h2>
                                             {{-- <span class="text">{!! trimContent($related_posts->post->content,120)  !!}</span> --}}
-                                            <div class="news_date">
-                                                <span class="date">{{date('F d, Y', strtotime($related_posts->post->created_at))}}</span>
+                                            <div class="article_lower_right">
+                                                <p style="padding-bottom: 10px; font-size: 14px; margin-left: 9px;">{{date('M d, y', strtotime($related_posts->post->created_at))}}</p>
+                                                <a href="{{route('article.details',['category' => $related_posts->category->slug,'slug'=> $related_posts->post->slug]) }}" class="view_secondary_cta_custom"><span>{{ __('view_more') }}</span></a>
+                    
+                                                {{-- <p class="date">{{date('F d, Y', strtotime($related_posts->post->created_at))}}</p>
+                                                <a href="{{route('article.details',['category' => $related_posts->category->slug,'slug'=> $related_posts->post->slug]) }}" class="view_secondary_cta">View more</a> --}}
                                             </div>
                                         </div>
         

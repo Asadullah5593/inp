@@ -17,7 +17,7 @@
     <div class="dashboard-ecommerce">
         <div class="container-fluid dashboard-content ">
             <!-- page info start-->
-            <form action="#" method="post">
+            {{-- <form action="#" method="post"> --}}
                 <div class="row clearfix">
                     <div class="col-12">
                         <div class="row">
@@ -224,7 +224,7 @@
                         </div>
                     </div>
                 </div>
-            </form>
+            {{-- </form> --}}
             <!-- page info end-->
         </div>
     </div>

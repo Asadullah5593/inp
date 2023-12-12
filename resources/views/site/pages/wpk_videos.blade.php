@@ -60,12 +60,12 @@ body {
     <div class="team custom_all">
         
             @foreach($galleryVideos as $item)
-          <a href="{{ route('video.detail',$item->video_id) }}">
+          <a href="{{ route('video.detail',[$item->video_id, "videos_wpk"]) }}">
               {{-- {{ dd($item) }} --}}
               <div class="custom_content">
                 <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
-                <h4 class="h_black">{{ $item->title }}</h4>
-                <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>
+                <h4 style="padding-top: 5px;" class="h_black">{{ $item->title }}</h4>
+                <!--<p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>-->
             </div>   
           </a>
            
@@ -82,7 +82,6 @@ body {
 
 
 @endsection
-
 
 
 

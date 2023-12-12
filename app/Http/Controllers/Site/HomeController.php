@@ -257,10 +257,21 @@ class HomeController extends Controller
 	
         // $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
 
-        $galleryVideos = GalleryVideo::get();
-
-        $galleryImages = GalleryImage::get();
-
+        $galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+        ->leftJoin('videos','videos.id','gallery_videos.video_id')
+        ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+        ->orderBy('gallery_videos.id', 'desc')
+        ->take(6)
+        ->get();
+        $galleryImages = GalleryImage::select('gallery_images.*','gallery_images.id AS main_id')->limit(6)->get();
+        if( $language == 'en') {
+            $category = Category::where('slug', 'like', '%videos%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+        } else {
+            $category = Category::where('slug', 'like', '%ویڈیوز%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+        }
+       
+        $sub_category = SubCategory::where('category_id', $category->id)->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+       
         // TWITTER POSTS
 
         // try
@@ -396,7 +407,9 @@ class HomeController extends Controller
         // $color1 = Setting::where('title', 'color1')->first();
         // $color2 = Setting::where('title', 'color2')->first();
         // $color3 = Setting::where('title', 'color3')->first();
-        return view('site.pages.home', compact('categories','primarySection','primarySectionPosts', 'sliderPosts', 'categorySections','video_posts','totalPostCount','latest_posts','featuredSliderPosts','featuredCategories','galleryVideos','featuredScheduledPostsAll','breakingNews','status','featuredScheduledPostsIds','allGalleryVideos','galleryImages'));
+
+
+        return view('site.pages.home', compact('categories','primarySection','primarySectionPosts', 'sliderPosts', 'categorySections','video_posts','totalPostCount','latest_posts','featuredSliderPosts','featuredCategories','galleryVideos','featuredScheduledPostsAll','breakingNews','status','featuredScheduledPostsIds','allGalleryVideos','galleryImages','sub_category'));
     }
 
     public function categorySections($language)
@@ -691,6 +704,7 @@ class HomeController extends Controller
             if($option === "Photos")
             {
 				$galleryImages = GalleryImage::get();
+                // dd($galleryImages);
 
                 $data['view'] = view('site.gallerycomponents.image',compact('galleryImages'))->render();
                 return $data;
@@ -712,7 +726,7 @@ class HomeController extends Controller
 
   
 
-    public function getVideoDetail($id)
+    public function getVideoDetail($id, $slug)
     {
         try{
             $video = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('video_id',$id)->first();
@@ -741,8 +755,10 @@ class HomeController extends Controller
             ->limit(13)
             ->orderBy('gallery_videos.id', 'desc')
             ->get();
-
-            return view('gallery::video_detail',compact('video','other_videos','galleryVideos','related_image','related_podcast','related_video','other_posts','more_videos'));
+            
+            $subCategory =  SubCategory::where('slug', $slug)->first();
+            
+            return view('gallery::video_detail',compact('video','other_videos','galleryVideos','related_image','related_podcast','related_video','other_posts','more_videos','subCategory'));
         }
         catch (\Exception $e) {
             dd($e->getMessage());
@@ -781,9 +797,9 @@ class HomeController extends Controller
     public function getVideosCategories($category_id)
 	{
         $video = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('video_id',$category_id)->first();
-        $related_video =  GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('album_id',$video->album_id)->where('video_id','!=',$category_id)->first();
-        $related_image = GalleryImage::where('album_id', $video->album_id)->limit(1)->first();
-        $related_podcast = Audio::where('album_id', $video->album_id)->limit(1)->first();
+        $related_video =  GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('album_id', optional($video)->album_id)->where('video_id','!=',$category_id)->first();
+        $related_image = GalleryImage::where('album_id', optional($video)->album_id)->limit(1)->first();
+        $related_podcast = Audio::where('album_id', optional($video)->album_id)->limit(1)->first();
 
         $other_posts = PostCategory::with(['post', 'category'])
         ->whereHas('post', function ($query) {
@@ -802,10 +818,10 @@ class HomeController extends Controller
         $galleryVideos = GalleryVideo::orderBy('id', 'asc')->where('album_id',$category_id)->get();
         // dd($galleryVideos);
 
-        $other_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', $video->id)->limit(6)->orderBy('gallery_videos.id', 'desc')->get();
+        $other_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')->where('gallery_videos.video_id','!=', optional($video)->id)->limit(6)->orderBy('gallery_videos.id', 'desc')->get();
         $more_videos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
         ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
-        ->where('gallery_videos.video_id','!=', $video->id)
+        ->where('gallery_videos.video_id','!=', optional($video)->id)
         ->limit(13)
         ->orderBy('gallery_videos.id', 'desc')
         ->get();
