@@ -1545,6 +1545,7 @@ class ArticleController extends Controller
 						->leftJoin('videos','videos.id','gallery_videos.video_id')
 						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
 						->where('gallery_videos.category_id', $category_id)
+						->orderBy('gallery_videos.id','desc')
 						->get();
 						return view('site.pages.wpk_videos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
 					}
@@ -1638,7 +1639,7 @@ class ArticleController extends Controller
 						->where('category_id',$subCategory->category_id)
 						->groupBy('post_id')
 	
-						->paginate('10');
+						->paginate('50');
 						return view('site.pages.wpk_articles', compact('galleryVideos','galleryImages','slug','category','subCategory','otherPosts'));
 					}
 					else if(str_contains(unicode_urldecode(currentUrl()), 'گلوبل-لنک') || str_contains(unicode_urldecode(currentUrl()), 'گلوبل') || str_contains(unicode_urldecode(currentUrl()), 'عالمی-لنک')) 

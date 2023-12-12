@@ -17,8 +17,53 @@
 .related_content_img{
     height: 6vw;
 }
-   
 
+@media screen and (max-width: 658px) {
+
+  .h_left {
+    width: 100%;
+  } 
+
+  .h_black_caps {
+    font-size: 14px !important;
+  }
+
+  .h_black {
+    font-size: 14px !important;
+  }
+  .p_grey {
+    font-size: 14px !important;
+    margin-top: 5px !important;
+  }
+
+  .section_two_heading {
+    grid-template-columns:100% !important;
+  }
+  .h_red {
+    font-size: 15px !important;
+    margin-top: 10px
+  }
+  .grid_vids_two {
+    grid-template-columns:100% !important;
+  }
+  div.inner_grid {
+    grid-template-columns:50% 50% !important;
+    grid-column-start: auto !important;
+    grid-column-end: auto !important;
+  }
+  .related_content_img {
+    height: 100% !important;
+  }
+  .grid_vids_one {
+    grid-template-columns: 100% !important;
+  }
+  .vid_element_left video{
+    height: 30vh !important;
+  }
+    .vid_highlight video{
+    height: 10vh !important;
+  }
+}
     
 </style>
 @endpush
@@ -111,21 +156,13 @@
 
 
 <div style="margin-top: 3vw;" class="general">
-
-
     <div class="top_area">
-    
         <div style="margin-bottom: 1vw;" class="h_left">
-
-            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >{{ $subCategory->sub_category_name }}/<span  style="font-weight:bolder;" class="h_red">VIDEO/</span>{{ $video->title }}</h2>
+            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >{{ $subCategory->sub_category_name }}/<span  style="font-weight:bolder;" class="h_red"> VIDEO/</span><p>{{ $video->title }}</p></h2>
         </div>
-
-        <div class="h_right">
-            <a href="#"> <button  style="padding-top: 5px;"  class="top_btn">view page</button> </a>
-
-
-        </div>
-
+        <!--<div class="h_right">-->
+        <!--    <a href="#"> <button  style="padding-top: 5px;"  class="top_btn">view page</button> </a>-->
+        <!--</div>-->
     </div>
     <div class="grid_vids_one">
         <div class="vid_box_left">
@@ -136,26 +173,19 @@
                   </video>
                 <br>
             </div>
-
-
         </div>
 
-
-
         <div class="vid_box_right">
-
             @foreach ($other_videos as $item)
             <div  class="vid_highlight">
                 <h6 style="font-size:15px;font-weight:bolder;" class="h_black_caps">
-                    watch highlights <span>00:28</span>
+                    <!--watch highlights <span>00:28</span>-->
                 </h6>
                 <video style="height: 6.5vw;"  controls>
                     <source src="{{ asset($item->original) }}" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
             </div>
-                
-            
             @endforeach
         </div>    
     </div>
@@ -165,9 +195,6 @@
         <br>
         <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">{{ $video->description }}</p>
     </div>
-
-
-
 
     <div class="section_two_heading">
         <div class="h_red">
@@ -194,21 +221,11 @@
             </div>
             @endif
 
-
-
-
-
             <div class="vid_highlight">
                 <img class="related_content_img" src="{{ asset($related_image->original_image) }}" alt="">
                 <h6 class="h_red boldrc">PHOTOS</h6>
                 <p class="h_black boldrc">{{ $related_image->title }}</p>
             </div>
-
-
-
-
-
-
 
             <div class="vid_highlight">
                 @if(isset($other_posts->post->image))
@@ -252,67 +269,24 @@
         
                         </audio>
                     </div>
-              
                     <!-- Modal Footer -->
-                  
-              
                   </div>
                 </div>
             </div>
             @endif
-           
-
-
         </div>
-
-       
-
-
-
 
         {{-- this one to be used in foreach... --}}
 
         {{-- {{ dd($more_videos) }} --}}
         @foreach ($more_videos as $item)
-
         <div class="image_vids_two">
-            
             <a href="{{ route('video.detail',[$item->video_id,$subCategory->slug]) }}" data-caption="{{ $item->title }}"> 
                 <img src="{{ asset($item->medium_image) }}" alt="{{ $item->title }}">
             </a>            
         </div>
         @endforeach
-
         {{-- this one to be used in foreach... --}}
-
-
-
-
-
-
-
-
-
-
-
-        
     </div>
-
-   
-
-
-
-
-
-
-
-
-
-
-
-
-
 </div>
-
-        
 @endsection

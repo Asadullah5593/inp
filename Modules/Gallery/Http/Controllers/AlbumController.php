@@ -494,13 +494,40 @@ class AlbumController extends Controller
                         ->resize(600, 400)
                         ->save($smallImageUrl, 80);
 
-                        Image::make($requestImage)
-                        ->resize(1300, 450)
-                        ->save($mediumImageUrl, 80);
+
+
+                        $image = Image::make($requestImage);
+                        $image->resize(1300, 450, function ($constraint) {
+                            $constraint->aspectRatio();
+                        });
+                        $image->save($mediumImageUrl);
+
+
+                        // Image::make($requestImage)
+                        // ->resize(1300, 450)
+                        // ->save($mediumImageUrl, 80);
                         
                         Image::make($requestImage)
                         ->resize(1920, 500)
                         ->save($largeImageUrl, 80);
+
+                        
+
+                        // Image::make($requestImage)->fit(Manipulations::FIT_FILL,1300, 450)->save($mediumImageUrl);
+
+
+
+                        // $image = Image::make($requestImage);
+
+                        // // Resize the image to fit within a 1920x500 canvas without stretching
+                        // $image->fit(1300, 450, function ($constraint) {
+                        // $constraint->upsize(); // Prevent up-sizing the image if it's smaller than the specified dimensions
+                        // });
+
+                        // // Save the resized image
+                        // $image->save($mediumImageUrl, 80);
+
+
                         // Image::make($requestImage)->fit(600, 400)->save($smallImageUrl);
                         // Image::make($requestImage)->fit(1300, 450)->save($mediumImageUrl);
                         // Image::make($requestImage)->fit(1920, 500)->save($largeImageUrl);

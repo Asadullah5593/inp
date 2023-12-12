@@ -189,9 +189,36 @@ class GalleryController extends Controller
                         ->resize(600, 400)
                         ->save($customSmallImageUrl, 80);
 
-                        Image::make($request->file('image'))
-                        ->resize(1300, 450)
-                        ->save($customMediumImageUrl, 80);
+
+                        $imagesss = Image::make($requestImage);
+
+                        $originalWidth = $imagesss->width();
+                        $originalHeight = $imagesss->height();
+
+                        $targetWidth = 1300;
+                        $targetHeight = 450;
+
+                        $aspectRatio = $originalWidth / $originalHeight;
+
+                        $newWidth = min($originalWidth, $targetWidth);
+                        $newHeight = $newWidth / $aspectRatio;
+
+                        $newHeight = min($newHeight, $targetHeight);
+
+                        $imagesss->resize($newWidth, $newHeight, function ($constraint) {
+                        $constraint->aspectRatio();
+                        });
+                        if ($originalWidth < $targetWidth || $originalHeight < $targetHeight) {
+                        $pixelateLevel = 2;
+                        $imagesss->pixelate($pixelateLevel);
+                        }
+                        $imagesss->save($customMediumImageUrl, 80);
+
+
+
+                        // Image::make($request->file('image'))
+                        // ->resize(1300, 450)
+                        // ->save($customMediumImageUrl, 80);
                         
                         Image::make($request->file('image'))
                         ->resize(1920, 500)
@@ -374,9 +401,9 @@ class GalleryController extends Controller
 		$requestVideo           = $request->file('video');
 
         $validator = Validator::make($request->all(), [
-            'video' => 'bail|required|mimes:mp4, 3gpp, webm|max:400000',
+            'video' => 'bail|required|mimes:mp4, 3gpp, webm|max:512000',
         ],[
-            'video.max' => 'size must be less than 400Mb',
+            'video.max' => 'size must be less than 500Mb',
         ])->validate();
 
         $fileType               = $requestVideo->getClientOriginalExtension();

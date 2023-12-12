@@ -61,8 +61,8 @@
             @foreach ($galleryImages as $item)
             <a href="{{ route('image.detail', $item->id) }}">
                 <div class="custom_content">
-                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img hov">
-                    <h2 style="font-size: larger" class="h_black">{{ $item->title }}</h2>
+                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img ">
+                    <h2 style="font-size: medium" class="h_black">{{ $item->title }}</h2>
                 </div>   
             </a>
             @endforeach
