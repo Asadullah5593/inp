@@ -1878,8 +1878,10 @@ class ArticleController extends Controller
 					else if(str_contains(CurrentUrl(), 'xinhua-video') || str_contains(CurrentUrl(), 'xinhua-pakistan-video-service'))
 					{
 					    $galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
-						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')->whereHas('album',function($query){
-							$query->where('slug', 'like', '%' ."xinhua-video". '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+						->whereHas('album',function($query){
+							$query->where('slug', 'like', '%' ."xinhua-video". '%')
+							->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
 						})
 						->orderBy('gallery_videos.id','desc')->get();
 						return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));
@@ -1887,9 +1889,13 @@ class ArticleController extends Controller
 					else if(str_contains(unicode_urldecode(currentUrl()), 'ویڈیوسروس-شِنہوا') || str_contains(unicode_urldecode(currentUrl()), 'شِنہواپاکستان-ویڈیوسروس')) 
 					{
 						$galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
-						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')->whereHas('album',function($query){
-							$query->where('slug', 'like', '%' ."شِنہواپاکستان-ویڈیوسروس". '%');
-						})->orderBy('gallery_videos.id','desc')->get();
+						->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+						->whereHas('album',function($query){
+							$query->where('slug', 'like', '%' ."شِنہواپاکستان-ویڈیوسروس". '%')
+							->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+						})
+						->orderBy('gallery_videos.id','desc')
+						->get();
 						
 						
 						return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));

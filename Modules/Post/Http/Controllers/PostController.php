@@ -138,10 +138,11 @@ class PostController extends Controller
     }
 
     public function saveNewPost(Request $request,$type){
+        // dd($request->input());
         if (strtolower(\Config::get('app.demo_mode')) == 'yes'):
             return redirect()->back()->with('error', __('You are not allowed to add/modify in demo mode.'));
         endif;
-// dd($request);
+            // dd($request);
         Validator::make($request->all(), [
             'title'             => 'required|min:2',
             'content'           => 'required',

@@ -14,7 +14,9 @@ use Modules\Gallery\Entities\Video;
 use Modules\Post\Entities\Post;
 use DB;
 use File;
-use Image;
+// use Image;
+use Intervention\Image\ImageManagerStatic as Image;
+
 use Validator;
 use Illuminate\Support\Facades\Storage;
 use Aws\S3\Exception\S3Exception as S3;
@@ -184,14 +186,46 @@ class GalleryController extends Controller
                         // Image::make(imagecreatefromjpeg($requestImage))->fit(600, 400)->save($customSmallImageUrl, 80);
                         // Image::make(imagecreatefromjpeg($requestImage))->fit(1300, 450)->save($customMediumImageUrl, 80);
                         // Image::make(imagecreatefromjpeg($requestImage))->fit(1920, 500)->save($customLargeImageUrl, 80);
-                        
+
                         Image::make($request->file('image'))
                         ->resize(600, 400)
                         ->save($customSmallImageUrl, 80);
+                       
+                        $imagessss = Image::make($request->file('image'));     
+                        $originalWidth = $imagessss->width();
+                        $originalHeight = $imagessss->height();
+                        if($originalWidth > 1000 ) {
+                            Image::make($request->file('image'))
+                            ->resize(1300, 450)
+                            ->save($customMediumImageUrl, 80);
+                        } else {
+                          // Load the image
+                            $image_exp = Image::make($requestImage);
 
-                        Image::make($request->file('image'))
-                        ->resize(1300, 450)
-                        ->save($customMediumImageUrl, 80);
+                            // Set the desired dimensions
+                            $desiredWidth = 1300;
+                            $desiredHeight = 450;
+
+                            // Resize the image to fit within the desired dimensions without stretching
+                            $image_exp->resize($desiredWidth, $desiredHeight, function ($constraint) {
+                                $constraint->aspectRatio();
+                                $constraint->upsize();
+                            });
+
+                            // Get the resized dimensions
+                            $resizedWidth = $image_exp->width();
+                            $resizedHeight = $image_exp->height();
+
+                            // Calculate the position to center the image on a canvas of the desired size
+                            $positionX = ($desiredWidth - $resizedWidth) / 2;
+                            $positionY = ($desiredHeight - $resizedHeight) / 2;
+
+                            // Resize the canvas to the desired dimensions
+                            $image_exp->resizeCanvas($desiredWidth, $desiredHeight, 'center', false, '#ffffff');
+
+                            // Save the result
+                            $image_exp->save($customMediumImageUrl,80);
+                        }
                         
                         Image::make($request->file('image'))
                         ->resize(1920, 500)
@@ -211,13 +245,53 @@ class GalleryController extends Controller
                         // Image::make(imagecreatefrompng($requestImage))->fit(600, 400)->save($customSmallImageUrl, 80);
                         // Image::make(imagecreatefrompng($requestImage))->fit(1300, 450)->save($customMediumImageUrl, 80);
                         // Image::make(imagecreatefrompng($requestImage))->fit(1920, 500)->save($customLargeImageUrl, 80);
+                        dd($request->file('image'));
                         Image::make($request->file('image'))
                         ->resize(600, 400)
                         ->save($customSmallImageUrl, 80);
 
+                        // Image::make($request->file('image'))
+                        // ->resize(1300, 450)
+                        // ->save($customMediumImageUrl, 80);
                         Image::make($request->file('image'))
-                        ->resize(1300, 450)
-                        ->save($customMediumImageUrl, 80);
+                        ->resize(600, 400)
+                        ->save($customSmallImageUrl, 80);
+                       
+                        $imagessss = Image::make($request->file('image'));     
+                        $originalWidth = $imagessss->width();
+                        $originalHeight = $imagessss->height();
+                        if($originalWidth > 1000 ) {
+                            Image::make($request->file('image'))
+                            ->resize(1300, 450)
+                            ->save($customMediumImageUrl, 80);
+                        } else {
+                          // Load the image
+                            $image_exp = Image::make($requestImage);
+
+                            // Set the desired dimensions
+                            $desiredWidth = 1300;
+                            $desiredHeight = 450;
+
+                            // Resize the image to fit within the desired dimensions without stretching
+                            $image_exp->resize($desiredWidth, $desiredHeight, function ($constraint) {
+                                $constraint->aspectRatio();
+                                $constraint->upsize();
+                            });
+
+                            // Get the resized dimensions
+                            $resizedWidth = $image_exp->width();
+                            $resizedHeight = $image_exp->height();
+
+                            // Calculate the position to center the image on a canvas of the desired size
+                            $positionX = ($desiredWidth - $resizedWidth) / 2;
+                            $positionY = ($desiredHeight - $resizedHeight) / 2;
+
+                            // Resize the canvas to the desired dimensions
+                            $image_exp->resizeCanvas($desiredWidth, $desiredHeight, 'center', false, '#ffffff');
+
+                            // Save the result
+                            $image_exp->save($customMediumImageUrl,80);
+                        }
                         
                         Image::make($request->file('image'))
                         ->resize(1920, 500)

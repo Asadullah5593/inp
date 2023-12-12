@@ -19,6 +19,52 @@
 }
    
 
+@media screen and (max-width: 658px) {
+
+  .h_left {
+    width: 100%;
+  } 
+
+  .h_black_caps {
+    font-size: 14px !important;
+  }
+
+  .h_black {
+    font-size: 14px !important;
+  }
+  .p_grey {
+    font-size: 14px !important;
+    margin-top: 5px !important;
+  }
+
+  .section_two_heading {
+    grid-template-columns:100% !important;
+  }
+  .h_red {
+    font-size: 15px !important;
+    margin-top: 10px
+  }
+  .grid_vids_two {
+    grid-template-columns:100% !important;
+  }
+  div.inner_grid {
+    grid-template-columns:50% 50% !important;
+    grid-column-start: auto !important;
+    grid-column-end: auto !important;
+  }
+  .related_content_img {
+    height: 100% !important;
+  }
+  .grid_vids_one {
+    grid-template-columns: 100% !important;
+  }
+  .vid_element_left video{
+    height: 30vh !important;
+  }
+  .vid_highlight video{
+    height: 10vh !important;
+  }
+}
     
 </style>
 @endpush
@@ -162,7 +208,7 @@
 
     <div style="width: 64%;">
         <h1 style="font-weight:bolder;font-size:x-large;" class="h_black">{{ $video->title }}</h1>
-        <br>
+        {{-- <br> --}}
         <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">{{ $video->description }}</p>
     </div>
 
