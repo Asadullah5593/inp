@@ -210,7 +210,12 @@ body {
                     {{-- {{ dd($item) }} --}}
                     <div class="custom_content">
                       <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
-                      <h4 class="h_black">{{ $item->title }}</h4>
+                      <div style="display: flex;">
+                        <h2 style="font-size: medium; margin-right: 10px; width:75%;" class="h_black">{{ $item->title }}</h2>
+                        <span style="font-size: 11px; margin-left: auto; margin-top:7px; color:gray;" class="date">{{ date('M d, y', strtotime($item->created_at)) }}</span>
+                    
+                    </div>
+                      {{-- <h4 class="h_black">{{ $item->title }}</h4> --}}
                       {{-- <p class="h_black">{{ $item->description }}</p> --}}
                   </div>   
                 </a>                        
