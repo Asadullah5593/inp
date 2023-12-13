@@ -89,7 +89,7 @@
                     <div class="custom_content">
                       <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
                       <h4 class="h_black">{{ $item->title }}</h4>
-                      <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>
+                      {{-- <p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p> --}}
                   </div>   
                 </a>
                 @endforeach
