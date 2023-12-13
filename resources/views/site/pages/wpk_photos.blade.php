@@ -6,7 +6,7 @@
 <style>
     .custom_all{
         display: grid;
-     grid-template-columns: 1fr 1fr 1fr; 
+     grid-template-columns: 1fr 1fr 1fr 1fr; 
      row-gap: 1vw;
      column-gap: 1vw;
     }
@@ -59,14 +59,20 @@
         </div>
         <div class="custom_all">
             @foreach ($galleryImages as $item)
-            <a href="{{ route('image.detail', $item->id) }}">
-                <div class="custom_content">
-                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img ">
-                    <h2 style="font-size: medium" class="h_black">{{ $item->title }}</h2>
-                </div>   
-            </a>
+                <a href="{{ route('image.detail', $item->id) }}">
+                    <div class="custom_content">
+                        <img style="height: 12vw !important;" src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img ">
+                        <div style="display: flex;">
+                            <h2 style="font-size: medium; margin-right: 10px; width:75%;" class="h_black">{{ $item->title }}</h2>
+                            <span style="font-size: 11px; margin-left: auto; margin-top:7px; color:gray;" class="date">{{ date('M d, y', strtotime($item->created_at)) }}</span>
+                        
+                        </div>
+                    </div>   
+                </a>
             @endforeach
         </div>
+        
+        
 
     </div>
 
