@@ -158,7 +158,11 @@
 <div style="margin-top: 3vw;" class="general">
     <div class="top_area">
         <div style="margin-bottom: 1vw;" class="h_left">
-            <h2 style="font-weight:bolder;font-size:x-large;" class="h_black_caps" >{{ $subCategory->sub_category_name }}/<span  style="font-weight:bolder;" class="h_red"> VIDEO/</span><p>{{ $video->title }}</p></h2>
+                <h1 style="font-weight:bolder;" class="h_red">{{ucwords('INP-WEALTHPK')}}</h1>
+                <br>
+                <h2 style="font-weight:bolder;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
+                <br>
+            <h2 style="font-weight:bolder;font-size:20px;" class="h_black_caps" ><p>{{ $video->title }}</p></h2>
         </div>
         <!--<div class="h_right">-->
         <!--    <a href="#"> <button  style="padding-top: 5px;"  class="top_btn">view page</button> </a>-->
