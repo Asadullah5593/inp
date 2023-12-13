@@ -106,7 +106,7 @@
 
                     @if(isset($categoryOtherPosts[$indexCount]) || isset($featuredScheduledPosts[$indexDurationCount]->post))
                                     
-                        <div id="{{strtolower($category_rows->category_name)}}-news" class="category_container">
+                        <div style="margin-top: 3px;" id="{{strtolower($category_rows->category_name)}}-news" class="category_container">
                             <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $category_rows->slug])}}" > 
                             @if(!str_contains($category_rows->slug, 'pak-saudi-service') && !str_contains($category_rows->slug, 'پاک-سعودی-سروس') && !str_contains($category_rows->slug, 'xinhua-pakistan-service') && !str_contains($category_rows->slug, 'شِنہوا-پاکستان-سروس'))
                                 <span class="small_i">i</span> 
@@ -183,10 +183,10 @@
                                                             </div>
 
                                                             <div class="news_date">
-                                                                <span class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
+                                                                <span style="margin-right:25px;" class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
                                                             </div>
                                                              <div class="view_secondary_btn">
-                                                            <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                                            <a style="margin-right:44px;" href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
                                                         </div> 
                                                         </div>
                                                     </div>
@@ -265,10 +265,10 @@
                                                         </div>
 
                                                         <div class="news_date">
-                                                            <span class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
+                                                            <span style="margin-right:5px;" class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
                                                         </div>
                                                          <div class="view_secondary_btn">
-                                                        <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                                        <a style="margin-right:25px;" href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
                                                     </div>
                                                     </div>
                                                 </div>
@@ -346,10 +346,10 @@
                                                         </div>
 
                                                         <div class="news_date">
-                                                            <span class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
+                                                            <span style="margin-right: 5px;" class="date">{{date('M d, y', strtotime($categoryOtherPosts[$indexCount]->created_at))}}</span>
                                                         </div>
                                                           <div class="view_secondary_btn">
-                                                        <a href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                                        <a style="margin-right: 25px;" href="{{ route('news.detail',['category' => $category_rows->slug,'slug'=> $categoryOtherPosts[$indexCount]->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
                                                     </div>
                                                     </div>
                                                 </div>

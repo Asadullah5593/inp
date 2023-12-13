@@ -171,7 +171,7 @@
     <div class="grid_vids_one">
         <div class="vid_box_left">
             <div class="vid_element_left">
-                <video style="width: 100%;height:25vw;" controls>
+                <video style="width: 100%;" controls>
                     <source src="{{ asset($video->original) }}" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
@@ -179,7 +179,7 @@
             </div>
         </div>
 
-        <div class="vid_box_right">
+        {{-- <div class="vid_box_right">
             @foreach ($other_videos as $item)
             <div  class="vid_highlight">
                 <h6 style="font-size:15px;font-weight:bolder;" class="h_black_caps">
@@ -191,13 +191,13 @@
                   </video>
             </div>
             @endforeach
-        </div>    
+        </div>     --}}
     </div>
 
     <div style="width: 64%;">
         <h1 style="font-weight:bolder;font-size:x-large;" class="h_black">{{ $video->title }}</h1>
         {{-- <br> --}}
-        <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">{{ $video->description }}</p>
+        {{-- <p style="margin-top: 0vw;font-weight:bolder;font-size:x-large;" class="p_grey">{{ $video->description }}</p> --}}
     </div>
 
     <div class="section_two_heading">

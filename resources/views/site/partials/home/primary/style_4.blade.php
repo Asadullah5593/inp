@@ -126,13 +126,13 @@ body {
                 <div class="article_inner_bottom">
                     <div>
                         <div style="display: flex; justify-content: space-between;" class="article_lower_left">
-                            <h2 style="margin-left:8px; width:100%;" class="secondary_title"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;">{{$rows->post->title}}</a></h2>
+                            <h2 style="margin-left:8px; width:100%; font-size:19px !important;" class="secondary_title"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}">{{$rows->post->title}}</a></h2>
 
                             {{-- <h2 style="margin-left:8px;" class="secondary_title"><a style="overflow: hidden; text-overflow:ellipsis; width:85%;">{{$rows->post->title}}</a></h2> --}}
-                            <span style="padding-top: 7px; font-size:11px; width: 11.5%;" class="date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>
+                            <span style="padding-top: 7px; font-size:11px; width: 11.5%;margin-right:25px;" class="date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>
                         </div>
                         <div class="view_secondary_btn">
-                            <a style="float: right; margin-bottom:5px;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                            <a style="float: right; margin-bottom:5px;margin-right:29px;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
                         </div> 
                     </div>
                 </div>
@@ -211,7 +211,7 @@ body {
                     <div class="custom_content">
                       <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
                       <h4 class="h_black">{{ $item->title }}</h4>
-                      <p class="h_black">{{ $item->description }}</p>
+                      {{-- <p class="h_black">{{ $item->description }}</p> --}}
                   </div>   
                 </a>                        
                 
