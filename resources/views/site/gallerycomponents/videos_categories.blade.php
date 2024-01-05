@@ -83,7 +83,7 @@
             </a> --}}
             <a href="{{ route('site.video-category', ['category' => $item->category_id, 'slug' => $item->slug]) }}">
                 <div class="custom_content">
-                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img hov">
+                    <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img hov height_adjustment">
                     <h2 style="font-size: larger" class="h_black">{{ $item->sub_category_name }}</h2>
                 </div>
             </a>

@@ -34,6 +34,29 @@ body {
            column-gap: 1vw;
      
     }
+    .articles_date{
+        padding-top: 7px;
+        font-size:11px;
+        width: 11.5%;
+        margin-right:29px;
+    }
+    .articles_button{
+        float: right;
+        margin-bottom:5px;
+        margin-right:29px;
+    }
+    .titles{
+        margin-left:8px;
+        width:100%;
+        font-size:19px;
+    }
+    .videos_date{
+        padding-top: 7px;
+        font-size:11px;
+        width: 17.5%;
+        margin-right:-3px;
+        color: gray;
+    }
 
 .h_left{
     width: 50%
@@ -58,6 +81,9 @@ body {
     .vm_btn{
         display: none;
     }
+    .video_section_img{
+        height: 100% !important;
+    }
     .view_secondary_cta{
         font-size: 13px;
         padding: 0px 8px;
@@ -71,9 +97,44 @@ body {
         display: inline-block; 
         padding-top:0px; 
         box-sizing: border-box; 
-        transition: .3s ease-in-out;}
-
+        transition: .3s ease-in-out;
     }
+
+    .articles_date{
+        padding-top: 7px;
+        font-size:11px;
+        width: 23.5%;
+        margin-right:10px;
+        color: #000;
+    }
+    .articles_button{
+        float: right;
+        margin-bottom:5px;
+        margin-right:10px;
+        font-size: 9px;
+        padding: 0px 2px;
+    }
+    .primary_title{
+        font-weight:bolder;
+        font-size: 15px;
+        width: 125%;
+    }
+    .titles{
+        margin-left:8px;
+        width:100%;
+        font-size:14px;
+    }
+    .videos_date{
+        padding-top: 7px;
+        font-size:11px;
+        width: 23.5%;
+        margin-right:5px;
+        color: gray;
+    }
+
+}
+
+    
         
     </style>
 @endpush
@@ -95,7 +156,7 @@ body {
 <div class="general" >
     <div class="top_area">
         <div class="h_left" style="padding-bottom: 15px;">
-            <h2 style="font-weight:bolder;font-size: 20px;" class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span  style="font-weight:bolder;" class="h_red">{{ __('Articles') }} </span></h2>
+            <h2 class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span  style="font-weight:bolder;" class="h_red">{{ __('Articles') }} </span></h2>
         </div>
         <div class="view_all_btn h_right">
             <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
@@ -126,13 +187,13 @@ body {
                 <div class="article_inner_bottom">
                     <div>
                         <div style="display: flex; justify-content: space-between;" class="article_lower_left">
-                            <h2 style="margin-left:8px; width:100%; font-size:19px !important;" class="secondary_title"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}">{{$rows->post->title}}</a></h2>
+                            <h2 class="secondary_title titles"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}">{{$rows->post->title}}</a></h2>
 
                             {{-- <h2 style="margin-left:8px;" class="secondary_title"><a style="overflow: hidden; text-overflow:ellipsis; width:85%;">{{$rows->post->title}}</a></h2> --}}
-                            <span style="padding-top: 7px; font-size:11px; width: 11.5%;margin-right:25px;" class="date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>
+                            <span class="date articles_date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>
                         </div>
                         <div class="view_secondary_btn">
-                            <a style="float: right; margin-bottom:5px;margin-right:29px;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                            <a href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta articles_button">{{ __('view_more') }}</a>
                         </div> 
                     </div>
                 </div>
@@ -178,7 +239,7 @@ body {
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
             <div class="h_left" style="padding-bottom: 15px;">
-                <h2 style="font-weight:bolder;font-size: 20px;" class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">{{ __('Videos') }}</span></h2>
+                <h2 class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">{{ __('Videos') }}</span></h2>
 
             </div>
             <div class="h_right">
@@ -211,8 +272,8 @@ body {
                     <div class="custom_content">
                       <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
                       <div style="display: flex;">
-                        <h2 style="font-size: medium; margin-right: 10px; width:75%;" class="h_black">{{ $item->title }}</h2>
-                        <span style="font-size: 11px; margin-left: auto; margin-top:7px; color:gray;" class="date">{{ date('M d, y', strtotime($item->created_at)) }}</span>
+                        <h2 class="h_black titles">{{ $item->title }}</h2>
+                        <span class="date videos_date">{{ date('M d, y', strtotime($item->created_at)) }}</span>
                     
                     </div>
                       {{-- <h4 class="h_black">{{ $item->title }}</h4> --}}
@@ -232,7 +293,7 @@ body {
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
             <div class="h_left" style="padding-bottom: 15px;">
-                <h2 style="font-weight:bolder;font-size: 20px;" class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
+                <h2 class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
 
             </div>
             <div class="h_right">
@@ -267,7 +328,7 @@ body {
         <div class="podcast_section">
             <div style="margin-top:2vw;" class="top_area">
                 <div class="h_left" style="padding-bottom: 15px;">
-                    <h2 style="font-weight:bolder;font-size: 20px;" class="primary_title h_black_caps">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
+                    <h2 class="primary_title h_black_caps">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
 
                 </div>
                 <div class="h_right">

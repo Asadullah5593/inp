@@ -3,7 +3,16 @@
 @section('content')
 
 @include('site.partials.breaking_news')
-
+<style>
+    .position{
+        position: absolute;
+        right:0px; 
+        top:-6px !important;
+    }
+    .date_position{
+        padding-top: 0px !important;
+    }
+</style>
 <div class="main_container">
     <div class="news_container">
         <!-- International news block -->
@@ -98,7 +107,7 @@
                                         </div>
                                         <div class="news_content">
                                             <div class="view_secondary_btn">
-                                                <a href="{{ route('news.detail',['category' => $latest_posts[$indexCount]->category->slug,'slug'=> $latest_posts[$indexCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                                <a style="margin-right:44px;"  href="{{ route('news.detail',['category' => $latest_posts[$indexCount]->category->slug,'slug'=> $latest_posts[$indexCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
                                             </div>
                                             <div class="news_content_inner">
                                                 <div class="news_dtl">
@@ -108,7 +117,7 @@
                                                 </div>
 
                                                 <div class="news_date">
-                                                    <span class="date">{{date('M d, y', strtotime($latest_posts[$indexCount]->post->created_at))}}</span>
+                                                    <span style="margin-right:25px;" class="date">{{date('M d, y', strtotime($latest_posts[$indexCount]->post->created_at))}}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -171,7 +180,7 @@
                                     </div>
                                     <div class="news_content">
                                         <div class="view_secondary_btn">
-                                            <a href="{{ route('news.detail',['category' => $latest_posts[$indexCount]->category->slug,'slug'=> $latest_posts[$indexCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                            <a style="margin-right:25px;" href="{{ route('news.detail',['category' => $latest_posts[$indexCount]->category->slug,'slug'=> $latest_posts[$indexCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
                                         </div>
                                         <div class="news_content_inner">
                                             <div class="news_dtl">
@@ -180,7 +189,7 @@
                                             </div>
 
                                             <div class="news_date">
-                                                <span class="date">{{date('M d, y', strtotime($latest_posts[$indexCount]->post->created_at))}}</span>
+                                                <span style="margin-right:5px;" class="date">{{date('M d, y', strtotime($latest_posts[$indexCount]->post->created_at))}}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -241,7 +250,7 @@
                                         </div>
                                         <div class="news_content">
                                             <div class="view_secondary_btn">
-                                                <a href="{{ route('news.detail',['category' => $latest_posts[$indexCount]->category->slug,'slug'=> $latest_posts[$indexCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                                                <a style="margin-right:25px;" href="{{ route('news.detail',['category' => $latest_posts[$indexCount]->category->slug,'slug'=> $latest_posts[$indexCount]->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
                                             </div>
                                             <div class="news_content_inner">
                                                 <div class="news_dtl">
@@ -250,7 +259,7 @@
                                                 </div>
 
                                                 <div class="news_date">
-                                                    <span class="date">{{date('M d, y', strtotime($latest_posts[$indexCount]->post->created_at))}}</span>
+                                                    <span style="margin-right:5px;" class="date">{{date('M d, y', strtotime($latest_posts[$indexCount]->post->created_at))}}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -283,7 +292,7 @@
                     </div>
                     <div class="news_content">
                         <div class="view_secondary_btn">
-                            <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug])}}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                            <a style="margin-right:25px;" href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug])}}" class="view_secondary_cta position">{{ __('view_more') }}</a>
                         </div>
                         <div class="news_content_inner">
                             <div class="news_dtl">
@@ -291,8 +300,8 @@
                                 {{--  <span class="text">{!! trimContent($rows->post->content,450)  !!} </span> --}}
                             </div>
 
-                            <div class="news_date">
-                                <span class="date">{{date('M d, y', strtotime($rows->post->created_at))}}</span>
+                            <div class="news_date date_position">
+                                <span style="margin-right:15px;" class="date">{{date('M d, y', strtotime($rows->post->created_at))}}</span>
                             </div>
                         </div>
                     </div>

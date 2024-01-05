@@ -3,7 +3,7 @@
         {{-- {{ dd($galleryImages) }} --}}
         @foreach ($galleryImages as $item)
         <div class="custom_content">
-            <a href="{{ route('image.detail', $item->main_id) }}">
+            <a href="{{ route('image.detail.home', $item->main_id) }}">
 
             {{-- <a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->title }}"> --}}
                 <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" style="height:14vw !important; width:100%">

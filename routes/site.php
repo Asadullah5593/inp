@@ -135,6 +135,7 @@ Route::group(
 		
 		Route::get('video-detail/{id}/{slug}', 'HomeController@getVideoDetail')->name('video.detail');
 		Route::get('image-detail/{id}', 'HomeController@getImageDetail')->name('image.detail');
+		Route::get('image-detail-home/{id}', 'HomeController@getImageDetailHome')->name('image.detail.home');
 		Route::get('images-categories/{id}', 'HomeController@getImagesCategories')->name('image.categories');
 		Route::get('videos-categories/{id}', 'HomeController@getVideosCategories')->name('video.categories');
 
