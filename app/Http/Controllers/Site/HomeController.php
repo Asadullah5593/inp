@@ -784,6 +784,19 @@ class HomeController extends Controller
         }
     }
 
+    public function getImageDetailHome($id)
+    {
+        try{
+            $galleryImages = GalleryImage::where('id', $id)->first();
+            $other_images = GalleryImage::limit(6)->orderBy('id', 'desc')->where('id','!=', $galleryImages->id)->get();
+
+            return view('gallery::images_details_home',compact('galleryImages','other_images'));
+        }
+        catch (\Exception $e) {
+            \Log::error($e->getMessage());
+            return null;
+        }
+    }
     
 	public function getImagesCategories($category_id)
 	{

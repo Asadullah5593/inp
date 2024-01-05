@@ -55,7 +55,7 @@ body {
 {{-- vids.... --}}
 <div class="general" >
     <div class="top_area">
-        <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
+        <h2 style="font-weight:bolder;font-size: 20px; margin-bottom:10px;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
     </div>
     <div class="team custom_all">
         
@@ -64,7 +64,7 @@ body {
               {{-- {{ dd($item) }} --}}
               <div class="custom_content">
                 <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
-                <p style="padding-top: 5px; font-weight:600 !important;" class="h_black">{{ $item->title }}</p>
+                <p style="padding-top: 10px; font-weight:600 !important;" class="h_black">{{ $item->title }}</p>
                 <!--<p class="h_black" style="padding-top: 10px;">{{ $item->description }}</p>-->
             </div>   
           </a>

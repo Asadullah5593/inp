@@ -20,8 +20,8 @@ body {
      
     }
     .view_secondary_cta{
-        font-size: 13px;
-        padding: 0px 8px;
+        /* font-size: 13px;
+        padding: 0px 8px; */
         line-height: 20px; 
         font-weight: 400; 
         color: #000; 
@@ -34,6 +34,17 @@ body {
         box-sizing: border-box; 
         transition: .3s ease-in-out;
     }
+    .articles_date{
+        padding-top: 7px;
+        font-size:11px;
+        width: 11.5%;
+        margin-right:29px;
+    }
+    .articles_button{
+        float: right;
+        margin-bottom:5px;
+        margin-right:29px;
+    }
  
     
     
@@ -43,11 +54,30 @@ body {
      display: flex;
      flex-direction: column;
    }
-   .custom_article_element{
+    .custom_article_element{
      width: 100%;
      margin: auto;
      margin-bottom: 2vw;
      }
+    .articles_date{
+        padding-top: 7px;
+        font-size:11px;
+        width: 23.5%;
+        margin-right:10px;
+        color: #000;
+    }
+    .articles_button{
+        float: right;
+        margin-bottom:5px;
+        margin-right:10px;
+        font-size: 9px;
+        padding: 0px 2px;
+    }
+    .primary_title{
+        font-weight:bolder;
+        font-size: 15px;
+        width: 125%;
+    }
 
     .vm_btn{display: none;}
  }
@@ -57,7 +87,7 @@ body {
 @section('content')
 <div class="general" >
     <div class="top_area">
-        <h1 style="font-weight:bolder;font-size:x-large;"  class="h_red">{{ucwords($category->category_name)}}</h1>
+        <h1 class="h_red primary_title">{{ucwords($category->category_name)}}</h1>
     </div>
     @if(isset($category->video) || isset($category->original_image))
         @if(isset($category->video) && $category->is_video==1)
@@ -95,10 +125,10 @@ body {
                     <div>
                         <div style="display: flex; justify-content: space-between;" class="article_lower_left">
                             <h2 style="margin-left:8px; width:100%;" class="secondary_title"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;">{{$rows->post->title}}</a></h2>
-                            <span style="padding-top: 7px; font-size:11px; width: 11.5%;" class="date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>
+                            <span class="date articles_date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>
                         </div>
                         <div class="view_secondary_btn">
-                            <a style="float: right; margin-bottom:5px; font-size:x-small;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
+                            <a href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta articles_button">{{ __('view_more') }}</a>
                         </div> 
                     </div>
                 </div>

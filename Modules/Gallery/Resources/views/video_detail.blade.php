@@ -14,6 +14,10 @@
     font-weight: bolder;
 }
 
+.video_tag{
+    width: 155%;
+}
+
 .related_content_img{
     height: 6vw;
 }
@@ -22,7 +26,10 @@
 
   .h_left {
     width: 100%;
-  } 
+  }
+  .video_tag{
+    width: 100%;
+} 
 
   .h_black_caps {
     font-size: 14px !important;
@@ -171,7 +178,7 @@
     <div class="grid_vids_one">
         <div class="vid_box_left">
             <div class="vid_element_left">
-                <video style="width: 155%;" controls>
+                <video class="video_tag" controls>
                     <source src="{{ asset($video->original) }}" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
@@ -198,7 +205,7 @@
         {{-- <h1 style="font-weight:bolder;font-size:x-large;" class="h_black">{{ $video->title }}</h1> --}}
         <div style="display: flex;">
             <h2 style="font-size: medium; margin-right: 10px; width:75%;" class="h_black">{{ $video->title }}</h2>
-            <span style="font-size: 15px; margin-left: auto; margin-right:10px; margin-top:7px; color:gray;" class="date">{{ date('M d, y', strtotime($video->created_at)) }}</span>
+            <span style="font-size: 12px; margin-left: auto; margin-right:10px; margin-top:7px; color:gray;" class="date">{{ date('M d, y', strtotime($video->created_at)) }}</span>
         
         </div>
         {{-- <br> --}}

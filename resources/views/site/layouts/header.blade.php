@@ -35,7 +35,7 @@
     </script>
     
 
-@elseif(str_contains(currentUrl(), 'wealth') || str_contains($category_slug, 'Wealth') || str_contains(unicode_urldecode(currentUrl()),"دولت") || str_contains(unicode_urldecode(currentUrl()),"ویلتھ") || str_contains(currentUrl(), 'sub_category_name_photos_wpk') || str_contains(currentUrl(), 'detail') )
+@elseif(str_contains(currentUrl(), 'wealth') || str_contains($category_slug, 'Wealth') || str_contains(unicode_urldecode(currentUrl()),"دولت") || str_contains(unicode_urldecode(currentUrl()),"ویلتھ") || str_contains(currentUrl(), 'sub_category_name_photos_wpk') || str_contains(currentUrl(), 'video-detail'))
 
     @include('site.layouts.header.style_1')
 
