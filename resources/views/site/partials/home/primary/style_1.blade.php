@@ -376,11 +376,14 @@
                 @else
                     @php($slug = "تصاویر" )
                 @endif
-                <h2 class="primary_title"><a href="{{route('site.category', ['slug' => $slug])}}" >  <span class="small_i">i</span> {{ __('news') }}  {{ __('photos') }} </a></h2>
-                <div class="news_video_btn">
-                    <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
+                <div class="social_media_container">
+
+                    <h2 class="primary_title" style="padding-top:10px;"><a href="{{route('site.category', ['slug' => $slug])}}" >  <span class="small_i">i</span> {{ __('news') }}  {{ __('photos') }} </a></h2>
+                    <div class="news_video_btn">
+                        <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
+                    </div>
+                        @include('site.partials.components.gallery_images')
                 </div>
-                    @include('site.partials.components.gallery_images')
             @endif
 
             @if(@count($galleryVideos) > 0)

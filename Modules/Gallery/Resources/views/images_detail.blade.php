@@ -41,7 +41,8 @@
       
     <div class="general">
         <div class="top_area">
-            <h2 style="font-weight: bolder" class="h_red">INP-WEALTHPK</h2>
+            {{-- {{ dd($galleryImages) }} --}}
+            <h2 style="font-weight: bolder" class="h_red">{{ $galleryImages->sub_category_name }}</h2>
         </div>
     </div>
 

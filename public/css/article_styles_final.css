@@ -29,6 +29,9 @@ body {
   color: black;
   text-transform: uppercase;
 }
+.h_black_caps:hover {
+  color: black;
+}
 
 .h_black {
   color: black;

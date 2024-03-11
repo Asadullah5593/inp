@@ -78,7 +78,13 @@ body {
 
 <div class="general">
     <div style="margin-bottom: 2vw; margin-top:2vw;" class="top_area">
-        <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
+      <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" ><a class="h_black_caps" href="{{ route('site.category', ['slug' => 'inp-wealthpk']) }}">
+        {{ __(ucwords($category->category_name)) }}/
+        <span style="font-weight:bolder;" class="h_red">{{ __('podcast') }}</span>
+        </a>
+      </h2>
+
+        {{-- <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2> --}}
         {{-- <button class="top_btn">view page</button> --}}
     </div>
 </div>

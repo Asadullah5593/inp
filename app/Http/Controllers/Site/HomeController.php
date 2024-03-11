@@ -263,7 +263,23 @@ class HomeController extends Controller
         ->orderBy('gallery_videos.id', 'desc')
         ->take(6)
         ->get();
-        $galleryImages = GalleryImage::select('gallery_images.*','gallery_images.id AS main_id')->limit(6)->get();
+        // $galleryImages = GalleryImage::select('gallery_images.*','gallery_images.id AS main_id')->limit(6)->get();
+        // $slug === "photos";
+
+        // $category = Category::
+        // where('slug', 'like', '%' . $slug . '%')->
+        // where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+
+        $galleryImages = DB::table('sub_categories')
+					->leftJoin("categories","categories.id","sub_categories.category_id")
+					// ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+					// ->where('albums.slug',"LIKE",'%wealth%')
+					->where('category_id',28)
+					->select('sub_categories.*','categories.category_name')
+                    ->limit(6)
+					// ->orderBy('gallery_images.id', 'desc')
+					->get();
+
         if( $language == 'en') {
             $category = Category::where('slug', 'like', '%videos%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
         } else {
@@ -772,8 +788,16 @@ class HomeController extends Controller
 
     public function getImageDetail($id)
     {
+        // dd($id);
         try{
-            $galleryImages = GalleryImage::where('id', $id)->first();
+            $galleryImages = GalleryImage::
+            leftJoin("categories","categories.id","gallery_images.category_id")
+            ->leftJoin("sub_categories","sub_categories.id","gallery_images.sub_category_id")
+            ->where('gallery_images.id', $id)
+            ->whereNotNull('gallery_images.category_id') // Exclude rows where category_id is null
+            ->select('gallery_images.*','categories.*','sub_categories.*','gallery_images.original_image AS original_image')
+            ->first();
+            // dd($galleryImages);
             $other_images = GalleryImage::limit(6)->orderBy('id', 'desc')->where('id','!=', $galleryImages->id)->get();
 
             return view('gallery::images_detail',compact('galleryImages','other_images'));

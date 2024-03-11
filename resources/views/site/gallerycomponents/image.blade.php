@@ -5,6 +5,18 @@
         row-gap: 1vw;
         column-gap: 1vw;
     }
+    .videos_date{
+        padding-top: 7px;
+        font-size:11px;
+        width: 17.5%;
+        margin-right:-3px;
+        color: gray;
+    }
+    .titles{
+        margin-left:8px;
+        width:100%;
+        font-size:17px;
+    }
 
     @media (max-width: 768px) {
         .custom_all {
@@ -18,6 +30,18 @@
         .hov:hover {
             transform: scale(1.1);
             transition: transform 0.3s;
+        }
+        .videos_date{
+            padding-top: 7px;
+            font-size:11px;
+            width: 23.5%;
+            margin-right:5px;
+            color: gray;
+        }
+        .titles{
+            margin-left:8px;
+            width:100%;
+            font-size:14px;
         }
     }
 </style>
@@ -54,7 +78,10 @@
             <a href="{{ route('image.detail', $item->id) }}">
                 <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img">
             </a>
-            <h4 class="h_black">{{ $item->title }}</h4>
+            <div style="display: flex;">
+                <h4 class="h_black titles">{{ $item->title }}</h4>
+                <span class="date videos_date">{{ date('M d, y', strtotime($item->created_at)) }}</span>
+            </div>
         </div> 
         <!--<a href="{{ route('image.categories', $item->id) }}">-->
         <!--    <div class="custom_content">-->

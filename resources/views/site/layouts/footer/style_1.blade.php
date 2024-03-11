@@ -103,13 +103,18 @@
 								
 								
 
-                                @foreach($categories->whereNotIn('slug',$categoriesLists) as $rows)
-									@if($rows->slug=='pak-saudi-service' || $rows->slug=='پاک-سعودی-سروس')
-								<li><a href="{{route('site.category', ['slug' => $rows->slug])}}">{{$rows->category_name}}</a></li>
-									@else
-								<li><a href="{{route('site.category', ['slug' => $rows->slug])}}"><span class="foot_color_">i</span>{{$rows->category_name}}</a></li>
-									@endif
+                                @foreach($categories->whereNotIn('slug', $categoriesLists) as $rows)
+                                @if($rows->slug == 'pak-saudi-service' || $rows->slug == 'پاک-سعودی-سروس')
+                                    <li><a href="{{route('site.category', ['slug' => $rows->slug])}}">{{$rows->category_name}}</a></li>
+                                @elseif($rows->slug == 'inp-wealthpk')
+                                @else
+                                    <li><a href="{{route('site.category', ['slug' => $rows->slug])}}"><span class="foot_color_">i</span>{{$rows->category_name}}</a></li>
+                                @endif
                                 @endforeach
+                                <li><a href="{{route('site.category', ['slug' => $wpk->slug])}}" ><span class="foot_color_">i</span>{{$wpk->category_name}}</a></li>
+								@foreach($wpksubCategories as $row)
+								<li><a href="{{route('site.sub-category', ['category' => $wpk->slug,'slug'=> $row->slug])}}" >{{$row->sub_category_name}}</a></li>
+								@endforeach
 								@foreach($categories->whereIn('slug',$categoryLists) as $rows)
 								<li><a href="{{route('site.category', ['slug' => $rows->slug])}}"><span class="foot_color_">i</span>{{$rows->category_name}}</a></li>
 								@endforeach

@@ -101,7 +101,11 @@ body {
 </div>
 <div class="general" >
     <div class="top_area">
-        <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" >{{ucwords($category->category_name)}}/ <span  style="font-weight:bolder;" class="h_red">articles</span></h2>
+        <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" ><a class="h_black_caps" href="{{ route('site.category', ['slug' => 'inp-wealthpk']) }}">
+            {{ __(ucwords($category->category_name)) }}/
+            <span style="font-weight:bolder;" class="h_red">{{ __('Articles') }}</span>
+        </a>
+        </h2>
         {{-- <button class="top_btn">view page</button> --}}
     </div>
     @if(@count($otherPosts) > 0)
@@ -124,7 +128,7 @@ body {
                 <div class="article_inner_bottom">
                     <div>
                         <div style="display: flex; justify-content: space-between;" class="article_lower_left">
-                            <h2 style="margin-left:8px; width:100%;" class="secondary_title"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;">{{$rows->post->title}}</a></h2>
+                            <h2 style="margin-left:18px; width:100%;" class="secondary_title"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;">{{$rows->post->title}}</a></h2>
                             <span class="date articles_date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>
                         </div>
                         <div class="view_secondary_btn">
