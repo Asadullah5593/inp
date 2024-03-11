@@ -3,16 +3,7 @@
 @section('content')
 
 @include('site.partials.breaking_news')
-<style>
-    .position{
-        position: absolute;
-        right:0px; 
-        top:-6px !important;
-    }
-    .date_position{
-        padding-top: 0px !important;
-    }
-</style>
+
 <div class="main_container">
     <div class="news_container">
         <!-- International news block -->
@@ -36,13 +27,23 @@
                     </div>
                 </div>
                 @else
+                {{-- {{ dd($category->slug) }} --}}
+                @if (str_contains($category->slug, 'pak-saudi-service') || str_contains($category->slug, 'pak-china'))
                 <div class="page_banner">
                     <div class="banner_inner">
                         <div class="image_block">
                             <img src="{{asset($category->original_image)}}" alt=""> 
                         </div>
                     </div>
-                </div>
+                </div>                                
+                @endif
+                {{-- <div class="page_banner">
+                    <div class="banner_inner">
+                        <div class="image_block">
+                            <img src="{{asset($category->original_image)}}" alt=""> 
+                        </div>
+                    </div>
+                </div> --}}
                 @endif
             @endif
             <!-- LATEST START -->

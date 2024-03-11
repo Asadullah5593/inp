@@ -46,7 +46,7 @@ body {
         margin-right:29px;
     }
     .titles{
-        margin-left:8px;
+        margin-left:18px;
         width:100%;
         font-size:19px;
     }
@@ -156,7 +156,12 @@ body {
 <div class="general" >
     <div class="top_area">
         <div class="h_left" style="padding-bottom: 15px;">
-            <h2 class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span  style="font-weight:bolder;" class="h_red">{{ __('Articles') }} </span></h2>
+            <h2 class="primary_title h_black_caps">
+                <a class="h_black_caps" href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}">
+                    {{ __(ucwords($category->category_name)) }}/
+                    <span style="font-weight:bolder;" class="h_red">{{ __('Articles') }}</span>
+                </a>
+            </h2>
         </div>
         <div class="view_all_btn h_right">
             <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
@@ -239,7 +244,7 @@ body {
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
             <div class="h_left" style="padding-bottom: 15px;">
-                <h2 class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">{{ __('Videos') }}</span></h2>
+                <h2 class="primary_title h_black_caps"><a class="h_black_caps" href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">{{ __('Videos') }}</span></a></h2>
 
             </div>
             <div class="h_right">
@@ -271,6 +276,7 @@ body {
                     {{-- {{ dd($item) }} --}}
                     <div class="custom_content">
                       <img src="{{ asset($item->og_image) }}" alt="{{ $item->title }}" class="video_section_img">
+                      <img alt="" class="customestyle" src="{{asset('images/video_playicon.png')}}"/>
                       <div style="display: flex;">
                         <h2 class="h_black titles">{{ $item->title }}</h2>
                         <span class="date videos_date">{{ date('M d, y', strtotime($item->created_at)) }}</span>
@@ -293,8 +299,7 @@ body {
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
             <div class="h_left" style="padding-bottom: 15px;">
-                <h2 class="primary_title h_black_caps" >{{__(ucwords($category->category_name))}}/ <span style="font-weight: bolder;" class="h_red">photos</span></h2>
-
+                <h2 class="primary_title h_black_caps"><a class="h_black_caps" href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}">{{__(ucwords($category->category_name))}}/ <span style="font-weight: bolder;" class="h_red">photos</span></a></h2>
             </div>
             <div class="h_right">
                 <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
@@ -328,7 +333,7 @@ body {
         <div class="podcast_section">
             <div style="margin-top:2vw;" class="top_area">
                 <div class="h_left" style="padding-bottom: 15px;">
-                    <h2 class="primary_title h_black_caps">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">podcast</span></h2>
+                    <h2 class="primary_title h_black_caps"><a class="h_black_caps" href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">podcast</span></a></h2>
 
                 </div>
                 <div class="h_right">

@@ -772,6 +772,7 @@ class ArticleController extends Controller
 					->leftJoin('videos','videos.id','gallery_videos.video_id')
 					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
 					->where('gallery_videos.category_id', $category->id)
+					->orderBy('gallery_videos.id','desc')
 					->take(6)
 					->get();
 					// $galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')

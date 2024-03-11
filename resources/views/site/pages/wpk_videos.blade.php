@@ -55,7 +55,12 @@ body {
 {{-- vids.... --}}
 <div class="general" >
     <div class="top_area">
-        <h2 style="font-weight:bolder;font-size: 20px; margin-bottom:10px;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2>
+      <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps" ><a class="h_black_caps" href="{{ route('site.category', ['slug' => 'inp-wealthpk']) }}">
+        {{ __(ucwords($category->category_name)) }}/
+        <span style="font-weight:bolder;" class="h_red">{{ __('videos') }}</span>
+        </a>
+      </h2>
+        {{-- <h2 style="font-weight:bolder;font-size: 20px; margin-bottom:10px;" class="h_black_caps" >inp-wealthpk/ <span style="font-weight:bolder;" class="h_red">videos</span></h2> --}}
     </div>
     <div class="team custom_all">
         
