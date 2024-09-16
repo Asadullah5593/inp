@@ -44,6 +44,7 @@ use Session;
 use App\PostCategory;
 use Modules\Gallery\Entities\Audio;
 use Modules\Post\Entities\SubCategory;
+use Modules\Language\Entities\Language;
 class HomeController extends Controller
 {
     
@@ -242,14 +243,31 @@ class HomeController extends Controller
         //     $query->whereNotIn('category_id', $excludedCategories);
         // })->orderby('id','desc')->get();
 
-        $featuredSliderPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
-            $query->where(['featured'=>'1','status' => 1,'slider' =>'1','visibility' => 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
-        })
-        ->whereNotIn('category_id', $excludedCategories)
-        ->groupBy('post_id')
-        ->orderBy('post_id','desc')
-        ->limit(10)
-        ->get();
+		$featuredSliderPosts = PostCategory::with(['post', 'category'])
+		->whereHas('post', function($query) {
+			$query->where([
+				'featured' => '1',
+				'status' => 1,
+				'slider' => '1',
+				'visibility' => 1,
+				'language' => LaravelLocalization::setLocale() ?? settingHelper('default_language')
+			])
+			->whereNotNull('banner_image_id')
+			->whereNotNull('resp_banner_image_id');
+		})
+		->whereNotIn('category_id', $excludedCategories)
+		->groupBy('post_id')
+		->orderBy('post_id', 'desc')
+		->limit(10)
+		->get();
+        // $featuredSliderPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+        //     $query->where(['featured'=>'1','status' => 1,'slider' =>'1','visibility' => 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+        // })
+        // ->whereNotIn('category_id', $excludedCategories)
+        // ->groupBy('post_id')
+        // ->orderBy('post_id','desc')
+        // ->limit(10)
+        // ->get();
 
         $allGalleryVideos = GalleryVideo::get();
 
@@ -279,6 +297,18 @@ class HomeController extends Controller
                     ->limit(6)
 					// ->orderBy('gallery_images.id', 'desc')
 					->get();
+
+        // $galleryImages = DB::table('sub_categories')
+        //             ->leftJoin("categories","categories.id","sub_categories.category_id")
+        //             // ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+        //             // ->where('albums.slug',"LIKE",'%wealth%')
+        //             ->where('category_id',27)
+        //             ->select('sub_categories.*','categories.category_name')
+        //             ->limit(6)
+        //             // ->orderBy('gallery_images.id', 'desc')
+        //             ->get();
+            // dd($galleryImages);
+
 
         if( $language == 'en') {
             $category = Category::where('slug', 'like', '%videos%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
@@ -319,7 +349,7 @@ class HomeController extends Controller
         // dd($nonPrivateAccountMedias);
         // https://www.instagram.com/web/search/topsearch/?query=<username>
 
-// https://www.instagram.com/p/CcnSFgiN1L1rTGWvBhYj_EJLO1rVOG_CR9hSZo0
+		// https://www.instagram.com/p/CcnSFgiN1L1rTGWvBhYj_EJLO1rVOG_CR9hSZo0
         // $instagram = new \InstagramScraper\Instagram(new \GuzzleHttp\Client());
         // $nonPrivateAccountMedias = $instagram->getMediasFromFeed('demosociallinks',5);
         // dd($nonPrivateAccountMedias[0]->getLink());
@@ -328,7 +358,7 @@ class HomeController extends Controller
         
         $now = Carbon::now()->toDateTimeString();
         // ->whereTime('created_at','<',$now)->whereTime('duration','>',$now)
-// dd($now);
+		// dd($now);
         // dd(Carbon::create($request->user()->timezone));
 
         $featuredCategories = Category::where('is_featured','1')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->orderBy('order','asc')->orderBy('created_at','asc')->get();
@@ -339,9 +369,9 @@ class HomeController extends Controller
         // ->limit(3)
         // ->get();
 
-//         $posts = Post::orderBy('id','desc')->get();
-//         dd($posts);
-// dd(Carbon::now()->toTimeString());
+		//         $posts = Post::orderBy('id','desc')->get();
+		//         dd($posts);
+		// dd(Carbon::now()->toTimeString());
 
         // $featuredScheduledPosts = Post::where('featured','1')
         // ->whereDate('duration', Carbon::now()->toDateString())
@@ -400,23 +430,23 @@ class HomeController extends Controller
 		$status = [];
       //Instagram Feed
 
-    //   $instagram = \InstagramScraper\Instagram::withCredentials(new \GuzzleHttp\Client(), 'demosociallinks', 'admin@123456789', new Psr16Adapter('Files'));
-    //   // $instagram = \InstagramScraper\Instagram::withCredentials(new \GuzzleHttp\Client(), env('INSTAGRAM_USERNAME'), env('INSTAGRAM_PASSWORD'), new Psr16Adapter('Files'));
-      
-    //   $instagram->login();
-    //   $instagram->savesession();
-    //   $Insta_feed  = $instagram->getFeed(1);
-      
-   //Youtube
+		//   $instagram = \InstagramScraper\Instagram::withCredentials(new \GuzzleHttp\Client(), 'demosociallinks', 'admin@123456789', new Psr16Adapter('Files'));
+		//   // $instagram = \InstagramScraper\Instagram::withCredentials(new \GuzzleHttp\Client(), env('INSTAGRAM_USERNAME'), env('INSTAGRAM_PASSWORD'), new Psr16Adapter('Files'));
+		
+		//   $instagram->login();
+		//   $instagram->savesession();
+		//   $Insta_feed  = $instagram->getFeed(1);
+		
+		//Youtube
 
-//    $API_Key    = env('YOUTUBE_API_KEY'); 
+		//    $API_Key    = env('YOUTUBE_API_KEY'); 
 
-//    $API_Key    = Config::get("services.youtube.youtube_api_id"); 
-        
-//    $Channel_ID = 'UCyIz8xeaU78aR4WkJ0kv02g'; 
-//    $Max_Results = 1; 
-//    $apiData = file_get_contents("https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=UCyIz8xeaU78aR4WkJ0kv02g&maxResults=1&order=date&type=video&key=".$API_Key); 
-//    $yt_data = json_decode($apiData);
+		//    $API_Key    = Config::get("services.youtube.youtube_api_id"); 
+				
+		//    $Channel_ID = 'UCyIz8xeaU78aR4WkJ0kv02g'; 
+		//    $Max_Results = 1; 
+		//    $apiData = file_get_contents("https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=UCyIz8xeaU78aR4WkJ0kv02g&maxResults=1&order=date&type=video&key=".$API_Key); 
+		//    $yt_data = json_decode($apiData);
 
         // END SOCIAL MEDIA
         // $logo = Setting::where('title', 'logo')->first(); 
@@ -425,8 +455,864 @@ class HomeController extends Controller
         // $color3 = Setting::where('title', 'color3')->first();
 
 
-        return view('site.pages.home', compact('categories','primarySection','primarySectionPosts', 'sliderPosts', 'categorySections','video_posts','totalPostCount','latest_posts','featuredSliderPosts','featuredCategories','galleryVideos','featuredScheduledPostsAll','breakingNews','status','featuredScheduledPostsIds','allGalleryVideos','galleryImages','sub_category'));
+			if( $language == 'en') {
+				$slug = 'inp-wealthpk';
+			} else {
+				$slug = 'آئی-این-پی-ویلتھ-پی-کے';
+			}
+			// dd($slug);
+			$category = Category::where('slug', $slug)->first();
+			// dd($category);
+
+			$locale  = Config::get('app.locale');
+
+			// $language =  Language::where('code',$locale)->first();
+
+			if(isset($category->id))
+			{
+				$id = $category->id;
+			
+				if(str_contains($slug, 'wealth') || str_contains($slug, 'دولت') || str_contains($slug,'ویلتھ'))
+				{
+					
+					if( $language == 'en') {
+						$category = Category::where('slug', 'like', '%wealth%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+					} else {
+						$category = Category::where('slug', 'like', '%ویلتھ%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+					}
+					// dd($category);
+					// $category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+                   
+					$otherPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+						$query->where(['status' => 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+					})
+					->orderby('post_id','desc')
+					->where('category_id',$category->id)
+					->groupBy('post_id')
+
+					->paginate('4');
+	
+					$galleryVideoWpk = new GalleryVideo;
+						
+					$galleryVideosWpk = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+					->leftJoin('videos','videos.id','gallery_videos.video_id')
+					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+					->where('gallery_videos.category_id', $category->id)
+					->orderBy('gallery_videos.id','desc')
+					->take(6)
+					->get();
+					// dd($slug);
+					// $category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+
+					if( $language == 'en') {
+						$category = Category::where('slug', 'like', '%wealth%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+					} else {
+						$category = Category::where('slug', 'like', '%ویلتھ%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+					}
+
+					$galleryImagesWpk = DB::table('sub_categories')
+					->leftJoin("categories","categories.id","sub_categories.category_id")
+					->where('category_id',$category->id)
+					->whereNotIn('sub_categories.id', [63, 65, 66, 67]) // Exclude sub_categories with these IDs
+					->select('sub_categories.*','categories.category_name')
+					->take(6) // Limit the results to the last 4 images
+					->get();
+
+					$audios = DB::table('audio')->limit(6)->get();
+	
+				}
+			}
+        return view('site.pages.home', compact('categories','primarySection','primarySectionPosts', 'sliderPosts', 'categorySections','video_posts','totalPostCount','latest_posts','featuredSliderPosts','featuredCategories','galleryVideos','featuredScheduledPostsAll','breakingNews','status','featuredScheduledPostsIds','allGalleryVideos','galleryImages','sub_category','category','audios','galleryImagesWpk','galleryVideosWpk','galleryVideoWpk','otherPosts'));
     }
+
+
+    // public function postByCategory($slug)
+	// {
+	// 	try {
+	// 		$category = Category::where('slug', $slug)->first();
+
+	// 		$locale  = Config::get('app.locale');
+
+	// 		$language =  Language::where('code',$locale)->first();
+
+	// 		if(isset($category->id))
+	// 		{
+	// 			$id = $category->id;
+			
+	// 			if(str_contains($slug, 'xinhua') || str_contains($slug, 'شِنہوا') || str_contains($slug, 'شنہوا'))
+	// 			{
+					
+	// 				$xinhuaCategory = Category::where('slug', 'like', '%' .$slug. '%')->first();
+	// 				$category_id = $xinhuaCategory->id;
+					
+	// 				// $featuredSliderPosts = Post::where(['featured'=>'1','status' => 1,'slider' =>'1'])->with(['postCategory'])->whereHas('postCategory', function($query) use ($category_id){ 
+	// 				// 	$query->where('category_id', $category_id);
+	// 				//  })->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+					
+	// 				$featuredSliderPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+	// 					$query->where(['featured'=>'1','status' => 1,'slider' =>'1','visibility' => 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->with(['bannerImage']);
+	// 				})
+	// 				->where('category_id',$xinhuaCategory->id)
+	// 				->groupBy('post_id')
+	// 				->orderBy('id','DESC')
+	// 				->limit(10)
+	// 				->get();
+
+	// 				$featuredSubCategories = SubCategory::where('category_id',$category_id)->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+					
+	// 				$galleryVideos = GalleryVideo::where('video_url_type','=', 'mp4_url')->orWhereNull('video_url_type')->get();
+
+	// 				// $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
+	// 				$breakingNewss  = Cache::rememberForever('breakingNewssAuth',function (){
+	// 					return Post::select('id', 'slug', 'title','updated_at')->orderBy('created_at','desc')
+	// 						->where('breaking',1)
+	// 						->where('visibility', 1)
+	// 						->where('status', 1)
+	// 						->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 						->limit(10)->get();
+	// 					});
+
+	// 				// $featuredScheduledPosts = Post::where(['featured'=>'1','category_id' => $xinhuaCategory->id])
+	// 				// ->whereDate('duration', Carbon::now()->toDateString())
+	// 				// ->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 				// ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 				// ->orderBy('order','asc')
+	// 				// ->limit(3)
+	// 				// ->get();
+
+	// 				$featuredScheduledPostsAll = PostCategory::with(['post','category'])->whereHas('post', function ($query) {
+	// 					$query->where('featured','1')
+	// 					->where('visibility', 1)
+	// 					->whereDate('duration', '>=', Carbon::now()->format('Y-m-d H:i:s'))
+	// 					// ->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 					->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 					->orderBy('order','asc');
+	// 				})->where('category_id',$xinhuaCategory->id)
+	// 				// ->groupBy('post_id')
+
+	// 				->get();
+
+	// 				$featuredScheduledPostsIds = $featuredScheduledPostsAll->pluck('post_id')->toArray();
+
+	// 				$galleryImages = imagesGallery::whereHas('album',function($query){
+	// 					$query->where('slug', 'like', '%' ."photo-bank". '%');
+	// 				})->orderBy('id','desc')->get();
+
+					
+	// 				return view('site.partials.home.primary.style_2',compact('featuredSliderPosts','featuredSubCategories','galleryVideos','breakingNewss','featuredScheduledPostsAll','featuredScheduledPostsIds','galleryImages','language'));
+	
+	// 			}
+
+	// 			// else if(str_contains($slug, 'saudi') || str_contains($slug, 'سعودی'))
+	// 			// {
+
+	// 			// 	$saudiCategory = Category::where('slug', 'like', '%' . $slug. '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+	
+	// 			// 	$category_id = $saudiCategory->id;
+	// 			// 	// $featuredSliderPosts = Post::where(['featured'=>'1','status' => 1,'slider' =>'1'])->with(['postCategory'])->whereHas('postCategory', function($query) use ($category_id){ 
+	// 			// 	// 	$query->where('category_id', $category_id);
+	// 			// 	//  })->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+	
+	// 			// 	$featuredSliderPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+	// 			// 		$query->where(['featured'=>'1','status' => 1,'slider' =>'1'])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->with(['bannerImage']);
+	// 			// 	})
+	// 			// 	->where('category_id',$saudiCategory->id)
+	// 			// 	->groupBy('post_id')
+	// 			// 	->orderby('created_at','desc')
+	// 			// 	->get();
+
+	// 			// 	$featuredSubCategories = SubCategory::with(['postCategory'])->where('category_id',$id)->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+	
+	// 			// 	// $featuredScheduledPosts = Post::where(['featured'=>'1','category_id' => $saudiCategory->id])
+	// 			// 	// ->whereDate('duration', Carbon::now()->toDateString())
+	// 			// 	// ->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 			// 	// ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 			// 	// ->orderBy('order','asc')
+	// 			// 	// ->limit(3)
+	// 			// 	// ->get();
+
+	// 			// 	$featuredScheduledPosts = PostCategory::with(['post','category'])->whereHas('post', function ($query) {
+	// 			// 		$query->where('featured','1')
+	// 			// 		->whereDate('duration', Carbon::now()->toDateString())
+	// 			// 		->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 			// 		->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 			// 		->orderBy('order','asc');
+	// 			// 	})->where(['category_id' => $saudiCategory->id])
+	// 			// 	->limit(3)
+	// 			// 	->get();
+
+
+	// 			// 	$featuredScheduledPostsIds = $featuredScheduledPosts->pluck('post_id')->toArray();
+
+
+	// 			// 	$galleryVideo = new GalleryVideo;
+	
+	// 			// 	// $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
+					
+	// 			// 	$galleryVideos = GalleryVideo::get();
+
+	// 			// 	$galleryImages = imagesGallery::get();
+
+
+	// 			// 	$breakingNewss  = Cache::rememberForever('breakingNewssAuth',function (){
+	// 			// 		return Post::select('id', 'slug', 'title','updated_at')->orderBy('created_at','desc')
+	// 			// 			->where('breaking',1)
+	// 			// 			->where('visibility', 1)
+	// 			// 			->where('status', 1)
+	// 			// 			->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 			// 			->limit(10)->get();
+	// 			// 		});
+
+	// 			// 	return view('site.partials.home.primary.style_3',compact('featuredSliderPosts','featuredSubCategories','galleryVideos','breakingNewss','featuredScheduledPosts','featuredScheduledPostsIds','galleryImages','language'));
+	
+	// 			// }
+	// 			// else if(str_contains($slug, 'economy') || str_contains($slug, 'culture') || str_contains($slug, 'human-rights')  || str_contains($slug, 'ثقافت')  || str_contains($slug, 'معیشت')  || str_contains($slug, 'حقوق'))
+	// 			// {
+	// 			// 	$subCategories 			= [];
+	// 			// 	$featuredSliderPosts 	= [];
+	// 			// 	$featuredSubCategories 	= [];
+	// 			// 	// $category = Category::where('category_name', 'like', '%' . "economy" . '%')->orWhere('category_name', 'like', '%' . "culture" . '%')->orWhere('category_name', 'like', '%' . "human-rights" . '%')->first();
+	// 			// 	$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+
+	// 			// 	if(isset($category->id))
+	// 			// 	{
+	// 			// 		$subCategories = $category->subCategory;
+	// 			// 		$category_id = $category->id;
+
+	// 			// 		// $featuredSliderPosts = Post::where(['featured'=>'1','status' => 1,'slider' =>'1','category_id' => $category->id])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+
+	// 			// 		// $featuredSliderPosts = Post::where(['featured'=>'1','status' => 1,'slider' =>'1'])->with(['postCategory'])->whereHas('postCategory', function($query) use ($category_id){ 
+	// 			// 		// 		$query->where('category_id', $category_id);
+	// 			// 		// 	 })
+	// 			// 		// ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->orderBy('id','desc')->get();
+		
+	// 			// 		$featuredSliderPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+	// 			// 			$query->where(['featured'=>'1','status' => 1,'slider' =>'1','visibility'=> 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->with(['bannerImage']);
+	// 			// 		})
+	// 			// 		->where('category_id',$category_id)
+	// 			// 		->groupBy('post_id')
+	// 			// 		->orderBy('id','DESC')
+	// 			// 		->get();
+
+
+	// 			// 		$featuredSubCategories = SubCategory::where('category_id',$id)->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+
+							
+	// 			// 		// $featuredScheduledPosts = Post::where(['featured'=>'1','category_id' => $category->id])
+	// 			// 		// ->whereDate('duration', Carbon::now()->toDateString())
+	// 			// 		// ->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 			// 		// ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 			// 		// ->orderBy('order','asc')
+	// 			// 		// ->limit(3)
+	// 			// 		// ->get();
+
+						
+	// 			// 		$featuredScheduledPosts = PostCategory::with(['post','category'])->whereHas('post', function ($query) {
+	// 			// 			$query->where('featured','1')
+	// 			// 			->where('visibility', 1)
+	// 			// 			->whereDate('duration', Carbon::now()->toDateString())
+	// 			// 			->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 			// 			->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 			// 			->orderBy('order','asc');
+	// 			// 		})->where('category_id',$category_id)
+	// 			// 		->get();
+	// 			// 		$featuredScheduledPostsIds = $featuredScheduledPosts->pluck('post_id')->toArray();
+		
+	// 			// 	}
+				
+	// 			// 	$galleryVideo = new GalleryVideo;
+	
+	// 			// 	// $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
+					
+	// 			// 	$galleryVideos = GalleryVideo::get();
+
+	// 			// 	$galleryImages = imagesGallery::get();
+
+	// 			// 	$breakingNewss  = Cache::rememberForever('breakingNewssAuth',function (){
+	// 			// 		return Post::select('id', 'slug', 'title','updated_at')->orderBy('id','desc')
+	// 			// 			->where('breaking',1)
+	// 			// 			->where('visibility', 1)
+	// 			// 			->where('status', 1)
+	// 			// 			->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 			// 			->limit(10)->get();
+	// 			// 		});
+
+	// 			// 	$primary_menu = Cache::rememberForever('primary_menu', function (){
+	// 			// 		return MenuLocation::with(['menuItem.children', 'menuItem.page'])
+	// 			// 			->where('title', 'Primary')->first();
+	// 			// 	 });
+
+	// 			// 	 $primaryMenu = $primary_menu->menuItem->where('parent','==', '')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+
+	// 			// 	 view('site.pages.category_posts', compact('category','posts', 'widgets', 'totalPostCount', 'id','latest_posts','other_posts','featuredSliderPosts','featuredScheduledPosts','breakingNewss','featuredScheduledPostsIds'));
+	
+	// 			// }
+	// 			else if(str_contains($slug, 'wealth') || str_contains($slug, 'دولت') || str_contains($slug,'ویلتھ'))
+	// 			{
+					
+	// 				$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+					
+	// 				// $featuredSliderPosts = Post::where(['featured'=>'1','status' => 1,'slider' =>'1','category_id' => $category->id])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+	// 				$featuredSliderPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+	// 					$query->where(['featured'=>'1','status' => 1,'slider' =>'1','visibility'=> 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->with(['bannerImage']);
+	// 				})
+	// 				->where('category_id',$category->id)
+	// 				->groupBy('post_id')
+	// 				->orderby('post_id','desc')
+	// 				->limit(10)
+	// 				->get();
+			
+	// 				$featuredSliderPostsIds = $featuredSliderPosts->pluck('post_id')->toArray();
+	// 				// $otherPosts = Post::where(['status' => 1,'category_id' => $category->id])->whereNotIn('id', $featuredSliderPostsIds)->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+					
+	// 				$otherPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+	// 					$query->where(['status' => 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 				})
+	// 				->orderby('post_id','desc')
+	// 				->where('category_id',$category->id)
+	// 				->groupBy('post_id')
+
+	// 				->paginate('4');
+
+	// 				$breakingNewss  = Cache::rememberForever('breakingNewssAuth',function (){
+	// 					return Post::select('id', 'slug', 'title','updated_at')->orderBy('id','desc')
+	// 						->where('breaking',1)
+	// 						->where('visibility', 1)
+	// 						->where('status', 1)
+	// 						->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 						->limit(10)->get();
+	// 					});
+	// 				// dd($other_posts);
+	// 				// dd($featuredSliderPosts);
+	// 				// $featuredSubCategories = SubCategory::where('category_id',$id)->get();
+	
+	// 				$galleryVideo = new GalleryVideo;
+	
+	// 				// $galleryVideos = $galleryVideo->getYoutubeVideoDetail();
+					
+	// 				$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+	// 				->leftJoin('videos','videos.id','gallery_videos.video_id')
+	// 				->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+	// 				->where('gallery_videos.category_id', $category->id)
+	// 				->orderBy('gallery_videos.id','desc')
+	// 				->take(6)
+	// 				->get();
+	// 				// $galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+	// 				// ->leftJoin('videos','videos.id','gallery_videos.video_id')
+	// 				// ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+	// 				// ->where('albums.slug',"LIKE",'%wealth%')
+	// 				// ->get();
+
+	// 				// $galleryImages = imagesGallery::leftJoin('albums','albums.id','gallery_images.album_id')->select('albums.*', 'gallery_images.*', 'gallery_images.id as id')->whereHas('album',function($query){
+	// 				// 	$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 				// })
+	// 				// ->where('albums.slug',"LIKE",'%wealth%')
+	// 				// ->orderBy('gallery_images.created_at','desc')
+	// 				// ->take(6) // Limit the results to the last 4 images
+	// 				// ->get();
+	// 				$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+
+	// 				$galleryImages = DB::table('sub_categories')
+	// 				->leftJoin("categories","categories.id","sub_categories.category_id")
+	// 				// ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+	// 				// ->where('albums.slug',"LIKE",'%wealth%')
+	// 				->where('category_id',$category->id)
+	// 				->whereNotIn('sub_categories.id', [63, 65, 66, 67]) // Exclude sub_categories with these IDs
+	// 				->select('sub_categories.*','categories.category_name')
+	// 				// ->orderBy('gallery_images.id', 'desc')
+	// 				->take(6) // Limit the results to the last 4 images
+	// 				->get();
+	// 	            // dd($galleryImages);
+
+	// 				$audios = DB::table('audio')->limit(6)->get();
+
+
+	// 				return view('site.partials.home.primary.style_4',compact('category','featuredSliderPosts','galleryVideos','otherPosts','breakingNewss','galleryImages','audios'));
+	
+	// 			}
+	// 			else if($slug === "videos" || $slug === "ویڈیوز" )
+	// 			{
+	// 				$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+	// 				$albums = DB::table('albums')->select('*')->get();
+	// 				$sub_category = SubCategory::where('category_id', $category->id)->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+	// 				$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+	// 				->leftJoin('videos','videos.id','gallery_videos.video_id')
+	// 				->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+	// 				->orderBy('videos.id','desc')
+	// 				->take(200)
+	// 				->get();
+					
+	// 				$galleryImages = [];
+
+	// 				return view('site.pages.gallery', compact('galleryVideos','slug','category','albums','sub_category'));
+					
+	// 				// return view('site.pages.gallery',compact('galleryVideos','slug','galleryImages'));
+	
+	// 			}
+	// 			else if($slug === "photos" || $slug === "تصاویر")
+	// 			{
+	// 				$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+
+	// 				$galleryImages = DB::table('sub_categories')
+	// 				->leftJoin("categories","categories.id","sub_categories.category_id")
+	// 				// ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+	// 				// ->where('albums.slug',"LIKE",'%wealth%')
+	// 				->where('category_id',$category->id)
+	// 				->select('sub_categories.*','categories.category_name')
+	// 				// ->orderBy('gallery_images.id', 'desc')
+	// 				->get();
+	// 				// dd($galleryImages);
+				
+	// 			// 	$galleryImages = imagesGallery::whereHas('album',function($query){
+	// 			// 		$query->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 			// 	})->orderBy('created_at','desc')->get();
+					
+
+	// 				$galleryVideos = [];
+
+	// 				$albums = DB::table('albums')->where('language','en')->select('*')->get();
+					
+	// 				return view('site.pages.gallery', compact('galleryImages','slug','category','albums'));
+					
+	// 				// return view('site.pages.gallery',compact('galleryVideos','slug','galleryImages'));
+	
+	// 			}
+	// 			else{
+					
+	// 				$posts = Post::with(['image', 'user'])->where('category_id', $id)->where('visibility', 1)
+	// 					->where('status', 1)
+	// 					->when(Sentinel::check() == false, function ($query) {
+	// 						$query->where('auth_required', 0);
+	// 					})
+	// 					->orderBy('id', 'desc')
+	// 					->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->limit(6)
+	// 					->get();
+		
+	// 				$totalPostCount = Post::where('category_id', $id)->where('visibility', 1)
+	// 					->where('status', 1)
+	// 					->when(Sentinel::check() == false, function ($query) {
+	// 						$query->where('auth_required', 0);
+	// 					})
+	// 					->orderBy('id', 'desc')
+	// 					->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 					->count();
+		
+	// 				$widgetService = new WidgetService();
+	// 				$widgets = $widgetService->getWidgetDetails();
+		
+	// 				//dd($relatedPost);
+		
+	// 				$tracker = new VisitorTracker();
+	// 				$tracker->page_type = \App\Enums\VisitorPageType::PostByCategoryPage;
+	// 				$tracker->url = \Request::url();
+	// 				$tracker->source_url = \url()->previous();
+	// 				$tracker->ip = \Request()->ip();
+	// 				$tracker->agent_browser = UserAgentBrowser(\Request()->header('User-Agent'));
+	// 				$tracker->save();
+		
+	// 				// $latest_posts = Post::with(['image', 'user'])->where('category_id', $id)->where('visibility', 1)
+	// 				// 	->where('status', 1)
+	// 				// 	->when(Sentinel::check() == false, function ($query) {
+	// 				// 		$query->where('auth_required', 0);
+	// 				// 	})
+	// 				// 	->orderBy('id', 'desc')
+	// 				// 	->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 				// 	->latest()
+	// 				// 	->take(3)
+	// 				// 	->get();
+
+	// 				// $latest_posts= PostCategory::Join('posts','posts.id','=','post_category.post_id')
+	// 				// ->Join('categories','categories.id','=','post_category.category_id')
+	// 				// ->where('categories.id', $id)
+	// 				// ->where('posts.visibility', 1)
+	// 				// ->where('posts.status', 1)
+	// 				// ->when(Sentinel::check() == false, function ($query) {
+	// 				// 	$query->where('posts.auth_required', 0);
+	// 				// })
+	// 				// ->orderBy('posts.id', 'desc')
+	// 				// ->where('posts.language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 				// ->groupBy('posts.id','categories.id')
+	// 				// ->selectRaw('posts.id as posts_id,categories.category_name')
+	// 				// ->take(3)
+	// 				// ->get();
+
+					
+	// 				$latest_posts = PostCategory::with(['post', 'category'])
+	// 				->whereHas('post', function ($query) {
+	// 					$query
+	// 					->where('featured','1')->where('visibility', 1)
+	// 					->where('status', 1)
+	// 					->when(Sentinel::check() == false, function ($query) {
+	// 							$query->where('auth_required', 0);
+	// 					})
+	// 					->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 				})
+	// 				->where('category_id', $id)
+	// 				->orderBy('post_id', 'desc')
+	// 				// ->latest()
+	// 				// ->take(3)
+	// 				->get();
+
+					
+	// 				$latest_ids = $latest_posts->pluck('post_id')->toArray();
+					
+	// 				// $other_posts = Post::with(['image', 'user'])->where('category_id', $id)->where('visibility', 1)
+	// 				// 	->where('status', 1)
+	// 				// 	->when(Sentinel::check() == false, function ($query) {
+	// 				// 		$query->where('auth_required', 0);
+	// 				// 	})
+	// 				// 	->orderBy('id', 'desc')
+	// 				// 	->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 				// 	->latest()
+	// 				// 	->whereNotIn('id',$latest_ids)
+	// 				// 	->paginate('50');
+					
+	// 				$other_posts = PostCategory::with(['post', 'category'])
+	// 				->whereHas('post', function ($query) {
+	// 					$query->where('status', 1)
+	// 					->when(Sentinel::check() == false, function ($query) {
+	// 						$query->where('auth_required', 0);
+	// 				})->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 				})
+	// 				->where('category_id', $id)
+	// 				->orderBy('post_id','desc')
+	// 				->paginate('50');
+					
+	// 				$featuredSliderPosts = Post::where(['featured'=>1,'status' => 1,'slider' =>'1','category_id' => $category->id])->where('visibility', 1)
+	// 				->where('status', 1)
+	// 				->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->with('category')->get();
+				
+
+	// 				// $random_posts = Post::with(['image', 'user'])->where('visibility', 1)
+	// 				// ->where('status', 1)
+	// 				// ->when(Sentinel::check() == false, function ($query) {
+	// 				// 	$query->where('auth_required', 0);
+	// 				// })->orderBy('id', 'desc')
+	// 				// ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 				// ->get();
+
+
+					
+	// 				// $featuredScheduledPosts = Post::where(['featured'=>'1','category_id'=> $category->id])
+	// 				// ->whereDate('duration', Carbon::now()->toDateString())
+	// 				// ->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 				// ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 				// ->orderBy('order','asc')
+	// 				// ->limit(3)
+	// 				// ->get();
+
+						
+	// 				$featuredScheduledPosts = PostCategory::with(['post', 'category'])
+	// 				->whereHas('post', function ($query) {
+	// 					$query->where('featured','1')
+	// 					->where('visibility', 1)
+	// 					->whereDate('duration', '>=', Carbon::now()->format('Y-m-d H:i:s'))
+	// 					// ->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 					->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 					->orderBy('order', 'asc');
+	// 				})
+	// 				->where('category_id', $id)
+	// 				->orderBy('post_id','desc')
+	// 				->take(3)
+	// 				->get();
+
+	// 				$featuredScheduledPostsIds = $featuredScheduledPosts->pluck('post_id')->toArray();
+
+
+	// 				$breakingNewss  = Cache::rememberForever('breakingNewssAuth',function (){
+	// 					return Post::select('id', 'slug', 'title','updated_at')->orderBy('id','desc')
+	// 						->where('breaking',1)
+	// 						->where('visibility', 1)
+	// 						->where('status', 1)
+	// 						->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 						->limit(10)->get();
+	// 					});
+					
+	// 				// $random_posts = Post::with(['image', 'user'])->where('visibility', 1)
+	// 				// ->where('status', 1)
+	// 				// ->when(Sentinel::check() == false, function ($query) {
+	// 				// 	$query->where('auth_required', 0);
+	// 				// });
+					
+	// 				return view('site.pages.category_posts', compact('category','posts', 'widgets', 'totalPostCount', 'id','latest_posts','other_posts','featuredSliderPosts','featuredScheduledPosts','breakingNewss','featuredScheduledPostsIds'));
+	// 			}
+	// 		}
+			
+			
+	// 	}
+    //      catch (\Exception $e) {
+	// 		\Log::info($e);
+	// 		return $e->getMessage();
+	// 		return view('site.pages.404');
+	// 	}
+	// }
+
+
+    // public function postBySubCategory($category_slug,$slug)
+	// {
+	
+	// 	try {
+
+	// 		$category = Category::where('slug',$category_slug)->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+
+	// 		if(isset($category->id))
+	// 		{
+	// 			$category_id = $category->id;
+			
+	// 			// dd($category_id,$slug);
+
+	// 			$subCategory = SubCategory::where(['category_id' => $category->id,'slug'=> $slug])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+	// 			if(isset($subCategory->id))
+	// 			{
+	// 				$id = $subCategory->id;
+					
+	// 				$galleryImages = [];
+	// 				$galleryVideos = [];
+	// 				// dd(currentUrl());
+					
+	// 				if($subCategory->sub_category_name === "Videos" || $subCategory->sub_category_name === "videos")
+	// 				{
+	// 					$galleryVideos = GalleryVideo::get();
+	// 				}
+					
+	// 				if($subCategory->sub_category_name === "Photos" || $subCategory->sub_category_name === "photos")
+	// 				{
+	// 					$galleryImages = imagesGallery::get();
+	// 				}
+	// 				if(str_contains(CurrentUrl(), 'videos_wpk') && $subCategory->slug == "videos_wpk")
+	// 				{
+	// 					$galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
+	// 					->leftJoin('videos','videos.id','gallery_videos.video_id')
+	// 					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
+	// 					->where('gallery_videos.category_id', $category_id)
+	// 					->orderBy('gallery_videos.id','desc')
+	// 					->get();
+	// 					return view('site.pages.wpk_videos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
+	// 				}
+	// 				if(str_contains(CurrentUrl(), 'photos_wpk') && $subCategory->slug == "photos_wpk")
+	// 				{
+	// 					// $galleryImages = DB::table('gallery_images')->leftJoin("albums","albums.id","gallery_images.album_id")
+	// 					// // ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+	// 					// // ->where('albums.slug',"LIKE",'%wealth%')
+	// 					// ->where('category_id',$category->id)
+	// 					// ->select("gallery_images.*")
+	// 					// ->orderBy('gallery_images.id', 'desc')
+	// 					// ->get();
+	// 					$galleryImages = DB::table('sub_categories')
+	// 					// ->leftJoin("albums","albums.id","gallery_images.album_id")
+	// 					// ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
+	// 					// ->where('albums.slug',"LIKE",'%wealth%')
+	// 					->where('category_id',$category->id)
+	// 					->whereNotIn('sub_categories.id', [63, 65, 66, 67]) // Exclude sub_categories with these IDs
+	// 					// ->select("gallery_images.*")
+	// 					// ->orderBy('gallery_images.id', 'desc')
+	// 					->get();
+	// 					// dd($galleryImages);
+	// 					return view('site.pages.wpk_photos_categories',compact('galleryVideos','galleryImages','slug','category','subCategory'));
+	// 				}
+	// 				if(str_contains(CurrentUrl(), 'podcast') && $subCategory->slug == "podcast")
+	// 				{
+	// 					$audios = DB::table('audio')->get();
+	// 					$otherPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+	// 						$query->where(['status' => 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 					})
+	// 					->orderby('post_id','desc')
+	// 					->where('category_id',$category->id)
+	// 					->groupBy('post_id')
+	
+	// 					->paginate('4');
+	// 					return view('site.pages.wpk_podcast',compact('otherPosts','galleryVideos','galleryImages','slug','category','subCategory','audios'));
+	// 				}
+	// 				if(str_contains(CurrentUrl(), 'photos') || str_contains(CurrentUrl(), 'videos'))
+	// 				{
+	// 					return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','subCategory'));
+	// 				}
+	// 				else if(str_contains(CurrentUrl(), 'photo-bank') || str_contains(CurrentUrl(), 'xinhua-photo-bank'))
+	// 				{
+	// 					$galleryImages = imagesGallery::whereHas('album',function($query){
+	// 						$query->where('slug', 'like', '%' ."photo-bank". '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 					})->orderBy('id','desc')->get();
+						
+	// 					return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));
+	// 				}
+	// 				else if(str_contains(unicode_urldecode(currentUrl()), 'فوٹو-بینک'))
+	// 				{
+	// 					$galleryImages = imagesGallery::whereHas('album',function($query){
+	// 						$query->where('slug', 'like', '%' ."فوٹو-بینک". '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 					})->orderBy('id','desc')->get();
+						
+	// 					return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));
+	// 				}
+	// 				else if(str_contains(CurrentUrl(), 'xinhua-video') || str_contains(CurrentUrl(), 'xinhua-pakistan-video-service'))
+	// 				{
+	// 				    $galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
+	// 					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')->whereHas('album',function($query){
+	// 						$query->where('slug', 'like', '%' ."xinhua-video". '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 					})
+	// 					->orderBy('gallery_videos.id','desc')->get();
+	// 					return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));
+	// 				}
+	// 				else if(str_contains(unicode_urldecode(currentUrl()), 'ویڈیوسروس-شِنہوا') || str_contains(unicode_urldecode(currentUrl()), 'شِنہواپاکستان-ویڈیوسروس')) 
+	// 				{
+	// 					$galleryVideos = GalleryVideo::leftJoin('videos','videos.id','gallery_videos.video_id')
+	// 					->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')->whereHas('album',function($query){
+	// 						$query->where('slug', 'like', '%' ."شِنہواپاکستان-ویڈیوسروس". '%');
+	// 					})->orderBy('gallery_videos.id','desc')->get();
+						
+						
+	// 					return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));
+	// 				}
+	// 				else if(str_contains(CurrentUrl(), 'globalink'))
+	// 				{
+	// 					$galleryVideos = GalleryVideo::whereHas('album',function($query){
+	// 						$query->where('slug', 'like', '%' ."globalink". '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 					})->orderBy('id','desc')->get();
+						
+	// 					return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));
+	// 				}
+	// 				else if(str_contains(CurrentUrl(), 'articles'))
+	// 				{
+	// 					$otherPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
+	// 						$query->where(['status' => 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 					})
+	// 					->orderby('post_id','desc')
+	// 					->where('category_id',$subCategory->category_id)
+	// 					->groupBy('post_id')
+	
+	// 					->paginate('50');
+	// 					return view('site.pages.wpk_articles', compact('galleryVideos','galleryImages','slug','category','subCategory','otherPosts'));
+	// 				}
+	// 				else if(str_contains(unicode_urldecode(currentUrl()), 'گلوبل-لنک') || str_contains(unicode_urldecode(currentUrl()), 'گلوبل') || str_contains(unicode_urldecode(currentUrl()), 'عالمی-لنک')) 
+	// 				{
+	// 					$galleryVideos = GalleryVideo::whereHas('album',function($query){
+	// 						$query->where('slug', 'like', '%' ."لنک". '%');
+	// 					})->orderBy('id','desc')->get();
+						
+	// 					return view('site.pages.gallery', compact('galleryVideos','galleryImages','slug','category','subCategory'));
+	// 				}
+	// 				else{
+	// 					if($subCategory->category_id == $category_id)
+	// 					{
+	// 						$category_name = Category::find($category_id)->category_name;
+		
+	// 						// $latest_posts = Post::with(['image', 'user'])->where('sub_category_id', $id,)->where('visibility', 1)
+	// 						// ->where('status', 1)
+	// 						// ->when(Sentinel::check() == false, function ($query) {
+	// 						// 	$query->where('auth_required', 0);
+	// 						// })
+	// 						// ->orderBy('id', 'desc')
+	// 						// ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 						// ->latest()
+	// 						// ->take(3)
+	// 						// ->get();
+		
+	// 						$latest_posts = PostCategory::with(['post', 'subCategory'])
+	// 						->whereHas('post', function ($query) {
+	// 							$query
+	// 							->where('featured','1')
+	// 							->where('visibility', 1)
+	// 							->where('status', 1)
+	// 							->when(Sentinel::check() == false, function ($query) {
+	// 									$query->where('auth_required', 0);
+	// 							})
+	// 							->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 						})
+	// 						->where('sub_category_id', $subCategory->id)
+	// 						->orderBy('post_id', 'desc')
+	// 						->take(10)
+	// 						->get();
+
+	// 						$latest_ids = $latest_posts->pluck('post_id')->toArray();
+							
+	// 						// $other_posts = Post::with(['image', 'user'])->where('sub_category_id', $id)->where('visibility', 1)
+	// 						// 	->where('status', 1)
+	// 						// 	->when(Sentinel::check() == false, function ($query) {
+	// 						// 		$query->where('auth_required', 0);
+	// 						// 	})
+	// 						// 	->orderBy('id', 'desc')
+	// 						// 	->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 						// 	->latest()
+	// 						// 	->whereNotIn('id',$latest_ids)
+	// 						// 	->paginate('50');
+		
+	// 						$other_posts = PostCategory::with(['post', 'subCategory'])
+	// 						->whereHas('post', function ($query) {
+	// 							$query->where('status', 1)
+	// 							->when(Sentinel::check() == false, function ($query) {
+	// 								$query->where('auth_required', 0);
+	// 						})->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+	// 						})
+	// 						->where(['category_id' => $subCategory->category_id,'sub_category_id' => $subCategory->id])
+	// 						->whereNotIn('id',$latest_ids)
+	// 						->orderBy('post_id', 'desc')
+	// 						->paginate('50');
+		
+	// 							$random_posts = Post::with(['image', 'user'])->where(['category_id'=>$subCategory->category_id,'visibility'=> 1,'sub_category_id'=>$subCategory->id])
+	// 							->where('status', 1)
+	// 							->when(Sentinel::check() == false, function ($query) {
+	// 								$query->where('auth_required', 0);
+	// 							})
+	// 							->orderBy('id', 'desc')
+	// 							->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 							->get();
+		
+	// 							$breakingNewss  = Cache::rememberForever('breakingNewssAuth',function (){
+	// 								return Post::select('id', 'slug', 'title','updated_at')->orderBy('id','desc')
+	// 									->where('breaking',1)
+	// 									->where('visibility', 1)
+	// 									->where('status', 1)
+	// 									->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 									->limit(10)->get();
+	// 								});
+		
+	// 						$featuredSliderPosts = Post::where(['featured'=>'1','status' => 1,'category_id' => $category->id])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->where('visibility', 1)->with('category')->get();
+		
+	// 						// $featuredScheduledPosts = Post::where(['featured'=>'1','category_id' => $category->id])
+	// 						// ->whereDate('duration', Carbon::now()->toDateString())
+	// 						// ->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 						// ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 						// ->orderBy('order','asc')
+	// 						// ->limit(3)
+	// 						// ->get();
+		
+	// 						$featuredScheduledPosts = PostCategory::with(['post', 'category'])
+	// 						->whereHas('post', function ($query) {
+	// 							$query->where(['featured'=>'1'])
+	// 							->where('visibility', 1)
+	// 							->whereDate('duration', '>=', Carbon::now()->format('Y-m-d H:i:s'))
+	// 							// ->whereTime('duration', '>=', Carbon::now()->toTimeString())
+	// 							->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+	// 							->orderBy('order', 'asc');
+	// 						})
+	// 						->where('sub_category_id', $subCategory->id)
+	// 						->orderBy('post_id', 'desc')
+	// 						->take(3)
+	// 						->get();
+							
+	// 						//dd($featuredScheduledPosts);
+	// 						$featuredScheduledPostsIds = $featuredScheduledPosts->pluck('post_id')->toArray();
+		
+	// 						return view('site.pages.sub_category_posts', compact('category','slug','category_name','latest_posts','other_posts','random_posts','featuredSliderPosts','breakingNewss','featuredScheduledPosts','featuredScheduledPostsIds','subCategory'));
+		
+	// 					}
+	// 				}
+				
+
+	// 			}
+	// 			else{
+	// 				return view('site.pages.404');
+	// 				\Log::info($e);
+	// 			}	
+	// 		}
+			
+		
+	// 	} catch (\Exception $e) {
+	// 		// return $e->getMessage();
+	// 		\Log::info($e);
+	// 		// return $e->getMessage();
+	// 		return view('site.pages.404');
+	// 	}
+	// }
 
     public function categorySections($language)
     {
@@ -590,10 +1476,21 @@ class HomeController extends Controller
 
             // $categorywisePosts = Post::where('category_id',$category->id)->where('id','!=', $post->id)->limit(6)->orderBy('id', 'desc')->get();
            
-            $categorywisePosts = PostCategory::where('category_id',$category->id)->where('id','!=', $post->id)->limit(6)->orderBy('id', 'desc')->get();
+            // $categorywisePosts = PostCategory::where('category_id',$category->id)->where('id','!=', $post->id)->limit(6)->orderBy('id', 'desc')->get();
  
-            $category = $category->category_name;
+			$categorywisePosts = PostCategory::where('category_id', $category->id)
+			->where('id', '!=', $post->id)
+			->whereExists(function ($query) {
+				$query->select(DB::raw(1))
+					->from('posts')
+					->whereColumn('posts.id', 'post_category.post_id');
+			})
+			->limit(6)
+			->orderBy('id', 'desc')
+			->get();
 
+
+            $category = $category->category_name;
             // $category = "CAtegory NAme";
 
             return view('site.news.news_detail',compact('post','categorywisePosts','category'));

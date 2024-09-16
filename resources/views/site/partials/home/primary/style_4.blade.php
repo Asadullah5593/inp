@@ -171,6 +171,7 @@ body {
 
     {{-- articles starts here.... --}}
 
+    {{-- {{ dd($otherPosts) }} --}}
     @if(@count($otherPosts) > 0)
     <div >
         <div class="articles_grid all_mobile">

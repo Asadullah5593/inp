@@ -6,6 +6,16 @@
                 <div class="footer_inner">
 
                     <div class="footer_blocks footer_col1">
+                        {{-- @if($language->text_direction == "RTL")
+
+                        <div class="footer_logo">
+                            <a href="{{ route('home') }}">
+                                <img src="{{asset('images/2nd-1.png')}}" alt="">
+								<img class="resp_foot_logo" src="{{asset('images/Logo_fo.png')}}" alt="">
+
+                            </a>
+                        </div>
+                        @else --}}
                         <div class="footer_logo">
                             <a href="{{ route('home') }}">
                                 <img src="{{asset('images/inp_black_v1.png')}}" alt="">
@@ -13,6 +23,7 @@
 
                             </a>
                         </div>
+                        {{-- @endif --}}
                         
                         <ul class="footer_links social_icons">
 							<li>

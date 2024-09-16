@@ -387,7 +387,7 @@ header.saudi_header .headersearch .search input::placeholder{color: #000;}
 
 /* Videos Section */
 
-.news_video_btn {display: flex; justify-content: flex-end;}
+.news_video_btn {display: flex; justify-content: flex-end; margin-bottom: 10px;;}
 .video_container { padding-top:9px;}
 .video_container .news_video_inner{background-color: #f1f1f1;
     padding: 15px 15px;margin-top:9px;}

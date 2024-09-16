@@ -10,6 +10,7 @@
             @foreach($featuredSliderPosts as $rows)
             <div class="banner_block">
                 <div class="banner_image">
+                    {{-- {{ dd($rows->post) }} --}}
                     @if(isset($rows->post->bannerImage->original_image))
                         <img class="desk_image" height="350px" src="{{asset($rows->post->bannerImage->original_image)}}" alt="">
                     @endif

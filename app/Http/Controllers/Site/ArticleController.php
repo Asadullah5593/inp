@@ -508,10 +508,12 @@ class ArticleController extends Controller
 	{
 		try {
 			$category = Category::where('slug', $slug)->first();
+			// dd($category);
 
 			$locale  = Config::get('app.locale');
 
 			$language =  Language::where('code',$locale)->first();
+			// dd($language);
 
 			if(isset($category->id))
 			{
@@ -729,7 +731,7 @@ class ArticleController extends Controller
 				{
 					
 					$category = Category::where('slug', 'like', '%' . $slug . '%')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
-					
+					// dd($category);
 					// $featuredSliderPosts = Post::where(['featured'=>'1','status' => 1,'slider' =>'1','category_id' => $category->id])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
 					$featuredSliderPosts = PostCategory::with(['post','category'])->whereHas('post',function($query){
 						$query->where(['featured'=>'1','status' => 1,'slider' =>'1','visibility'=> 1])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->with(['bannerImage']);
@@ -775,6 +777,7 @@ class ArticleController extends Controller
 					->orderBy('gallery_videos.id','desc')
 					->take(6)
 					->get();
+					// dd($galleryVideos);
 					// $galleryVideos = GalleryVideo::leftJoin('albums','albums.id','gallery_videos.album_id')
 					// ->leftJoin('videos','videos.id','gallery_videos.video_id')
 					// ->leftJoin('images','images.id','gallery_videos.video_thumbnail_id')
@@ -800,7 +803,7 @@ class ArticleController extends Controller
 					// ->orderBy('gallery_images.id', 'desc')
 					->take(6) // Limit the results to the last 4 images
 					->get();
-// dd($galleryImages);
+		// dd($galleryImages);
 
 					$audios = DB::table('audio')->limit(6)->get();
 

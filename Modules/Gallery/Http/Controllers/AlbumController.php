@@ -406,7 +406,13 @@ class AlbumController extends Controller
             $albums = Album::
             whereIn('slug',['xinhua-photo-bank','شنہوا-فوٹو-بینک','xinhua-video-service','شِنہواپاکستان-ویڈیوسروس'])
             ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
-        }else{
+            $categories = Category::
+            whereIn('slug',['xinhua-pakistan-service','شِنہوا-پاکستان-سروس'])
+            ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+
+        }
+        else{
         $activeLang = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
         $albums = Album::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
         $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
@@ -678,7 +684,9 @@ class AlbumController extends Controller
             $albums = Album::
             whereIn('slug',['xinhua-photo-bank','شنہوا-فوٹو-بینک','xinhua-video-service','شِنہواپاکستان-ویڈیوسروس'])
             ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
-            $categories = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+            $categories = Category::
+            whereIn('slug',['xinhua-pakistan-service','شِنہوا-پاکستان-سروس'])
+            ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
             $sub_categories = SubCategory::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
     
         }else{
