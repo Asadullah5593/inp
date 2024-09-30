@@ -28,6 +28,9 @@ use Input;
 use Modules\Ads\Entities\Ad;
 use App\PostCategory;
 use Auth;
+use Illuminate\Support\Facades\DB as FacadesDB;
+use Illuminate\Support\Facades\Log;
+use Jenssegers\Agent\Agent;
 
 class PostController extends Controller
 {
@@ -1063,7 +1066,7 @@ class PostController extends Controller
         }
     }
 
-    public function removePost($id)
+    public function removePost($id, Request $request)
     {
         $data = ['status' => NULL, 'message' => NULL];
         
@@ -1071,6 +1074,50 @@ class PostController extends Controller
 
         if(isset($post->id))
         {
+            
+            $agent = new Agent();
+            $userId = $request->user()->id;
+            $userName = $request->user()->name;
+            $userEmail = $request->user()->email;
+            $ipAddress = request()->ip();
+            $userAgent = request()->userAgent();
+            $timestamp = now();
+            $os = $agent->platform();
+            $osVersion = $agent->version($os);
+            $browser = $agent->browser(); 
+            $browserVersion = $agent->version($browser);
+            $deviceType = $agent->device(); 
+            $isMobile = $agent->isMobile(); 
+            $isTablet = $agent->isTablet(); 
+            $isDesktop = $agent->isDesktop();
+
+            FacadesDB::table('deleted_posts')->insert([
+                'post_id' => $post->id,
+                'title' => $post->title,
+                'content' => $post->content,  
+                'deleted_by' => $userId, 
+            ]);
+
+
+            Log::channel('deleted_posts')->info('Post Deleted', [
+                'post_id' => $post->id,
+                'title' => $post->title,
+                'deleted_by' => $userId,
+                'deleted_by_name' => $userName,
+                'deleted_by_email' => $userEmail,
+                'ip_address' => $ipAddress,
+                'user_agent' => $userAgent,
+                'timestamp' => $timestamp,
+                'device_type' => $deviceType,
+                'is_mobile' => $isMobile,
+                'is_tablet' => $isTablet,
+                'is_desktop' => $isDesktop,
+                'os' => $os,
+                'os_version' => $osVersion,
+                'browser' => $browser,
+                'browser_version' => $browserVersion,
+            ]);
+
             $post->postCategory->each->delete();
 
             $post->delete();

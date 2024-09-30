@@ -90,6 +90,12 @@ return [
             'driver' => 'errorlog',
             'level' => 'debug',
         ],
+         
+        'deleted_posts' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/deleted_posts.log'),
+            'level' => 'info',
+        ],
 
         'null' => [
             'driver' => 'monolog',

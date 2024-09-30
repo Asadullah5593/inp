@@ -807,8 +807,9 @@ class ArticleController extends Controller
 
 					$audios = DB::table('audio')->limit(6)->get();
 
+					$language = LaravelLocalization::setLocale() ?? settingHelper('default_language');
 
-					return view('site.partials.home.primary.style_4',compact('category','featuredSliderPosts','galleryVideos','otherPosts','breakingNewss','galleryImages','audios'));
+					return view('site.partials.home.primary.style_4',compact('category','featuredSliderPosts','galleryVideos','otherPosts','breakingNewss','galleryImages','audios','language'));
 	
 				}
 				else if($slug === "videos" || $slug === "ویڈیوز" )
@@ -1514,11 +1515,13 @@ class ArticleController extends Controller
 
 	public function postBySubCategory($category_slug,$slug)
 	{
+		// dd($category_slug,$slug);
 	
 		try {
 
 			$category = Category::where('slug',$category_slug)->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
 
+			// dd($category);
 			if(isset($category->id))
 			{
 				$category_id = $category->id;
@@ -1526,6 +1529,7 @@ class ArticleController extends Controller
 				// dd($category_id,$slug);
 
 				$subCategory = SubCategory::where(['category_id' => $category->id,'slug'=> $slug])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+				// dd($subCategory);
 				if(isset($subCategory->id))
 				{
 					$id = $subCategory->id;
@@ -1534,14 +1538,17 @@ class ArticleController extends Controller
 					$galleryVideos = [];
 					// dd(currentUrl());
 					
-					if($subCategory->sub_category_name === "Videos" || $subCategory->sub_category_name === "videos")
+					if($subCategory->sub_category_name === "Videos" || $subCategory->sub_category_name === "videos" || $subCategory->sub_category_name === "ویڈیوز")
 					{
 						$galleryVideos = GalleryVideo::get();
 					}
 					
-					if($subCategory->sub_category_name === "Photos" || $subCategory->sub_category_name === "photos")
+					if($subCategory->sub_category_name === "Photos" || $subCategory->sub_category_name === "photos" || $subCategory->sub_category_name === "تصاویر")
 					{
+						// dd("yes");
 						$galleryImages = imagesGallery::get();
+						// dd($galleryImages);
+						// dd(unicode_urldecode(currentUrl()));
 					}
 					if(str_contains(CurrentUrl(), 'videos_wpk') && $subCategory->slug == "videos_wpk")
 					{
@@ -1553,8 +1560,10 @@ class ArticleController extends Controller
 						->get();
 						return view('site.pages.wpk_videos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
 					}
-					if(str_contains(CurrentUrl(), 'photos_wpk') && $subCategory->slug == "photos_wpk")
+					if(str_contains(CurrentUrl(), 'photos_wpk') && $subCategory->slug == "photos_wpk" || str_contains(unicode_urldecode(currentUrl()), 'تصاویر') )
 					{
+						$language = LaravelLocalization::setLocale() ?? settingHelper('default_language');
+
 						// $galleryImages = DB::table('gallery_images')->leftJoin("albums","albums.id","gallery_images.album_id")
 						// // ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
 						// // ->where('albums.slug',"LIKE",'%wealth%')
@@ -1572,7 +1581,7 @@ class ArticleController extends Controller
 						// ->orderBy('gallery_images.id', 'desc')
 						->get();
 						// dd($galleryImages);
-						return view('site.pages.wpk_photos_categories',compact('galleryVideos','galleryImages','slug','category','subCategory'));
+						return view('site.pages.wpk_photos_categories',compact('galleryVideos','galleryImages','slug','category','subCategory','language'));
 					}
 					if(str_contains(CurrentUrl(), 'podcast') && $subCategory->slug == "podcast")
 					{
@@ -1807,6 +1816,7 @@ class ArticleController extends Controller
 					$galleryImages = [];
 					$galleryVideos = [];
 					// dd(currentUrl());
+					// dd($subCategory);
 					
 					if($subCategory->sub_category_name === "Videos" || $subCategory->sub_category_name === "videos")
 					{
@@ -1828,6 +1838,8 @@ class ArticleController extends Controller
 					}
 					if(str_contains(CurrentUrl(), 'photos_wpk'))
 					{
+						$language = LaravelLocalization::setLocale() ?? settingHelper('default_language');
+
 						// dd($subCategory->id);
 						$galleryImages = DB::table('gallery_images')->leftJoin("albums","albums.id","gallery_images.album_id")
 						// // ->leftJoin("gallery_images","gallery_images.album_id","albums.id")
@@ -1845,7 +1857,7 @@ class ArticleController extends Controller
 						// // ->orderBy('gallery_images.id', 'desc')
 						// ->get();
 						// dd($galleryImages);
-						return view('site.pages.wpk_photos',compact('galleryVideos','galleryImages','slug','category','subCategory'));
+						return view('site.pages.wpk_photos',compact('galleryVideos','galleryImages','slug','category','subCategory','language'));
 					}
 					if(str_contains(CurrentUrl(), 'podcast') && $subCategory->slug == "podcast")
 					{

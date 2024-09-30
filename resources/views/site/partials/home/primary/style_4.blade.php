@@ -156,15 +156,25 @@ body {
 <div class="general" >
     <div class="top_area">
         <div class="h_left" style="padding-bottom: 15px;">
+    @if($language == "en")
+        @php($slug = "articles")
+    @else
+        @php($slug = "مضامین" )
+    @endif
+    @if($language == "en")
+        @php($cat = "inp-wealthpk")
+    @else
+        @php($cat = "آئی-این-پی-ویلتھ-پی-کے" )
+    @endif
             <h2 class="primary_title h_black_caps">
-                <a class="h_black_caps" href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}">
+                <a class="h_black_caps" href="{{ route('site.sub-category', ['category' => $cat, 'slug' => $slug]) }}">
                     {{ __(ucwords($category->category_name)) }}/
                     <span style="font-weight:bolder;" class="h_red">{{ __('Articles') }}</span>
                 </a>
             </h2>
         </div>
         <div class="view_all_btn h_right">
-            <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'articles']) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
+            <a href="{{ route('site.sub-category', ['category' => $cat, 'slug' => $slug]) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
         </div>
     </div>
 
@@ -244,12 +254,22 @@ body {
     <!-- section two vids start over here... -->
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
+            @if($language == "en")
+            @php($slug = "videos_wpk")
+        @else
+            @php($slug = "ویڈیوز" )
+        @endif
+        @if($language == "en")
+            @php($cat = "inp-wealthpk")
+        @else
+            @php($cat = "آئی-این-پی-ویلتھ-پی-کے" )
+        @endif
             <div class="h_left" style="padding-bottom: 15px;">
-                <h2 class="primary_title h_black_caps"><a class="h_black_caps" href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">{{ __('Videos') }}</span></a></h2>
+                <h2 class="primary_title h_black_caps"><a class="h_black_caps" href="{{ route('site.sub-category', ['category' => $cat, 'slug' => $slug]) }}">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">{{ __('Videos') }}</span></a></h2>
 
             </div>
             <div class="h_right">
-                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'videos_wpk']) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
+                <a href="{{ route('site.sub-category', ['category' => $cat, 'slug' => $slug]) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
             </div>
         
         </div>
@@ -299,11 +319,21 @@ body {
     <!-- section two photos start over here... -->
     <div class="general" >
         <div style="margin-top:2vw;" class="top_area">
+            @if($language == "en")
+            @php($slug = "photos_wpk")
+        @else
+            @php($slug = "تصاویر" )
+        @endif
+        @if($language == "en")
+            @php($cat = "inp-wealthpk")
+        @else
+            @php($cat = "آئی-این-پی-ویلتھ-پی-کے" )
+        @endif
             <div class="h_left" style="padding-bottom: 15px;">
-                <h2 class="primary_title h_black_caps"><a class="h_black_caps" href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}">{{__(ucwords($category->category_name))}}/ <span style="font-weight: bolder;" class="h_red">photos</span></a></h2>
+                <h2 class="primary_title h_black_caps"><a class="h_black_caps" href="{{ route('site.sub-category', ['category' => $cat, 'slug' => $slug]) }}">{{__(ucwords($category->category_name))}}/ <span style="font-weight: bolder;" class="h_red">photos</span></a></h2>
             </div>
             <div class="h_right">
-                <a href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'photos_wpk']) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
+                <a href="{{ route('site.sub-category', ['category' => $cat, 'slug' => $slug]) }}"> <button class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
             </div>
             
         </div>
@@ -316,7 +346,12 @@ body {
                 <!--<a href="{{ asset($item->original_image) }}" data-fancybox="gallery-images" data-caption="{{ $item->sub_category_name }}">-->
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img" style="height:14vw">
                 </a>
+                @if($language == "en")
                 <h2 class="h_black" style="font-weight: 600;"><a class="h_black" href="{{ route('site.sub_category_name_photos_wpk', ['category' => $item->category_id, 'slug' => $item->slug]) }}">{{ $item->sub_category_name }}</a></h2>
+                @else
+                <h2 class="h_black" style="font-weight: 600;text-align:right;"><a class="h_black" href="{{ route('site.sub_category_name_photos_wpk', ['category' => $item->category_id, 'slug' => $item->slug]) }}">{{ $item->sub_category_name }}</a></h2>
+
+                @endif
             </div>   
             @endforeach
         </div>
@@ -332,13 +367,23 @@ body {
     <!-- section podcast starts over here... -->
     <div  class="general" >
         <div class="podcast_section">
+            @if($language == "en")
+                @php($slug = "podcast")
+                @else
+                    @php($slug = "پوڈ-کاسٹ" )
+                @endif
+                @if($language == "en")
+                    @php($cat = "inp-wealthpk")
+                @else
+                    @php($cat = "آئی-این-پی-ویلتھ-پی-کے" )
+                @endif
             <div style="margin-top:2vw;" class="top_area">
                 <div class="h_left" style="padding-bottom: 15px;">
-                    <h2 class="primary_title h_black_caps"><a class="h_black_caps" href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">podcast</span></a></h2>
+                    <h2 class="primary_title h_black_caps"><a class="h_black_caps" href="{{ route('site.sub-category', ['category' => $cat, 'slug' => $slug]) }}">{{__(ucwords($category->category_name))}}/ <span style="font-weight:bolder;" class="h_red">podcast</span></a></h2>
 
                 </div>
                 <div class="h_right">
-                    <a  href="{{ route('site.sub-category', ['category' => 'inp-wealthpk', 'slug' => 'podcast']) }}"> <button  class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
+                    <a  href="{{ route('site.sub-category', ['category' => $cat, 'slug' => $slug]) }}"> <button  class="view_primary_cta top_btn">{{ __('view_page') }}</button> </a>
                 </div>
            
             </div>

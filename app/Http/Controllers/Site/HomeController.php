@@ -361,8 +361,16 @@ class HomeController extends Controller
 		// dd($now);
         // dd(Carbon::create($request->user()->timezone));
 
-        $featuredCategories = Category::where('is_featured','1')->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->orderBy('order','asc')->orderBy('created_at','asc')->get();
+		$excludedSlugs = ['pak-saudi-service', 'پاک-سعودی-سروس', 'inp-wealthpk', 'آئی-این-پی-ویلتھ-پی-کے'];
 
+        $featuredCategories = Category::where('is_featured','1')
+		->whereNotIn('slug', $excludedSlugs)
+		->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
+			->orderBy('order','asc')
+			->orderBy('created_at','asc')
+			->get();
+
+		// dd($featuredCategories);
 		// $featuredPosts = Post::where('featured','1')->whereTime('created_at','<',$now)->whereTime('duration','>',$now)
         // ->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
         // ->orderBy('id','desc')
@@ -399,6 +407,7 @@ class HomeController extends Controller
 
         // dd($featuredPosts);
         $categories = Category::get();
+		// dd($categories);
     
         // SOCIAL MEDIA CODE BY JUNAID
 
@@ -1687,6 +1696,8 @@ class HomeController extends Controller
     {
         // dd($id);
         try{
+			$language = LaravelLocalization::setLocale() ?? settingHelper('default_language');
+
             $galleryImages = GalleryImage::
             leftJoin("categories","categories.id","gallery_images.category_id")
             ->leftJoin("sub_categories","sub_categories.id","gallery_images.sub_category_id")
@@ -1697,7 +1708,7 @@ class HomeController extends Controller
             // dd($galleryImages);
             $other_images = GalleryImage::limit(6)->orderBy('id', 'desc')->where('id','!=', $galleryImages->id)->get();
 
-            return view('gallery::images_detail',compact('galleryImages','other_images'));
+            return view('gallery::images_detail',compact('galleryImages','other_images','language'));
         }
         catch (\Exception $e) {
             \Log::error($e->getMessage());

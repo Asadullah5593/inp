@@ -114,7 +114,8 @@
 								
 								
 
-                                @foreach($categories->whereNotIn('slug', $categoriesLists) as $rows)
+                                {{-- @foreach($categories->whereNotIn('slug', $categoriesLists) as $rows) --}}
+                                @foreach($categories->whereNotIn('slug', array_merge($categoriesLists, ['pak-saudi-service','پاک-سعودی-سروس'])) as $rows)
                                 @if($rows->slug == 'pak-saudi-service' || $rows->slug == 'پاک-سعودی-سروس')
                                     <li><a href="{{route('site.category', ['slug' => $rows->slug])}}">{{$rows->category_name}}</a></li>
                                 @elseif($rows->slug == 'inp-wealthpk')
@@ -123,7 +124,9 @@
                                 @endif
                                 @endforeach
                                 <li><a href="{{route('site.category', ['slug' => $wpk->slug])}}" ><span class="foot_color_">i</span>{{$wpk->category_name}}</a></li>
-								@foreach($wpksubCategories as $row)
+                                {{-- {{ dd($wpksubCategories) }} --}}
+                                @php($podcasts = ["podcast","پوڈ-کاسٹ"])
+								@foreach($wpksubCategories->whereNotIn('slug', $podcasts) as $row)
 								<li><a href="{{route('site.sub-category', ['category' => $wpk->slug,'slug'=> $row->slug])}}" >{{$row->sub_category_name}}</a></li>
 								@endforeach
 								@foreach($categories->whereIn('slug',$categoryLists) as $rows)

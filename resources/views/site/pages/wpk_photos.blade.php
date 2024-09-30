@@ -53,7 +53,7 @@
     <div class="videos_section">
         <div class="top_area">
             {{-- <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos</span></h2> --}}
-            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">inp-wealthpk/ <span style="font-weight:bolder" class="h_red">photos/ {{ $subCategory->sub_category_name }} </span></h2>
+            <h2 style="font-weight:bolder;font-size: 20px;" class="h_black_caps">{{ $category->category_name }}/ <span style="font-weight:bolder" class="h_red">@if ($language == "en")photos/@elseتصاویر/@endif {{ $subCategory->sub_category_name }} </span></h2>
 
             {{-- <button class="top_btn">view page</button> --}}
         </div>
@@ -63,8 +63,13 @@
                     <div class="custom_content">
                         <img src="{{ asset($item->original_image) }}" alt="{{ $item->title }}" class="video_section_img ">
                         <div style="display: flex;">
+                            @if($language == "en")
                             <h2 style="font-size:14px; margin-right: 10px; width:75%;" class="h_black">{{ $item->title }}</h2>
                             <span style="font-size: 11px; margin-top:5px; color:gray;" class="date">{{ date('M d, y', strtotime($item->created_at)) }}</span>
+                            @else
+                            <h2 style="font-size:14px;" class="h_black">{{ $item->title }}</h2>
+                            <span style="font-size: 11px; margin-top:5px; color:gray; width:75%;" class="date">{{ date('M d, y', strtotime($item->created_at)) }}</span>
+                            @endif
                         
                         </div>
                     </div>   

@@ -775,11 +775,11 @@ body {
         </div>
     {{-- </div> --}}
 
-                <div class="social_media_container">
+                {{-- <div class="social_media_container">
                     <h2 class="primary_title"> <a href="#"> <span class="small_i">i</span> {{ __('news') }}  {{ __('social') }} <a></h2>
                     @include('site.partials.components.social_media')
 
-                </div>
+                </div> --}}
         </div>
 
     </div>

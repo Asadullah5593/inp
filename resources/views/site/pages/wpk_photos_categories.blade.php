@@ -68,7 +68,12 @@
             <a href="{{ route('site.sub_category_name_photos_wpk', ['category' => $item->category_id, 'slug' => $item->slug]) }}">
                 <div class="custom_content">
                     <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img">
-                    <h2 style="font-size: larger" class="h_black">{{ $item->sub_category_name }}</h2>
+                @if($language == "en")
+                <h2 style="font-size: larger" class="h_black">{{ $item->sub_category_name }}</h2>
+                @else
+                <h2 style="font-size: larger; float:right;" class="h_black">{{ $item->sub_category_name }}</h2>
+
+                @endif
                 </div>   
             </a>
             @endforeach

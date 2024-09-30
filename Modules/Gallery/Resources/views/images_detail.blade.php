@@ -47,7 +47,7 @@
     </div>
 
     <div class="general post_shadow">
-        <div class="buttons_onpost">
+        {{-- <div class="buttons_onpost">
             <button class="share_btn">
                 share
             </button>
@@ -56,7 +56,7 @@
                 download free
             </button>
 
-        </div>
+        </div> --}}
 
         <br>
         <br>
@@ -68,6 +68,7 @@
 
             </div>
             <div class="post_lower">
+                @if($language == "en")
                 <div class="post_left">
                     <p style="font-weight: bolder" class="h_black">{{$galleryImages->title}}</p>
                 </div>
@@ -80,6 +81,23 @@
                         published 6 hours ago
                     </p>
                 </div>
+                @else
+
+
+                <div>
+                    <p style="font-weight: bolder; text-align:right" class="h_black">{{$galleryImages->title}}</p>
+                </div>
+
+                <div class="post_left">
+                    <p style="font-weight: bolder" class="p_grey">
+                        singapore
+                    </p>
+                    <p style="font-weight: bolder" class="p_grey">
+                        published 6 hours ago
+                    </p>
+                </div>
+                @endif
+
 
             </div>
         </div>
@@ -89,12 +107,20 @@
                 <img class="post_img" src="{{asset($galleryImages->original_image)}}" alt="">
 
             </div>
+            @if($language == "en")
             <div class="post_lower">
                 <div class="post_left">
-                    <p style="font-weight: bolder" class="h_black">{{$galleryImages->title}}</p>
+                    <p style="font-weight: bolder;" class="h_black">{{$galleryImages->title}}</p>
+                </div>
+            </div>
+            @else
+            <div class="post_lower">
+                <div class="post_left">
+                    <p style="font-weight: bolder; text-align:right;" class="h_black">{{$galleryImages->title}}</p>
                 </div>
 
             </div>
+            @endif
         </div>
 
 
