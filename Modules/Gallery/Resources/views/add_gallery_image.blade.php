@@ -100,6 +100,15 @@
                                             </select>
                                         </div>
                                     </div>
+
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label for="sub_class_id">Sub Class</label>
+                                            <select class="form-control dynamic-album-tab" id="sub_class_id" name="sub_class_id" data-dependent="sub_class_tab">
+                                                <option value="">Select Sub Class</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                     
                                     <div class="col-sm-12">
                                         <div class="form-group">
@@ -194,6 +203,32 @@
                         // Add new options based on the response
                         $.each(data, function (key, value) {
                             $('#sub_category_id').append('<option value="' + key + '">' + value + '</option>');
+                        });
+                    }
+                });
+            });
+            $('#sub_category_id').click(function () {
+                var subCategoryId = $(this).val();
+    
+                // Make an AJAX request to fetch sub-categories
+                $.ajax({
+                    url: '{{ route('getSubClasses') }}', // Update this route to your actual route
+                    type: 'POST',
+                    data: {
+                        'sub_category_id': subCategoryId,
+                        '_token': '{{ csrf_token() }}'
+                    },
+                    dataType: 'json',
+                    success: function (data) {
+                        console.log(data);
+                        
+                        // Clear existing options in the sub-category dropdown
+                        $('#sub_class_id').empty();
+                        $('#sub_class_id').append('<option value="">Please select</option>');
+
+                        // Add new options based on the response
+                        $.each(data, function (key, value) {
+                            $('#sub_class_id').append('<option value="' + key + '">' + value + '</option>');
                         });
                     }
                 });

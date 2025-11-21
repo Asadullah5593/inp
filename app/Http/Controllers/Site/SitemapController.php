@@ -17,8 +17,12 @@ use Spatie\Sitemap\Tags\Url;
 class SitemapController extends Controller
 {
     public function sitemap(){
+        ini_set('max_execution_time', 0);
+        ini_set('memory_limit', -1);
+
         $post_slugs = Post::select('slug','updated_at')->where('visibility',1)->where('status',1)->get();
         $page_slugs = Page::select('slug','updated_at')->get();
+        // dd($post_slugs,$page_slugs);
         $categories_slug = Category::select('slug','updated_at')->get();
         $subCategories_slug = SubCategory::select('slug','updated_at')->get();
         $tags_slug = Widget::where('content_type',2)->where('status',1)->get();
@@ -68,7 +72,7 @@ class SitemapController extends Controller
                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)
                 ->setPriority(0.9));
         endforeach;
-        return $sitemap->writeToFile('sitemap.xml');
+        return $sitemap->writeToFile('sitemap1.xml');
 
         return redirect()->back()->with('success', __('successfully_generated'));
     }

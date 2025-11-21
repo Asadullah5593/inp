@@ -25,7 +25,8 @@
                     <div class="main_container">
                         <div class="banner_contect">
                             <div class="banner_content_inner">
-                                <h1 class="title"> <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}"> {{ Str::limit($rows->post->title, 40) }} </a><span class="sub_ttl">{{ __('breaking') }}</span></h1><br>
+                                <img src="/images/Terminated Banner-01.jpg" alt="Descriptive Alt Text" class="static-image" />
+                                {{-- <h1 class="title"> <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}"> {{ Str::limit($rows->post->title, 40) }} </a><span class="sub_ttl">{{ __('breaking') }}</span></h1><br> --}}
                                 {{--
                                 <div class="view_secondary_btn">
                                     <a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}" class="view_secondary_cta">{{ __('view_more') }}</a>
@@ -45,6 +46,7 @@
 
     @if(@count($featuredSliderPosts) > 0)
 
+    {{-- {{ dd($featuredSliderPosts) }} --}}
     <!-- Latest News Block -->
     <div class="latest_news_bg">
         <div class="main_container">

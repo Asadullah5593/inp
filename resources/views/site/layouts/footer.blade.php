@@ -5,6 +5,9 @@ $xhinusubCategories = Modules\Post\Entities\SubCategory::whereIn('category_id', 
 
 $wpk=Modules\Post\Entities\Category::whereIn('id', [9,33])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
 $wpksubCategories = Modules\Post\Entities\SubCategory::whereIn('category_id', [9,33])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->take(4)->get();
+
+// $photos_and_videos=Modules\Post\Entities\Category::whereIn('id', [27,28])->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->first();
+
 @endphp
 {{-- {{ dd($wpksubCategories, $wpk) }} --}}
     @include('site.layouts.footer.style_1',['xhinu',$xhinu,'wpk',$wpk])

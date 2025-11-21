@@ -59,6 +59,11 @@
                                                 <a class="nav-link @yield('sub-category-active')" href="{{ route('sub-categories') }}">Sub Categories</a>
                                             </li>
                                         @endif
+                                        {{-- @if(Sentinel::getUser()->hasAccess(['sub_class_read']) || Sentinel::getUser()->hasAccess(['sub_class_write']) || Sentinel::getUser()->hasAccess(['sub_class_delete'])) --}}
+                                            <li class="nav-item">
+                                                <a class="nav-link @yield('sub-class-active')" href="{{ route('sub-class') }}">Sub Class</a>
+                                            </li>
+                                        {{-- @endif --}}
                                         {{--
                                         <li class="nav-item">
                                             <a class="nav-link @yield('create_audio')" href="{{ route('create-audio-post') }}">{{ __('create_audio_post') }} </a>
@@ -99,7 +104,7 @@
                         </li>
                     @endif
 
-                    {{--
+                    
                     @if(Sentinel::getUser()->hasAccess(['rss_read']) || Sentinel::getUser()->hasAccess(['rss_write']) || Sentinel::getUser()->hasAccess(['rss_delete']))
                         <li class="nav-item">
                             <a class="nav-link @yield('rss')" href="{{route('rss-feeds')}}">
@@ -107,7 +112,7 @@
                             </a>
                         </li>
                     @endif
-                    --}}
+                   
                     {{-- @if(Sentinel::getUser()->hasAccess(['aboutus_read']) || Sentinel::getUser()->hasAccess(['aboutus_write']) || Sentinel::getUser()->hasAccess(['aboutus_delete'])) --}}
                     @if(Sentinel::getUser()->hasAccess(['pages_read']) || Sentinel::getUser()->hasAccess(['pages_write']) || Sentinel::getUser()->hasAccess(['pages_delete']))
                     <li class="nav-item">

@@ -197,5 +197,21 @@
         </div>
     </div>
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+$(document).ready(function() {
+    $.ajax({
+        url: '{{ route('get.seo.meta.description') }}',
+        type: 'GET',
+        success: function(response) {
+            $('#seo_meta_description').val(response.seo_meta_description);
+        },
+        error: function(xhr) {
+            console.error(xhr);
+            alert('Error fetching SEO meta description.');
+        }
+    });
+});
+</script>
 @endsection
 

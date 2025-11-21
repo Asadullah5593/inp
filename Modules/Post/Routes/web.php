@@ -88,6 +88,13 @@ Route::group(
                 Route::get('/sub-categories/edit/{id}', 'CategoryController@editSubCategory')->name('edit-sub-category')->middleware('permissionCheck:sub_category_write');
                 Route::post('/sub-categories/update', 'CategoryController@updateSubCategory')->name('update-sub-category')->middleware('permissionCheck:sub_category_write');
 
+
+                //subclass
+                Route::get('/sub-classes', 'CategoryController@subClass')->name('sub-class')->middleware('permissionCheck:sub_category_read');
+                Route::post('/sub-classes', 'CategoryController@subClassesAdd')->name('save-new-sub-class');
+                // Route::get('/sub-categories/edit/{id}', 'CategoryController@editSubCategory')->name('edit-sub-category')->middleware('permissionCheck:sub_category_write');
+                // Route::post('/sub-categories/update', 'CategoryController@updateSubCategory')->name('update-sub-category')->middleware('permissionCheck:sub_category_write');
+
                 //poll
                 Route::get('/polls', 'PollController@polls')->name('polls')->middleware('permissionCheck:polls_read');
                 Route::get('/poll/create', 'PollController@create')->name('create-poll')->middleware('permissionCheck:polls_write');

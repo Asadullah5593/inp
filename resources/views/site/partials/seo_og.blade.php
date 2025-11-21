@@ -1,9 +1,24 @@
-@if(\Request::route()->getName() == "home")    
-    <title>{{ settingHelper('application_name') ?? 'Independent News Pakistan' }}</title>
-    <meta name="title" content="{{settingHelper("seo_title") ?? 'Independent News Pakistan' }}">
-    @if(!empty(settingHelper("seo_meta_description")))
-    <meta name="description" content="{{ settingHelper("seo_meta_description")}}">
+{{-- {{ dd(Request::route()->getName()) }} --}}
+{{-- {{ dd(settingHelper('default_language')) }} --}}
+{{-- {{ dd($lang = LaravelLocalization::setLocale()) }} --}}
+{{-- {{ dd(\Request::route()->getName()) }} --}}
+@if(\Request::route() && \Request::route()->getName() == "home")
+
+{{-- @if(\Request::route()->getName() == "home")    --}}
+    @if (LaravelLocalization::setLocale() == 'ur')
+    <title>{{ 'Pakistan News Urdu Today | Latest News in Urdu Pakistan' }}</title>
+    @else
+    <title>{{ 'Pakistan News Agency | Independent News Pakistan' }}</title>
     @endif
+    {{-- <meta name="title" content="{{settingHelper("seo_title") ?? 'Independent News Pakistan' }}"> --}}
+    @if (LaravelLocalization::setLocale() == 'ur')
+        <meta name="description" content="Stay updated with the latest Pakistan news in Urdu today on INP, covering politics, economy, sports, and international events.">
+    @else
+        <meta name="description" content="Discover latest news with Pakistan’s leading news agency, Independent News Pakistan. Stay informed with sports, politics and economy news online.">
+    @endif
+    {{-- @if(!empty(settingHelper("seo_meta_description")))
+    <meta name="description" content="{{ settingHelper("seo_meta_description")}}">
+    @endif --}}
     @if(!empty(settingHelper("seo_keywords")))
     <meta name="keywords" content="{{ settingHelper("seo_keywords")}}">
     @endif
@@ -188,7 +203,8 @@
 @if(!blank(\Request::route()))
     @if(\Request::route()->getName() == "site.category")
     @if(isset($category))
-            <title>{{ $category->category_name ?? 'Independe'}}</title>
+            <title>{{ $category->meta_title ?? $category->category_name ?? 'Independe' }}</title>
+            {{-- <title>{{ $category->category_name ?? 'Independe'}}</title> --}}
             <meta name="title" content="{{ $category->meta_title ?? $category->category_name }}" />
             @if(!empty($category->meta_description))
             <meta name="description" content="{{ $category->meta_description}}" />
@@ -321,7 +337,8 @@
 
 @if(!blank(\Request::route()))
 @if(\Request::route()->getName() == "contact-us")
-    <title>{{'Independent News Pakistan Contact Us'}}</title>
+    <title>{{'Contact Us'}}</title>
+    <meta name="description" content="hello" />
     <meta name="title" content="{{'Independent News Contact Us'}}" />
     {{-- <meta name="author" content="{{ Sentinel::findById($category->user_id)->roles->first()->name }}" /> --}}
     <meta name="language" content="{{ LaravelLocalization::setLocale() ?? settingHelper('default_language') }}" />

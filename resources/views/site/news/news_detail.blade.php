@@ -38,7 +38,7 @@
             <div class="news_description">
                 <p class="text">
                     {{-- {{ dd($post) }} --}}
-                {!!$post->content!!}
+                {!! processContentUrls($post->content) !!}
                 </p>
                 @if($post->audio)
                 <audio controls class="audio-player" [] style="width:100%">

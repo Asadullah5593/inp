@@ -3,7 +3,6 @@
 @section('content')
 
 @include('site.partials.breaking_news')
-
 <div class="main_container">
     <div class="news_container">
         <!-- International news block -->
@@ -52,9 +51,11 @@
             @php($indexCount = 0)
 
             @php($indexDurationCount = 0)
+            {{-- {{ dd($featuredScheduledPosts,$latest_posts) }} --}}
 
             @if(!empty($featuredScheduledPosts[$indexDurationCount]) || !empty($latest_posts[$indexCount]))
                 <div class="news_inner">
+                    {{-- {{ dd('here') }} --}}
                     <!--LEFT BLOCK STARTED -->
                     <div class="left_col">
                         @if(!empty($featuredScheduledPosts[$indexDurationCount]))
@@ -275,7 +276,7 @@
             @endif
 
             <!-- LATEST END -->
-			
+			{{-- {{ dd($other_posts) }} --}}
             @if(!empty($other_posts))
             <div class="news_inner news_listing">
 
@@ -297,7 +298,7 @@
                         </div>
                         <div class="news_content_inner">
                             <div class="news_dtl">
-                                <h2 class="secondary_title_grid"><a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug])}}">{{ Str::limit($rows->post->title, 44) }}</a></h2>
+                                <h2 class="secondary_title_grid"><a href="{{ route('news.detail',['category' => $rows->category->slug,'slug'=> $rows->post->slug])}}">{{ $rows->post->title }}</a></h2>
                                 {{--  <span class="text">{!! trimContent($rows->post->content,450)  !!} </span> --}}
                             </div>
 

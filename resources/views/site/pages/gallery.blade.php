@@ -7,11 +7,12 @@
 
 @section('content')
 
+{{-- {{ dd(currentUrl()) }} --}}
 @if (str_contains(currentUrl(), 'photos') || str_contains(unicode_urldecode(currentUrl()),"تصاویر"))
 
         @include('site.gallerycomponents.image_categories')
     </div>
-    @elseif (str_contains(currentUrl(), 'Photos') || str_contains(unicode_urldecode(currentUrl()),"تصاویر"))
+    @elseif (str_contains(currentUrl(), 'Photos') || str_contains(unicode_urldecode(currentUrl()),"تصاویر") || str_contains(currentUrl(), 'class-name-detail'))
 
         @include('site.gallerycomponents.image')
     </div>
@@ -23,6 +24,10 @@
     </div>
     @elseif (str_contains(currentUrl(), 'xinhua') || str_contains(unicode_urldecode(currentUrl()), 'شِنہوا') || str_contains(unicode_urldecode(currentUrl()), 'شنہوا'))
     @include('site.gallerycomponents.xinhuavideo')
+    </div>
+
+    @elseif (str_contains(currentUrl(), 'class-name') || str_contains(unicode_urldecode(currentUrl()),"تصاویر"))
+        @include('site.gallerycomponents.sub_classes')
     </div>
 @else
     @include('site.gallerycomponents.video')

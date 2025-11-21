@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Config;
 use Modules\Setting\Entities\Setting;
 
 if (!function_exists('settingHelper')) {
@@ -34,6 +35,7 @@ if (!function_exists('settingHelper')) {
             $data = Cache::rememberForever($title, function () use ($title, $lang) {
                return Setting::where('title', $title)->where('lang', $lang)->first();
             });
+            // dd($data);
             if (!blank($data)) {
                 return $data->value;
             }
@@ -42,6 +44,7 @@ if (!function_exists('settingHelper')) {
 
             $value = Config::get('site.settings')[$title];
 
+            // dd($value);
             if (!empty($value)) :
                 return $value;
             endif;

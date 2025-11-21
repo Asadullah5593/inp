@@ -1,524 +1,440 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-        <loc>https://inptest.test</loc>
-        <lastmod>2022-06-13T00:00:00+05:00</lastmod>
+        <loc>http://127.0.0.1:8000</loc>
+        <lastmod>2025-01-01T00:00:00+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/business</loc>
-        <lastmod>2022-04-25T14:10:49+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/ur</loc>
+        <lastmod>2025-01-01T00:00:00+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/category/business</loc>
+        <lastmod>2022-10-05T18:14:38+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/culture</loc>
-        <lastmod>2022-04-28T13:55:46+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/culture</loc>
+        <lastmod>2022-07-25T15:31:12+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/economy</loc>
-        <lastmod>2022-04-28T13:55:38+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/economy</loc>
+        <lastmod>2024-10-23T09:49:51+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/gallery</loc>
-        <lastmod>2022-04-25T10:55:58+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/human-rights</loc>
+        <lastmod>2022-07-25T15:31:06+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/human-rights</loc>
-        <lastmod>2022-04-28T13:55:58+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/inp-wealthpk</loc>
+        <lastmod>2022-11-10T21:01:55+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/inp-wealthpk</loc>
-        <lastmod>2022-04-25T10:56:58+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/international</loc>
+        <lastmod>2023-03-20T18:41:16+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/international</loc>
-        <lastmod>2022-06-08T10:39:07+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/pak-china</loc>
+        <lastmod>2023-02-01T21:06:29+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/pak-saudi-service</loc>
-        <lastmod>2022-04-25T10:56:14+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/pak-saudi-service</loc>
+        <lastmod>2022-10-05T18:14:56+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/pakistan</loc>
-        <lastmod>2022-04-25T14:11:00+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/pakistan</loc>
+        <lastmod>2022-11-10T19:22:22+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/photos</loc>
-        <lastmod>2022-06-03T01:33:06+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/photos</loc>
+        <lastmod>2022-08-29T17:51:21+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/sports</loc>
-        <lastmod>2022-04-25T14:07:21+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/showbiz</loc>
+        <lastmod>2024-09-18T13:04:42+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/videos</loc>
-        <lastmod>2022-06-03T01:32:58+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/sports</loc>
+        <lastmod>2022-10-05T18:14:26+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/xinhua-pakistan-service</loc>
-        <lastmod>2022-04-25T10:56:36+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/videos</loc>
+        <lastmod>2022-10-19T00:36:48+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/بین-اقوامی</loc>
-        <lastmod>2022-05-31T12:18:54+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/xinhua-pakistan-service</loc>
+        <lastmod>2022-10-05T18:14:11+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/ثقافت</loc>
-        <lastmod>2022-06-01T13:09:36+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/آئی-این-پی-ویلتھ-پی-کے</loc>
+        <lastmod>2023-02-01T21:06:15+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/انسانی-حقوق</loc>
-        <lastmod>2022-06-01T13:09:06+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/انسانی-حقوق</loc>
+        <lastmod>2022-07-14T10:19:09+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/شِنہوا</loc>
-        <lastmod>2022-06-06T05:13:12+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/بین-اقوامی</loc>
+        <lastmod>2022-10-05T18:30:48+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/معیشت</loc>
-        <lastmod>2022-06-01T13:10:00+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/تصاویر</loc>
+        <lastmod>2022-08-22T13:51:35+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/category/پاکستان</loc>
-        <lastmod>2022-05-31T13:21:11+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/ثقافت</loc>
+        <lastmod>2022-07-14T10:19:18+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/page/about-us</loc>
-        <lastmod>2022-04-24T16:49:59+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/شوبز</loc>
+        <lastmod>2024-09-19T12:30:17+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/page/contact-us</loc>
-        <lastmod>2022-04-24T16:49:59+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/شِنہوا-پاکستان-سروس</loc>
+        <lastmod>2022-10-05T18:30:29+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/story/after-a-slowdown-the-china-pakistan-economic-corridor-is-growing-again</loc>
-        <lastmod>2022-05-19T17:16:27+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/after-fighting-for-his-political-survival-last-month-boris-johnson-is-now-spending-time-talking-to-a-president-at-war</loc>
-        <lastmod>2022-05-19T16:22:54+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/biden-warns-americans-in-ukraine-to-‘leave-now--</loc>
-        <lastmod>2022-06-13T14:39:04+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/biden-warns-americans-in-ukraine-to-‘leave-nown</loc>
-        <lastmod>2022-05-19T17:58:56+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/biden-warns-americans-in-ukraine-to-‘leave-now’</loc>
-        <lastmod>2022-05-16T02:00:22+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/chinese-company-for-deeper-seed-cooperation-with-pakistan</loc>
-        <lastmod>2022-06-13T15:44:40+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/cpec-at-gwadar</loc>
-        <lastmod>2022-05-16T15:56:10+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/cpec-project-at-gwadar</loc>
-        <lastmod>2022-05-19T17:16:43+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/cpec-project-at-gwadar-saudi</loc>
-        <lastmod>2022-05-18T17:43:52+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/cpec’s-phase-ii-set-to-accelerate-socioeconomic-growth-in-pakistan</loc>
-        <lastmod>2022-06-13T14:11:53+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/culture</loc>
-        <lastmod>2022-05-20T13:17:52+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/date-time-tsting</loc>
-        <lastmod>2022-06-06T02:13:53+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/dbcjnl</loc>
-        <lastmod>2022-06-13T15:48:42+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/duration-post</loc>
-        <lastmod>2022-06-13T15:48:24+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/featured-post-for-xinhua</loc>
-        <lastmod>2022-06-13T11:23:52+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/gehkkj</loc>
-        <lastmod>2022-05-11T16:10:41+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/human-rights</loc>
-        <lastmod>2022-05-11T16:11:23+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/imran-khan-asks-sc-to-hear-pm-shehbazs-corruption-casesss</loc>
-        <lastmod>2022-05-24T17:31:57+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/lorem-ipsum</loc>
-        <lastmod>2022-04-26T16:53:03+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/market-watch-stocks-turn-bullish-over-policy-rate-clarity</loc>
-        <lastmod>2022-04-25T16:36:03+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/new-scheduled-post</loc>
-        <lastmod>2022-06-06T01:50:35+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/opposition-is-now-stuck-says-confident-imran</loc>
-        <lastmod>2022-05-11T11:42:45+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/opposition-is-now-stuck-says-confident-imran-khaann</loc>
-        <lastmod>2022-06-13T14:27:12+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/pak-china-technical-and-vocational-institute-at-gwadar</loc>
-        <lastmod>2022-05-18T17:44:05+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/pak-china-technical-and-vocational-institute-at-gwadar-s</loc>
-        <lastmod>2022-06-13T12:57:55+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/pakistan-cricket-team-has-scheduled-to-visit-netherlands-for-three-match-odi-series-in-july</loc>
-        <lastmod>2022-04-25T16:34:56+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/post-without-duration</loc>
-        <lastmod>2022-06-06T00:55:48+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/post-without-duration-</loc>
-        <lastmod>2022-06-07T02:37:31+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/pti-hails-supreme-courts-verdict-on-article-63aaa</loc>
-        <lastmod>2022-05-23T17:33:06+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/responsive-image-test-post</loc>
-        <lastmod>2022-06-02T03:12:14+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/scheduled-post</loc>
-        <lastmod>2022-06-06T02:13:11+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/test-demo</loc>
-        <lastmod>2022-06-01T07:51:13+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/test-post</loc>
-        <lastmod>2022-06-01T07:51:04+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/testing</loc>
-        <lastmod>2022-06-13T15:39:59+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/testing-one</loc>
-        <lastmod>2022-06-13T15:54:45+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/testss</loc>
-        <lastmod>2022-05-23T17:34:18+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/the-long-road-to-freedom-with-a-new-venue-aurat-march-2021</loc>
-        <lastmod>2022-06-13T15:49:31+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/the-long-road-to-freedom-with-a-new-venue-aurat-march-2022</loc>
-        <lastmod>2022-04-25T16:36:54+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/ukraine-war-has-put-the-brakes-on-efforts-to-remove</loc>
-        <lastmod>2022-05-16T13:33:08+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/ukraine-war-has-put-the-brakes-on-efforts-to-remove-for-now</loc>
-        <lastmod>2022-05-16T02:00:04+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/ukraine-war-has-put-the-brakes-on-efforts-to-removeeee</loc>
-        <lastmod>2022-05-23T12:05:17+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/yghbdjkcs-csd</loc>
-        <lastmod>2022-05-16T10:55:17+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/بیجنگ-شِنہوا-چین-نے-نوول-کرونا-وائرس-کی-روک-تھام-کے-دوران-ملکی-معیشت-کو-مضبوط-بنانے-کے-لئے-نقل</loc>
-        <lastmod>2022-06-02T15:52:09+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/چین-کے-دوموسمیاتی-سیٹلائٹس-نے-آزمائشی-آپریشن-شروع-کر</loc>
-        <lastmod>2022-06-02T15:49:33+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/چین-کے-دوموسمیاتی-سیٹلائٹس-نے-آزمائشی-آپریشن-شروع-کردی</loc>
-        <lastmod>2022-06-02T15:47:48+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/چین-کے-ریل-۔-کارگو-حجم-میں-مئی-کے-دوران-ریکارڈ-اضافہ</loc>
-        <lastmod>2022-06-02T15:50:42+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/story/چینی-صدر-کا-بچوں-کی-صحت-مند-اور-ہمہ-جہت-ترقی-کے-لیےکوششوں-پر-زور</loc>
-        <lastmod>2022-06-02T06:16:30+05:00</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://inptest.test/sub-category/abcd</loc>
-        <lastmod>2022-05-11T16:10:19+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/معیشت</loc>
+        <lastmod>2022-07-14T10:19:30+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/articles</loc>
-        <lastmod>2022-04-25T11:03:33+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/ویڈیوز</loc>
+        <lastmod>2022-10-19T00:37:14+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/belt-road-initiative</loc>
-        <lastmod>2022-04-25T11:01:56+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/ٹیکنالوجی</loc>
+        <lastmod>2022-08-19T18:45:43+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/china</loc>
-        <lastmod>2022-04-25T11:01:17+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/پاک-سعودی-سروس</loc>
+        <lastmod>2022-10-05T18:32:16+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/cpec</loc>
-        <lastmod>2022-04-25T11:02:10+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/پاک-چین</loc>
+        <lastmod>2023-02-01T21:05:59+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/efg</loc>
-        <lastmod>2022-05-11T16:10:26+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/پاکستان</loc>
+        <lastmod>2022-10-05T18:30:07+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/globalink</loc>
-        <lastmod>2022-04-25T11:02:44+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/کاروبار</loc>
+        <lastmod>2022-10-05T18:31:23+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/international</loc>
-        <lastmod>2022-05-20T13:21:30+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/category/کھیل</loc>
+        <lastmod>2022-10-05T18:31:12+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/international-news</loc>
-        <lastmod>2022-04-25T11:04:04+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/page/about-us</loc>
+        <lastmod>2022-04-29T19:55:19+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/pakistan</loc>
-        <lastmod>2022-04-25T11:01:24+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/page/contact-us</loc>
+        <lastmod>2022-04-29T19:55:19+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/photos</loc>
-        <lastmod>2022-04-25T11:00:18+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/sub-category/agriculture</loc>
+        <lastmod>2023-11-28T16:58:16+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/politics</loc>
-        <lastmod>2022-04-25T10:44:21+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/sub-category/articles</loc>
+        <lastmod>2023-11-27T17:40:06+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/sports</loc>
-        <lastmod>2022-04-25T11:03:00+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/sub-category/banks</loc>
+        <lastmod>2023-11-27T18:07:17+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/sports-news</loc>
-        <lastmod>2022-04-25T11:03:50+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/sub-category/belt-road-initiative</loc>
+        <lastmod>2022-10-05T20:20:30+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/videos</loc>
-        <lastmod>2022-04-25T11:00:27+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/sub-category/busniess</loc>
+        <lastmod>2022-05-11T18:34:55+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/world</loc>
-        <lastmod>2022-04-25T11:01:41+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/sub-category/china</loc>
+        <lastmod>2022-10-05T18:16:31+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/xinhua-photo-bank</loc>
-        <lastmod>2022-04-25T11:02:27+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/sub-category/cpec</loc>
+        <lastmod>2022-05-06T19:48:08+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://inptest.test/sub-category/دنیا</loc>
-        <lastmod>2022-06-07T02:11:10+05:00</lastmod>
+        <loc>http://127.0.0.1:8000/sub-category/dance</loc>
+        <lastmod>2024-09-18T12:11:17+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/food</loc>
+        <lastmod>2023-12-08T11:31:55+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/globalink</loc>
+        <lastmod>2022-05-06T19:48:35+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/industry</loc>
+        <lastmod>2023-11-27T18:06:23+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/insurance</loc>
+        <lastmod>2023-11-28T17:06:21+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/international</loc>
+        <lastmod>2022-05-11T18:26:43+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/news-busniess</loc>
+        <lastmod>2022-05-11T20:04:25+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/news-pakistan</loc>
+        <lastmod>2022-05-11T19:56:51+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/oilgas</loc>
+        <lastmod>2023-11-27T16:41:33+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/pakistan</loc>
+        <lastmod>2022-05-11T16:45:25+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/photos_wpk</loc>
+        <lastmod>2023-07-25T12:40:57+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/podcast</loc>
+        <lastmod>2023-08-03T15:47:02+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/sports</loc>
+        <lastmod>2022-05-11T18:34:25+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/videos_wpk</loc>
+        <lastmod>2023-07-25T12:41:34+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/world</loc>
+        <lastmod>2022-05-26T20:55:51+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/xinhua-photo-bank</loc>
+        <lastmod>2022-05-11T19:00:40+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/xinhua-video-services</loc>
+        <lastmod>2022-08-29T17:53:50+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/بیلٹ-اینڈ-روڈ-پہل</loc>
+        <lastmod>2022-10-05T20:20:59+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/تصاویر</loc>
+        <lastmod>2023-11-27T11:22:05+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/دنیا</loc>
+        <lastmod>2022-10-05T19:25:44+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/سی-پیک</loc>
+        <lastmod>2022-06-21T09:41:12+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/شنہوا-فوٹو-بینک</loc>
+        <lastmod>2022-06-21T09:44:34+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/شِنہواپاکستان-ویڈیوسروس</loc>
+        <lastmod>2022-07-07T09:20:44+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/صنعت</loc>
+        <lastmod>2024-09-18T11:31:23+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/عالمی-لنک</loc>
+        <lastmod>2022-06-21T09:43:34+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/مضامین</loc>
+        <lastmod>2024-09-19T15:53:24+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/ویڈیوز</loc>
+        <lastmod>2023-11-27T11:22:27+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/پاکستان</loc>
+        <lastmod>2022-07-06T06:44:38+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/پوڈ-کاسٹ</loc>
+        <lastmod>2023-11-27T11:23:17+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/چین</loc>
+        <lastmod>2022-10-05T18:25:35+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/کاروبار</loc>
+        <lastmod>2022-07-14T03:58:51+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/کھیل</loc>
+        <lastmod>2022-06-21T09:45:00+05:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:8000/sub-category/گلوبل-لنک</loc>
+        <lastmod>2022-07-13T10:46:59+05:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>

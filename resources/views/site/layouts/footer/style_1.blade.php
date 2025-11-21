@@ -27,7 +27,7 @@
                         
                         <ul class="footer_links social_icons">
 							<li>
-                                <a href="{{SettingHelper('facebook_url')}}" target="_blank">
+                                <a href="https://pk.linkedin.com/company/independent-news-pakistan-inp" target="_blank">
                                     <img class="icon" src="{{asset('images/updated_Linkedin_v1.png')}}" alt=""> 
                                    
                                 </a>
@@ -39,7 +39,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{SettingHelper('instagram_url')}}" target="_blank">
+                                <a href="https://www.instagram.com/inpakistan_/" target="_blank">
                                     <img class="icon" src="{{asset('images/updated_Instagram_v1.png')}}" alt=""> 
                                     
                                 </a>
@@ -65,7 +65,7 @@
                                 </li>
                             --}}
                             <li>
-                                <a href="{{route('inp.rss')}}" target="_blank">
+                                <a href="{{SettingHelper('youtube_url')}}" target="_blank">
                                     <img class="icon" src="{{asset('images/updated_Youtube_v1.png')}}" alt=""> 
                                     
                                 </a>
@@ -134,16 +134,16 @@
 								@endforeach
                             </ul>
                         </div> 
-						<div id="foot_lnk_2" class="footer_links other_category_links chan_link_foot">
-                            <h2 class="footer_title">{{ __('other_categories') }} </h2>
-                            <ul class="footer_list">
-                                <li><a href="{{route('site.category', ['slug' => $xhinu->slug])}}" >{{$xhinu->category_name}}</a></li>
-								@foreach($xhinusubCategories as $row)
-								<li><a href="{{route('site.sub-category', ['category' => $xhinu->slug,'slug'=> $row->slug])}}" >{{$row->sub_category_name}}</a></li>
-								@endforeach
+						<!--<div id="foot_lnk_2" class="footer_links other_category_links chan_link_foot">-->
+      <!--                      <h2 class="footer_title">{{ __('other_categories') }} </h2>-->
+      <!--                      <ul class="footer_list">-->
+      <!--                          <li><a href="{{route('site.category', ['slug' => $xhinu->slug])}}" >{{$xhinu->category_name}}</a></li>-->
+						<!--		@foreach($xhinusubCategories as $row)-->
+						<!--		<li><a href="{{route('site.sub-category', ['category' => $xhinu->slug,'slug'=> $row->slug])}}" >{{$row->sub_category_name}}</a></li>-->
+						<!--		@endforeach-->
                                 
-                            </ul>
-                        </div>  
+      <!--                      </ul>-->
+      <!--                  </div>  -->
 
                         <div id="foot_lnk_3" class="footer_links footer_about">
                             <h2 class="footer_title">{{ __('about_inp') }} </h2>
@@ -175,7 +175,7 @@
 						<div class="footer_blocks resp_social_foot">
 							<ul class="footer_links social_icons">
 							<li>
-                                <a href="{{SettingHelper('facebook_url')}}" target="_blank">
+                                <a href="https://pk.linkedin.com/company/independent-news-pakistan-inp" target="_blank">
                                     <img class="icon" src="{{asset('images/updated_Linkedin_v1.png')}}" alt=""> 
                                    
                                 </a>
@@ -187,7 +187,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{SettingHelper('instagram_url')}}" target="_blank">
+                                <a href="https://www.instagram.com/inpakistan_/" target="_blank">
                                     <img class="icon" src="{{asset('images/updated_Instagram_v1.png')}}" alt=""> 
                                     
                                 </a>
@@ -213,7 +213,7 @@
                                 </li>
                             --}}
                             <li>
-                                <a href="{{route('inp.rss')}}" target="_blank">
+                                <a href="{{SettingHelper('youtube_url')}}" target="_blank">
                                     <img class="icon" src="{{asset('images/Youtube-White.png')}}" alt=""> 
                                     
                                 </a>

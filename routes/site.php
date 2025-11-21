@@ -41,8 +41,11 @@ Route::group(
 			Route::get('site-switch-langauge', 'CommentController@switchLanguage');
 			Route::get('mode-change', 'CommentController@modeChange');
 			Route::get('category/{slug}','ArticleController@postByCategory')->name('site.category');
+			// Route::get('category-new/{slug}','ArticleController@postByCategoryNew')->name('site.category.new');
 			Route::get('category-name/{category}/{slug}/{category_name}','ArticleController@postByCategoryName')->name('site.category-name');
-			
+			Route::get('class-name/{category}/{slug}/{sub_class_id}','ArticleController@postByClassName')->name('site.class-name');
+			Route::get('class-name-detail/{category_id}/{slug}/{sub_category_id}/{sub_class_id}','ArticleController@postByClassNameDetail')->name('site.class-name-detail');
+
 			Route::get('subCategory/{category}/{slug}','ArticleController@postByVideoCategory')->name('site.video-category');
 
 			Route::get('sub-category/{category}/{slug}','ArticleController@postBySubCategory')->name('site.sub-category');
@@ -94,6 +97,19 @@ Route::group(
 
             Route::get('about-us', 'HomeController@aboutUs')->name('about-us');
 
+			Route::get('/gold-rates', 'HomeController@goldRates')->name('goldRates');
+			Route::get('/currency-rates', 'HomeController@currencyRates')->name('currencyRates');
+			Route::get('/prayer_times', 'HomeController@prayerTimes')->name('prayerTimes');
+			Route::post('/get-prayer-times', 'HomeController@getPrayerTimes')->name('getPrayerTimes');
+			Route::get('/sports_data', 'HomeController@sportsData')->name('sportsData');
+
+			// In routes/web.php
+			Route::get('/manual-update', function() {
+				return app(App\Http\View\Composers\HeaderWidgetComposer::class)->manualUpdateTwiceDailyData()
+					? "Update successful"
+					: "Update failed";
+			});
+
 			Route::get('404', 'PageController@notFound')->name('404');
 			Route::get('403',  'PageController@accessDenied')->name('403');
 
@@ -118,6 +134,9 @@ Route::group(
 
 		Route::get('news-detail/{category}/{slug}', 'HomeController@getNewsDetail')->name('news.detail');
 		// Route::get('news-detail/{slug}', 'HomeController@getNewsDetail')->name('news.detail');
+		
+		// Special route for blogs to remove news-detail prefix
+		Route::get('blogs/{slug}', 'HomeController@getNewsDetail')->name('blogs.detail');
 
 		Route::get('article-detail/{category}/{slug}', 'HomeController@getArticleDetail')->name('article.details');
 		
@@ -146,6 +165,7 @@ Route::group(
 		Route::get('sendbasicemail','MailController@basic_email');
 
 		Route::get('sitemap','SitemapController@sitemap')->name('sitemap');
+		Route::get('/sitemap.xml','SitemappController@index')->name('site.sitemap');
 
 		Route::get('inp/rss/{category?}', 'HomeController@feed')->name('inp.rss');
 		

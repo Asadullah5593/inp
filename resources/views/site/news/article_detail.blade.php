@@ -32,7 +32,7 @@
         <div class="view_news_inner">
             <div class="news_description">
                 <p class="text">
-                    {!! $post->content  !!}
+                    {!! processContentUrls($post->content)  !!}
                 </p>
                 
                 @include('site.partials.components.share_links')

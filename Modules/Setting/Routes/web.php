@@ -20,6 +20,8 @@ Route::group(
             Route::group(['middleware' => ['loginCheck']], function () {
 
 
+                Route::get('/seo-settings', 'SettingController@getSeoMetaDescription')->name('get.seo.meta.description');
+
                 Route::post('/update/settings', 'SettingController@updateSettings')->name('update-settings')->middleware('permissionCheck:settings_write');
 
                 Route::group(['middleware' => ['XSS']], function () {

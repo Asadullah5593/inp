@@ -71,10 +71,14 @@
 			opacity:0.5;
 		}
         
+
+        
     </style>
 
    
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ settingHelper('google_analytics_id') }}"></script>
+    
+
         <!-- Meta Pixel Code -->
 			<script>
 			!function(f,b,e,v,n,t,s)
@@ -101,6 +105,21 @@
 
 		  gtag('config', 'G-HD326M6PV0');
 		</script>
+        <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "NewsMediaOrganization",
+              "name": "Independent News Pakistan",
+              "url": "https://www.inp.net.pk/",
+              "logo": "https://www.inp.net.pk/images/INP_header_logo.png",
+              "sameAs": [
+                "https://www.facebook.com/inp.net.pk",
+                "https://twitter.com/inppakistan",
+                "https://www.youtube.com/channel/UCyaZwXqhCUx22_dNhiYSnBA"
+              ]
+            }
+        </script>
+        
 	
 </head>
 
@@ -136,7 +155,6 @@
 <script src="{{asset('js/fancybox.js')}}"></script>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8850620321229089" crossorigin="anonymous"></script>
-
 
 
 

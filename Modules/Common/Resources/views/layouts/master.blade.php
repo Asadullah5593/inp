@@ -115,6 +115,11 @@
                 input.setAttribute('accept', 'image/*');
                 input.onchange = function() {
                     var file = this.files[0];
+                    var maxSize = 3 * 1024 * 1024; // 3 MB in bytes
+                    if (file.size > maxSize) {
+                        alert('File size exceeds 3 MB. Please choose a smaller file.');
+                        return;
+                    }
                     var reader = new FileReader();
                     reader.readAsDataURL(file);
                     reader.onload = function () {

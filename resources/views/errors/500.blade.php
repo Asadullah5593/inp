@@ -1,3 +1,4 @@
+<meta name="robots" content="noindex, nofollow">
 @extends('errors::minimal')
 
 @section('title', __('Server Error'))

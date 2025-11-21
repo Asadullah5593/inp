@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Cache;
 use Modules\Language\Entities\Language;
 use Modules\Post\Entities\Category;
 use Modules\Post\Entities\SubCategory;
+use Modules\Post\Entities\SubClass;
 use Validator;
 use DB;
 use Image;
@@ -407,6 +408,183 @@ class CategoryController extends Controller
         endif;
     }
 
+
+    public function subClass()
+    {
+        $subClasses          = SubClass::with('category','subCategory')->orderBy('id', 'ASC')->paginate(10);
+        $categories             = Category::where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))->get();
+        $activeLang             = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
+        return view('post::sub_class', compact('subClasses', 'activeLang', 'categories'));
+    }
+
+    public function subClassesAdd(Request $request)
+    {
+        // dd($request);
+        if (strtolower(\Config::get('app.demo_mode')) == 'yes'):
+            return redirect()->back()->with('error', __('You are not allowed to add/modify in demo mode.'));
+        endif;
+        Validator::make($request->all(), [
+            'sub_class_name' => 'required|min:2|max:40',
+            'language'          => 'required',
+            'slug'              => 'nullable|min:2|max:30|regex:/^\S*$/u',
+            'category_id'       => 'required',
+            'sub_category_id'   => 'required'
+
+        ])->validate();
+		
+		$originalImageUrl     = "";
+        $thumbnailImageUrl   = "";
+        if ($request->hasFile('banner_image')):
+
+            $requestImage = $request->file('banner_image');
+
+            $fileType = $requestImage->getClientOriginalExtension();
+            $originalImageName = date('YmdHis') . "_galleryImage_big" . rand(1, 50) . '.' . $fileType;
+            $thumbnailImageName = date('YmdHis') . "_galleryImage_thumb" . rand(1, 50) . '.' . $fileType;
+
+            if (strpos(php_sapi_name(), 'cli') !== false || settingHelper('default_storage') == 's3' || defined('LARAVEL_START_FROM_PUBLIC')) :
+                $directory = 'images/';
+            else:
+                $directory = 'public/images/';
+            endif;
+
+            $originalImageUrl       = $directory . $originalImageName;
+            $thumbnailImageUrl      = $directory . $thumbnailImageName;
+
+            if (settingHelper('default_storage') == 's3'):
+
+                //ogImage
+                $imgOriginal    = Image::make($requestImage)->stream();
+                $imgThumbnail   = Image::make($requestImage)->fit(100, 100)->stream();
+
+                try {
+                    Storage::disk('s3')->put($originalImageUrl, $imgOriginal);
+                    Storage::disk('s3')->put($thumbnailImageUrl, $imgThumbnail);
+
+                } catch (S3 $e) {
+                    return redirect()->back()->with('error', __('something_went_wrong'));
+                }
+            elseif (settingHelper('default_storage') == 'local'):
+
+        //  dd($requestImage);
+                Image::make($requestImage)->save($originalImageUrl);
+                Image::make($requestImage)->fit(100, 100)->save($thumbnailImageUrl);
+            endif;
+
+        endif;
+        $subClass                    = new subClass();
+		$subClass->original_image       = str_replace("public/", "", $originalImageUrl);
+        $subClass->thumbnail            = str_replace("public/", "", $thumbnailImageUrl);
+        $subClass->disk                 = settingHelper('default_storage');
+        $subClass->sub_class_name = $request->sub_class_name;
+        $subClass->language          = $request->language;
+        
+        if ($request->slug != null) :
+            $subClass->slug  = $request->slug;
+            else :
+                $subClass->slug  = $this->make_slug($request->sub_class_name);
+            endif;
+            
+            $subClass->meta_description  = $request->meta_description;
+            $subClass->meta_keywords     = $request->meta_keywords;
+            // $subClass->show_on_menu      = $request->show_on_menu;
+            $subClass->category_id       = $request->category_id;
+            $subClass->sub_category_id       = $request->sub_category_id;
+            
+            $subClass->save();
+            
+            Cache::Flush();
+            // dd("aboiut to insert");
+
+        return redirect()->back()->with('success', __('successfully_added'));
+    }
+
+    // public function editSubCategory($id)
+    // {
+    //     $subCategory    = SubCategory::find($id);
+    //     $categories     = Category::all()->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'));
+    //     $activeLang     = Language::where('status', 'active')->orderBy('name', 'ASC')->get();
+
+    //     return view('post::edit_sub_category', compact('subCategory', 'activeLang', 'categories'));
+    // }
+
+    // public function updateSubCategory(Request $request)
+    // {
+    //     if (strtolower(\Config::get('app.demo_mode')) == 'yes'):
+    //         return redirect()->back()->with('error', __('You are not allowed to add/modify in demo mode.'));
+    //     endif;
+    //     Validator::make($request->all(), [
+    //         // 'sub_category_name'     => 'required|min:2|max:40|unique:sub_categories,sub_category_name,' . $request->sub_category_id,
+    //         'sub_category_name'     => 'required|min:2|max:40',
+    //         'language'              => 'required',
+    //         'slug'                  => 'nullable|min:2|max:30|regex:/^\S*$/u',
+    //         // 'slug'                  => 'nullable|min:2|max:30|regex:/^\S*$/u|unique:sub_categories,slug,' . $request->sub_category_id,
+    //         'category_id'           => 'required'
+    //     ])->validate();
+
+	// 	if ($request->hasFile('banner_image')):
+    //         $requestImage = $request->file('banner_image');
+
+    //         $fileType = $requestImage->getClientOriginalExtension();
+    //         $originalImageName = date('YmdHis') . "_galleryImage_big" . rand(1, 50) . '.' . $fileType;
+    //         $thumbnailImageName = date('YmdHis') . "_galleryImage_thumb" . rand(1, 50) . '.' . $fileType;
+
+    //         if (strpos(php_sapi_name(), 'cli') !== false || settingHelper('default_storage') == 's3' || defined('LARAVEL_START_FROM_PUBLIC')) :
+    //             $directory = 'images/';
+    //         else:
+    //             $directory = 'public/images/';
+    //         endif;
+
+    //         $originalImageUrl       = $directory . $originalImageName;
+    //         $thumbnailImageUrl      = $directory . $thumbnailImageName;
+
+    //         if (settingHelper('default_storage') == 's3'):
+
+    //             //ogImage
+    //             $imgOriginal    = Image::make($requestImage)->stream();
+    //             $imgThumbnail   = Image::make($requestImage)->fit(100, 100)->stream();
+
+    //             try {
+    //                 Storage::disk('s3')->put($originalImageUrl, $imgOriginal);
+    //                 Storage::disk('s3')->put($thumbnailImageUrl, $imgThumbnail);
+
+    //             } catch (S3 $e) {
+    //                 return redirect()->back()->with('error', __('something_went_wrong'));
+    //             }
+    //         elseif (settingHelper('default_storage') == 'local'):
+
+    //     //                dd($requestImage);
+    //             Image::make($requestImage)->save($originalImageUrl);
+    //             Image::make($requestImage)->fit(100, 100)->save($thumbnailImageUrl);
+    //         endif;
+
+    //     endif;
+		
+    //     $subCategory                    = SubCategory::find($request->sub_category_id);
+    //     $subCategory->sub_category_name = $request->sub_category_name;
+    //     $subCategory->language          = $request->language;
+	// 	if ($request->hasFile('banner_image')):
+    //         $subCategory->original_image   = str_replace("public/", "", $originalImageUrl);
+    //         $subCategory->thumbnail        = str_replace("public/", "", $thumbnailImageUrl);
+    //         $subCategory->disk = settingHelper('default_storage');
+    //     endif;
+    //     if ($request->slug != null) :
+    //         $subCategory->slug  = $request->slug;
+    //     else :
+    //         $subCategory->slug  = $this->make_slug($request->sub_category_name);
+    //     endif;
+
+    //     $subCategory->meta_description  = $request->meta_description;
+    //     $subCategory->meta_keywords     = $request->meta_keywords;
+    //  //   $subCategory->show_on_menu      = $request->show_on_menu;
+    //     $subCategory->category_id       = $request->category_id;
+
+    //     $subCategory->save();
+
+    //     Cache::Flush();
+
+    //     return redirect()->route('sub-categories')->with('success', __('successfully_added'));
+    // }
 	// public function categoryDetailByName(Request $request)
     // {
     //     dd("hello");

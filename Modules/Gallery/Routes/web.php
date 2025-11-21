@@ -45,6 +45,8 @@ Route::group(
                 Route::post('update-album', 'AlbumController@updateAlbum')->name('update-album')->middleware('permissionCheck:album_write');
                 Route::post('/get-sub-categories', 'AlbumController@getSubCategories')->name('getSubCategories');
 
+                Route::post('/get-sub-cclasses', 'AlbumController@getSubClasses')->name('getSubClasses');
+
 //                Route::get('album-categories', 'AlbumController@categories')->name('album-categories')->middleware('permissionCheck:album_read');
 //                Route::post('add-album-category', 'AlbumController@addCategory')->name('add-album-category')->middleware('permissionCheck:album_write');
 //                Route::get('edit-album-category/{id}', 'AlbumController@editCategory')->name('edit-album-category')->middleware('permissionCheck:album_write');

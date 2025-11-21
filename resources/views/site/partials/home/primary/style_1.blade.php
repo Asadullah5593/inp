@@ -508,7 +508,7 @@ body {
             @endif
 
             
-            @if(@count($galleryImages) > 0)
+            {{-- @if(@count($galleryImages) > 0)
 
                 @if($language->text_direction == "LTR")
                     @php($slug = "photos")
@@ -539,7 +539,7 @@ body {
                         <a href="{{route('site.category', ['slug' => $slug])}}" class="view_primary_cta">{{ __('view_all') }}</a>
                     </div>
                         @include('site.partials.components.gallery_videos')
-            @endif
+            @endif --}}
 
             {{-- <div class="general" > --}}
                 <div class="top_area">
@@ -580,7 +580,7 @@ body {
                             <div class="article_inner_bottom">
                                 <div>
                                     <div style="display: flex; justify-content: space-between;" class="article_lower_left">
-                                        <h2 class="secondary_title titles"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}">{{$rows->post->title}}</a></h2>
+                                        <h2 class="secondary_title titles"><a style="display: -webkit-box; -webkit-line-clamp:3;-webkit-box-orient:vertical; width:85%;" href="{{ route('article.details',['category' => $rows->category->slug,'slug'=> $rows->post->slug]) }}">{{$rows->post->title}}</a></h2>
             
                                         {{-- <h2 style="margin-left:8px;" class="secondary_title"><a style="overflow: hidden; text-overflow:ellipsis; width:85%;">{{$rows->post->title}}</a></h2> --}}
                                         <span class="date articles_date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>

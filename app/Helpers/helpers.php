@@ -239,7 +239,7 @@ if (!function_exists('profile_exist')) {
 
     }
 
-  function unicode_urldecode($url)
+      function unicode_urldecode($url)
     {
     preg_match_all('/%u([[:alnum:]]{4})/', $url, $a);
    
@@ -269,6 +269,74 @@ if (!function_exists('profile_exist')) {
    
     return urldecode($url);
 }
+
+function processContentUrls($content)
+{
+    // Process image URLs in content
+    $content = preg_replace_callback('/<img[^>]+src=["\']([^"\']+)["\'][^>]*>/i', function($matches) {
+        $imgTag = $matches[0];
+        $src = $matches[1];
+        
+        // Convert any URL to relative path and then to absolute using asset()
+        $relativePath = $src;
+        
+        // Remove any domain and protocol to get relative path
+        $relativePath = preg_replace('/^https?:\/\/[^\/]+\//', '', $relativePath);
+        
+        // If it's a storage path, make it absolute using asset()
+        if (strpos($relativePath, 'storage/') === 0) {
+            $absoluteUrl = asset($relativePath);
+            $imgTag = str_replace($src, $absoluteUrl, $imgTag);
+        }
+        
+        // Remove any existing width and height attributes
+        $imgTag = preg_replace('/width=["\'][^"\']*["\']/', '', $imgTag);
+        $imgTag = preg_replace('/height=["\'][^"\']*["\']/', '', $imgTag);
+        
+        // Add responsive CSS classes and styles
+        $imgTag = preg_replace('/<img/', '<img class="img-fluid" style="max-width: 100%; height: auto; display: block; margin: 0 auto;"', $imgTag);
+        
+        return $imgTag;
+    }, $content);
+    
+    return $content;
+}
+// function processContentUrls($content)
+// {
+//     // Process image URLs in content
+//     $content = preg_replace_callback('/<img[^>]+src=["\']([^"\']+)["\'][^>]*>/i', function($matches) {
+//         $imgTag = $matches[0];
+//         $src = $matches[1];
+        
+//         // Convert any URL to relative path and then to absolute using asset()
+//         $relativePath = $src;
+        
+//         // Remove any domain and protocol to get relative path
+//         $relativePath = preg_replace('/^https?:\/\/[^\/]+\//', '', $relativePath);
+        
+//         // If it's a storage path, make it absolute using asset()
+//         if (strpos($relativePath, 'storage/') === 0) {
+//             $absoluteUrl = asset($relativePath);
+//             $imgTag = str_replace($src, $absoluteUrl, $imgTag);
+//         }
+        
+//         // Set width and height to 1000x600
+//         $imgTag = preg_replace('/width=["\'][^"\']*["\']/', 'width="1000"', $imgTag);
+//         $imgTag = preg_replace('/height=["\'][^"\']*["\']/', 'height="600"', $imgTag);
+        
+//         // Add width and height if they don't exist
+//         if (!strpos($imgTag, 'width=')) {
+//             $imgTag = str_replace('<img', '<img width="1000"', $imgTag);
+//         }
+//         if (!strpos($imgTag, 'height=')) {
+//             $imgTag = str_replace('<img', '<img height="600"', $imgTag);
+//         }
+        
+//         return $imgTag;
+//     }, $content);
+    
+//     return $content;
+// }
 function time_elapsed_string($datetime, $full = false) {
     $now = new DateTime;
     $ago = new DateTime($datetime);
@@ -296,4 +364,22 @@ function time_elapsed_string($datetime, $full = false) {
 
     if (!$full) $string = array_slice($string, 0, 1);
     return $string ? implode(', ', $string) . ' ago' : 'just now';
+}
+
+/**
+ * Generate the appropriate route for a post based on its category
+ * 
+ * @param string $categorySlug
+ * @param string $postSlug
+ * @return string
+ */
+function getPostRoute($categorySlug, $postSlug)
+{
+    // If the category is 'blogs', use the blogs.detail route
+    if ($categorySlug === 'blogs') {
+        return route('blogs.detail', ['slug' => $postSlug]);
+    }
+    
+    // Otherwise, use the regular news.detail route
+    return route('news.detail', ['category' => $categorySlug, 'slug' => $postSlug]);
 }

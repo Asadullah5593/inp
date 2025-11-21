@@ -1,4 +1,38 @@
 <header>
+    <style>
+    .navigation {
+        position: relative;
+        z-index: 100;
+    }
+    .sub_nav {
+        width: 35%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        background-color: #f8f9fa;
+        border-top: 1px solid #e5e5e5;
+        padding: 2px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        border-radius: 5px;
+    }
+
+    .sub_nav a {
+        text-decoration: none;
+        color: #333;
+        font-weight: bold;
+        padding: 5px 10px;
+        transition: color 0.3s;
+    }
+
+    .sub_nav a:hover {
+        color: #007bff;
+    }
+
+    </style>
+
     <div class="header_wraper">
         <!-- Header Top Bar -->
         @php($array = topHeader())
@@ -40,13 +74,17 @@
                                     </ul>
                                 </div>
                             @endif
+                            
+                            {{-- <a href="{{route('about-us')}}" class="news_with_us"> <strong>Since 1996</strong></a>
+                            <a href="{{route('about-us')}}" class="add_banner"> <strong>Since 1996</strong></a> --}}
+                            {{-- @session(['currentUserInfo' => $currentUserInfo]); --}}
 
-                            <div class="bottom_content">
+                            {{-- <div class="bottom_content">
                                 <div>
-                                    <a href="#" class="news_with_us">{{__('news_with_us')}}</a>
-                                    <a href="#" class="add_banner">+{{__('add_banner')}}</a>
+                                    <a href="{{ route('currencyRates') }}" class="add_banner">Gold Rates</a>
+                                    <a href="{{ route('goldRates') }}" class="news_with_us">Currency Rates</a>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                         
                         <div class="logo_col">
@@ -99,7 +137,7 @@
                                     </li>
                                     --}}
                                     @if($language->text_direction == "LTR")
-                                        <li><a href="{{route('update-site-language',['lang'=>'ur'])}}"> اردو</a></li>
+                                    <li><a href="{{route('update-site-language',['lang'=>'ur'])}}"> اردو</a></li>
                                     @else
                                     <li><a style="color:black;" href="{{ route('update-site-language', ['lang' => 'en']) }}">English</a></li>
                                     @endif
@@ -116,11 +154,11 @@
                                     {{--<li><a href="{{route('site.category', ['slug' => 'international'])}}" class="international"> <img src="{{asset('images/international_icon.png')}}" alt=""></a></li>
                                         --}}
                                     @if($language->text_direction == "LTR")
-                                        <li><a href="{{route('site.category', ['slug' => 'pak-saudi-service'])}}" class="pk_sd"> <img src="{{asset('images/pak_saudi_icon.png')}}" alt=""></a></li>
+                                        {{-- <li><a href="{{route('site.category', ['slug' => 'pak-saudi-service'])}}" class="pk_sd"> <img src="{{asset('images/pak_saudi_icon.png')}}" alt=""></a></li> --}}
                                         <li><a href="{{route('site.category', ['slug' => 'pak-china'])}}" class="pa_ch"> <img src="{{asset('images/pak_china_logo.png')}}" alt=""></a></li>
                                         <li><a href="{{route('site.category', ['slug' => 'inp-wealthpk'])}}" class="pk_tk"> <img src="{{asset('images/pak_tick_icon.png')}}" alt=""></a></li>
                                     @else
-                                        <li><a href="{{route('site.category', ['slug' => 'پاک-سعودی-سروس'])}}" class="pk_sd"> <img src="{{asset('images/pak_saudi_icon.png')}}" alt=""></a></li>
+                                        {{-- <li><a href="{{route('site.category', ['slug' => 'پاک-سعودی-سروس'])}}" class="pk_sd"> <img src="{{asset('images/pak_saudi_icon.png')}}" alt=""></a></li> --}}
                                         <li><a href="{{route('site.category', ['slug' => 'پاک-چین'])}}" class="pa_ch"> <img src="{{asset('images/pak_china_logo.png')}}" alt=""></a></li>
                                         <li><a href="{{route('site.category', ['slug' => 'آئی-این-پی-ویلتھ-پی-کے'])}}" class="pk_tk"> <img src="{{asset('images/pak_tick_icon.png')}}" alt=""></a></li>
                                     @endif
@@ -164,7 +202,7 @@
             </div>
         </div>
         <!-- nav -->
-        <div class="nav_bg">
+        <div class="nav_bg" style="display:flex">
             <div class="main_container">
                 <nav>
                     @if($language->text_direction == "LTR")
@@ -263,6 +301,16 @@
                 </nav>
                 
             </div>
+        </div>
+        <div class="sub_nav" style="background:#f1f1f1; text-align:center; position:sticky; top:0;">
+            <a href="{{ route('goldRates') }}" class="sub_nav_item">Gold Rates</a>
+            <a href="{{ route('currencyRates') }}" class="sub_nav_item">Currency Exchange</a>
+            <a href="{{ route('prayerTimes') }}" class="sub_nav_item">Prayer Times</a>
+            <a href="{{ route('sportsData') }}" class="sub_nav_item">Sports</a>
+
+            {{-- <a href="{{ route('gold.rates') }}" class="sub_nav_item">Gold Rates</a>
+            <a href="{{ route('currency.rates') }}" class="sub_nav_item">Currency Rates</a>
+            <a href="{{ route('prayer.times') }}" class="sub_nav_item">Prayer Times</a> --}}
         </div>
     </div>
 </header>

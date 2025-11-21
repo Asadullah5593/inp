@@ -345,7 +345,7 @@ class PostController extends Controller
             $select         = $request->get('select');
             $value          = $request->get('value');
             $data           = Category::where('language', $value)
-                            ->whereNotIn('category_name', ['Photos','Gallery','Videos','تصاویر','ویڈیوز'])
+                            ->whereNotIn('category_name', ['Photos','Gallery','Videos','ویڈیوز'])
                             ->get();
 
         }
@@ -561,7 +561,7 @@ class PostController extends Controller
     }
     public function updatePost(Request $request,$type,$id){
 
-        // dd($id);
+        // dd($request);
         // return $request;
         Validator::make($request->all(), [
             'title'             => 'required|min:2',

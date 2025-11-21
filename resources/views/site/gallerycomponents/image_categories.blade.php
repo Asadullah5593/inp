@@ -58,7 +58,7 @@
             </a>
             <h4 class="h_black">{{ $item->title }}</h4>
         </div> --}}
-        <a href="{{ route('site.category-name', ['category' => $item->category_id, 'slug' => $item->slug, 'category_name' => $item->category_name]) }}">
+        <a href="{{ route('site.class-name', ['category' => $item->category_id, 'slug' => $item->slug, 'category_name' => $item->category_name, 'sub_class_id' => $item->sub_class_id ?? 0]) }}">
             <div class="custom_content">
                 <img src="{{ asset($item->original_image) }}" alt="{{ $item->sub_category_name }}" class="video_section_img hov">
                 <h2 style="font-size: larger" class="h_black">{{ $item->sub_category_name }}</h2>

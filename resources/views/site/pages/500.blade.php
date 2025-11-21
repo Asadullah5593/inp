@@ -1,3 +1,4 @@
+<meta name="robots" content="noindex, nofollow">
 @extends('site.layouts.app')
 
 @section('content')

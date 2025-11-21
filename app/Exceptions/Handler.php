@@ -49,15 +49,15 @@ class Handler extends ExceptionHandler
          if ($this->isHttpException($exception)) {
              if ($exception->getStatusCode() == 404) {
 
-                 return response()->view('site.pages.404');
+                return response()->view('site.pages.404', [], 410);
 
              } elseif ($exception->getStatusCode() == 403) {
 
-                 return response()->view('site.pages.403');
+                return response()->view('site.pages.403', [], 410);
 
              } elseif ($exception->getStatusCode() == 405){
 
-                  return response()->view('site.pages.405');
+                return response()->view('site.pages.405', [], 410);
 
              }
          }else{

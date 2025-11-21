@@ -22,6 +22,7 @@ use File;
 use Modules\Language\Entities\Language;
 use Validator;
 use LaravelLocalization;
+use Modules\Post\Entities\SubClass;
 
 class AlbumController extends Controller
 {
@@ -431,13 +432,24 @@ class AlbumController extends Controller
     return response()->json($subCategories);
 }
 
+    public function getSubClasses(Request $request)
+    {
+        $sub_category_id = $request->input('sub_category_id');
+        
+        $subClasses = SubClass::where('sub_category_id', $sub_category_id)->pluck('sub_class_name', 'id')->toArray();
+
+        return response()->json($subClasses);
+    }
+
     public function saveImageGallery(Request $request)
     {
+        // dd($request);
 
         Validator::make($request->all(), [
             'category_id' => 'required',
             'album_id' => 'sometimes',
             'sub_category_id' => 'required',
+            'sub_class_id' => 'nullable',
             'files' => 'required',
         ])->validate();
             // dd("after validating");
@@ -549,6 +561,7 @@ class AlbumController extends Controller
                     $galleryImage->album_id = $request->album_id;
                     $galleryImage->category_id = $request->category_id;
                     $galleryImage->sub_category_id = $request->sub_category_id;
+                    $galleryImage->sub_class_id = $request->sub_class_id;
                     $galleryImage->tab = $request->tab;
                     $galleryImage->title = $request->title;
                     $galleryImage->description = $request->description;

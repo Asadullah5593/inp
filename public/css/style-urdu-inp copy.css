@@ -255,7 +255,7 @@ header.china_header .top_bar_block .useful_links li a { color: #000; }
 .latest_news_container .latest_news_carousel{width: 78%;}
 .latest_news_block .img_block img{max-width: 100%; border:1px solid #fff; min-height: 110px; object-fit: cover;}
 .latest_news_block .latest_news_content{background-color: transparent;}
-.latest_news_block .latest_news_content .title{font-size:18px; line-height: 24px; color: #fff; padding-top:8px; transition: .3s ease-in-out; display:-webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
+.latest_news_block .latest_news_content .title{font-size:18px; line-height: 24px; color: #fff; padding-top:8px; transition: .3s ease-in-out; display:-webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;}
 .latest_news_block .latest_news_content .title a{color: #fff; display: block; font-family:'BBC Reith Qalam ', 'Avenir' , 'Roboto'; font-weight: 400; }
 .latest_news_block .latest_news_content .title:hover a{color:#fff;}
 
@@ -301,7 +301,7 @@ header.china_header .top_bar_block .useful_links li a { color: #000; }
    justify-content: space-between;}
 .news_block .news_content .news_dtl{width: 100%;}
 .secondary_title{font-size: 30px; line-height:36px; color: #fff; text-transform: uppercase; }
-.secondary_title a{color: #fff; font-family:'BBC Reith Qalam bold', 'Avenir bold', 'Roboto'; font-weight: 700; min-height:50px;  display:-webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: .3s ease-in-out;}
+.secondary_title a{color: #fff; font-family:'BBC Reith Qalam bold', 'Avenir bold', 'Roboto'; font-weight: 700; min-height:75px;  display:-webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; transition: .3s ease-in-out;}
 .secondary_title a:hover{color: var(--primary_bg);}
 .news_block .news_content .news_dtl .text{font-size: 13px; line-height: 20px; font-weight: 400; margin-top:4px; min-height:40px; color: #fff; display: block; width:100%; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;}
 .news_block .news_content .news_date{ justify-content: flex-end; align-items: flex-end;text-align:right;padding-top: 5px;
@@ -898,9 +898,9 @@ header.china_header .top_bar_block .useful_links li a { color: #000; }
     line-height: 30px;
     color: #fff;
     text-transform: uppercase;
-    min-height: 50px;
+    min-height: 75px;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
     transition: .3s ease-in-out;

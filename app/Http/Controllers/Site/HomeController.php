@@ -42,6 +42,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Redirect;
 use Session;
 use App\PostCategory;
+use GuzzleHttp\Client;
 use Modules\Gallery\Entities\Audio;
 use Modules\Post\Entities\SubCategory;
 use Modules\Language\Entities\Language;
@@ -361,14 +362,14 @@ class HomeController extends Controller
 		// dd($now);
         // dd(Carbon::create($request->user()->timezone));
 
-		$excludedSlugs = ['pak-saudi-service', 'پاک-سعودی-سروس', 'inp-wealthpk', 'آئی-این-پی-ویلتھ-پی-کے'];
+		$excludedSlugs = ['pak-saudi-service', 'پاک-سعودی-سروس', 'inp-wealthpk', 'آئی-این-پی-ویلتھ-پی-کے', 'xinhua-pakistan-service', 'شِنہوا-پاکستان-سروس'];
 
         $featuredCategories = Category::where('is_featured','1')
 		->whereNotIn('slug', $excludedSlugs)
 		->where('language', LaravelLocalization::setLocale() ?? settingHelper('default_language'))
-			->orderBy('order','asc')
-			->orderBy('created_at','asc')
-			->get();
+		->orderBy('order','asc')
+		->orderBy('created_at','asc')
+		->get();
 
 		// dd($featuredCategories);
 		// $featuredPosts = Post::where('featured','1')->whereTime('created_at','<',$now)->whereTime('duration','>',$now)
@@ -1474,9 +1475,82 @@ class HomeController extends Controller
         return view('site.website.aboutus',compact('aboutUs'));
 
     }
-    public function getNewsDetail($category_slug,$slug)
+	public function sportsData(Request $request)
+	{
+		$userInfo = session('currentUserInfo');
+		// dd($userInfo);
+		$sportData = $userInfo->sportsData;
+		return view('site.website.sports_data', compact('sportData'));
+	}
+
+	public function goldRates(Request $request)
+	{
+		$userInfo = session('currentUserInfo');
+		// dd($userInfo);
+		return view('site.website.gold_rates', compact('userInfo'));
+	}
+
+	public function currencyRates(Request $request)
+	{
+		$userInfo = session('currentUserInfo');
+		return view('site.website.currency_rates', compact('userInfo'));
+	}
+	public function prayerTimes(Request $request)
+	{
+		$userInfo = session('currentUserInfo');
+		// dd($userInfo);
+		return view('site.website.prayer_times', compact('userInfo'));
+	}
+
+	public function getPrayerTimes(Request $request)
+    {
+		$city = $request->input('city');
+        $country = $request->input('country');
+        
+        $startDate = Carbon::today(); 
+        $dates = [];
+
+        for ($i = 0; $i < 7; $i++) {
+            $dates[] = $startDate->copy()->addDays($i)->format('Y-m-d'); 
+        }
+
+        $client = new Client();
+
+        $prayerTimesForWeek = [];
+
+		
+        foreach ($dates as $date) {
+            $url = "http://api.aladhan.com/v1/timingsByCity/{$date}?city={$city}&country={$country}";
+            try {
+                $response = $client->get($url);
+
+                $data = json_decode($response->getBody()->getContents(), true);
+
+                if (isset($data['data']['timings'])) {
+                    $prayerTimesForWeek[$date] = $data['data']['timings'];
+                } else {
+                    $prayerTimesForWeek[$date] = 'No data available';
+                }
+
+            } catch (\Exception $e) {
+                $prayerTimesForWeek[$date] = 'Failed to fetch data: ' . $e->getMessage();
+            }
+        }
+        return response()->json([
+            'success' => true,
+            'prayerTimes' => $prayerTimesForWeek
+        ]);
+    }
+
+    public function getNewsDetail($category_slug, $slug = null)
     {
         try{
+            // Handle the case when only one parameter is passed (for blogs route)
+            if ($slug === null) {
+                $slug = $category_slug;
+                $category_slug = 'blogs'; // Default to blogs category
+            }
+            
             // $post = Post::find(decrypt($id));
             $category = Category::where('slug',$category_slug)->first();
 

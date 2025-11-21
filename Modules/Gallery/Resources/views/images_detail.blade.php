@@ -73,14 +73,14 @@
                     <p style="font-weight: bolder" class="h_black">{{$galleryImages->title}}</p>
                 </div>
 
-                <div class="post_right">
+                {{-- <div class="post_right">
                     <p style="font-weight: bolder" class="p_grey">
                         singapore
                     </p>
                     <p style="font-weight: bolder" class="p_grey">
                         published 6 hours ago
                     </p>
-                </div>
+                </div> --}}
                 @else
 
 
@@ -88,21 +88,21 @@
                     <p style="font-weight: bolder; text-align:right" class="h_black">{{$galleryImages->title}}</p>
                 </div>
 
-                <div class="post_left">
+                {{-- <div class="post_left">
                     <p style="font-weight: bolder" class="p_grey">
                         singapore
                     </p>
                     <p style="font-weight: bolder" class="p_grey">
                         published 6 hours ago
                     </p>
-                </div>
+                </div> --}}
                 @endif
 
 
             </div>
         </div>
 
-        <div class="post">
+        {{-- <div class="post">
             <div class="post_upper">
                 <img class="post_img" src="{{asset($galleryImages->original_image)}}" alt="">
 
@@ -121,7 +121,7 @@
 
             </div>
             @endif
-        </div>
+        </div> --}}
 
 
         

@@ -547,4 +547,14 @@ class SettingController extends Controller
 
         return redirect(url('/').'/setting/cache')->with('success', __('successfully_updated'));
     }
+
+    public function getSeoMetaDescription()
+    {
+        $seoMetaDescription = Setting::where('title', 'seo_meta_description')->first();
+    
+        return response()->json([
+            'seo_meta_description' => $seoMetaDescription ? $seoMetaDescription->value : '',
+        ]);
+    }
+    
 }

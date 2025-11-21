@@ -128,7 +128,7 @@ body {
                 <div class="article_inner_bottom">
                     <div>
                         <div style="display: flex; justify-content: space-between;" class="article_lower_left">
-                            <h2 style="margin-left:18px; width:100%;" class="secondary_title"><a style="display: -webkit-box; -webkit-line-clamp:1;-webkit-box-orient:vertical; width:85%;">{{$rows->post->title}}</a></h2>
+                            <h2 style="margin-left:18px; width:100%;" class="secondary_title"><a style="display: -webkit-box;-webkit-box-orient:vertical; width:85%;">{{$rows->post->title}}</a></h2>
                             <span class="date articles_date">{{date('M d, y', strtotime($rows->post->duration ? $rows->post->duration : $rows->post->created_at ))}}</span>
                         </div>
                         <div class="view_secondary_btn">
